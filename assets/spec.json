@@ -1,0 +1,246 @@
+{
+ "id": "emergencybinder",
+ "package": "com.roidnet.emergencybinder",
+ "nameEn": "Family Binder: Documents & Wishes",
+ "nameAr": "ملف العائلة: الوثائق والرغبات",
+ "taglineEn": "Where everything is, so nobody has to guess",
+ "taglineAr": "أين كل شيء، حتى لا يضطر أحد للتخمين",
+ "descriptionEn": "One place that records where each important document is, who holds it, and when it was last checked: identity, insurance, money, property, medical and digital accounts.",
+ "readmeEn": "Not a will and not legal advice: the map to everything else. For each document it records where the original is, who else knows, and when you last confirmed it, so a family in a hard week is not searching a house for a policy number.",
+ "motif": "shield",
+ "homeVariant": "counter",
+ "defaultCurrency": "USD",
+ "freeLimit": 12,
+ "private": true,
+ "palette": {
+  "paper": "#F4F2EE",
+  "ink": "#17181A",
+  "primary": "#3A4B3F",
+  "accent": "#A2603C"
+ },
+ "record": {
+  "oneEn": "Document",
+  "oneAr": "وثيقة",
+  "manyEn": "Documents",
+  "manyAr": "وثائق",
+  "titleField": "document",
+  "amountField": "",
+  "dateField": "reviewed",
+  "groupField": "area",
+  "doneField": "done"
+ },
+ "fields": [
+  {
+   "id": "document",
+   "type": "text",
+   "labelEn": "Document or item",
+   "labelAr": "الوثيقة أو البند",
+   "required": true,
+   "hintEn": "Life insurance policy",
+   "hintAr": "بوليصة تأمين على الحياة"
+  },
+  {
+   "id": "area",
+   "type": "choice",
+   "labelEn": "Area",
+   "labelAr": "المجال",
+   "options": [
+    {
+     "id": "identity",
+     "en": "Identity",
+     "ar": "الهوية"
+    },
+    {
+     "id": "insurance",
+     "en": "Insurance",
+     "ar": "التأمين"
+    },
+    {
+     "id": "money",
+     "en": "Money",
+     "ar": "المال"
+    },
+    {
+     "id": "property",
+     "en": "Property",
+     "ar": "العقار"
+    },
+    {
+     "id": "medical",
+     "en": "Medical",
+     "ar": "الصحة"
+    },
+    {
+     "id": "contacts",
+     "en": "Contacts",
+     "ar": "جهات الاتصال"
+    },
+    {
+     "id": "digital",
+     "en": "Digital",
+     "ar": "الحسابات الرقمية"
+    }
+   ]
+  },
+  {
+   "id": "location",
+   "type": "text",
+   "labelEn": "Where it is",
+   "labelAr": "أين هي",
+   "hintEn": "Blue folder, top shelf",
+   "hintAr": "ملف أزرق، الرف الأعلى"
+  },
+  {
+   "id": "holder",
+   "type": "text",
+   "labelEn": "Who else knows",
+   "labelAr": "من يعرف أيضاً",
+   "hintEn": "Name of a person or office",
+   "hintAr": "اسم شخص أو مكتب"
+  },
+  {
+   "id": "reviewed",
+   "type": "date",
+   "labelEn": "Review by",
+   "labelAr": "المراجعة قبل"
+  },
+  {
+   "id": "done",
+   "type": "bool",
+   "labelEn": "Confirmed",
+   "labelAr": "مؤكد"
+  },
+  {
+   "id": "note",
+   "type": "note",
+   "labelEn": "Reference or notes",
+   "labelAr": "المرجع أو ملاحظات"
+  },
+  {
+   "id": "photo",
+   "type": "photo",
+   "labelEn": "Photo",
+   "labelAr": "صورة"
+  }
+ ],
+ "tools": [
+  {
+   "id": "fund",
+   "titleEn": "Emergency fund target",
+   "titleAr": "هدف صندوق الطوارئ",
+   "bodyEn": "Monthly essential costs multiplied by the months you want covered. Three months is the usual starting point for one income.",
+   "bodyAr": "المصروفات الأساسية الشهرية مضروبة في عدد الأشهر التي تريد تغطيتها. ثلاثة أشهر نقطة البداية المعتادة لدخل واحد.",
+   "inputs": [
+    {
+     "id": "monthly",
+     "labelEn": "Monthly essentials",
+     "labelAr": "المصروفات الأساسية الشهرية",
+     "type": "number"
+    },
+    {
+     "id": "months",
+     "labelEn": "Months",
+     "labelAr": "الأشهر",
+     "type": "number"
+    }
+   ],
+   "formula": "multiply",
+   "resultLabelEn": "Target",
+   "resultLabelAr": "الهدف",
+   "unit": "money",
+   "noteEn": "",
+   "noteAr": ""
+  }
+ ],
+ "strings": {
+  "en": {
+   "intro1Title": "One list, known by two people",
+   "intro1Body": "Where the policy is, who holds the deed, which folder has the passports.",
+   "intro2Title": "Reviewed once a year",
+   "intro2Body": "A date on every document tells you what has gone stale before a hard week finds it.",
+   "intro3Title": "Stays on this phone",
+   "intro3Body": "No account, no cloud, no upload. A backup you keep yourself is the copy.",
+   "tabSignature": "Start here",
+   "startHere": "If something happens, start here",
+   "startHereBody": "One page for the person standing in your kitchen who does not know where anything is.",
+   "startHereNote": "Nothing here is a password or an account number. It is a map of where things are and who to call.",
+   "areaContacts": "Who to call",
+   "areaMedical": "Medical",
+   "areaInsurance": "Insurance",
+   "areaIdentity": "Identity",
+   "documentsCount": "Documents",
+   "needReview": "Past review date",
+   "nothingHere": "Nothing recorded in this area yet.",
+   "tabRecords": "Documents",
+   "tabLibrary": "Binder",
+   "tabSettings": "Settings"
+  },
+  "ar": {
+   "intro1Title": "قائمة واحدة يعرفها شخصان",
+   "intro1Body": "أين البوليصة، ومن يحمل سند الملكية، وأي ملف فيه جوازات السفر.",
+   "intro2Title": "مراجعة مرة في السنة",
+   "intro2Body": "تاريخ على كل وثيقة يخبرك بما صار قديماً قبل أن يكتشفه أسبوع صعب.",
+   "intro3Title": "يبقى على هذا الهاتف",
+   "intro3Body": "بلا حساب وبلا سحابة وبلا رفع. النسخة الاحتياطية التي تحفظها بنفسك هي النسخة.",
+   "tabSignature": "ابدأ هنا",
+   "startHere": "إن حدث شيء، ابدأ هنا",
+   "startHereBody": "صفحة واحدة لمن يقف في مطبخك ولا يعرف أين شيء.",
+   "startHereNote": "لا شيء هنا كلمة مرور أو رقم حساب. إنها خريطة للأماكن ومن يُتصل به.",
+   "areaContacts": "من تُتصل به",
+   "areaMedical": "الصحة",
+   "areaInsurance": "التأمين",
+   "areaIdentity": "الهوية",
+   "documentsCount": "وثائق",
+   "needReview": "تجاوزت المراجعة",
+   "nothingHere": "لا شيء مسجل في هذا المجال بعد.",
+   "tabRecords": "المستندات",
+   "tabLibrary": "الملف",
+   "tabSettings": "الإعدادات"
+  }
+ },
+ "nav": [
+  "signature",
+  "library",
+  "records",
+  "settings"
+ ],
+ "signatureIcon": "sheet",
+ "example": [
+  {
+   "document": "Passport",
+   "area": "identity",
+   "location": "Study, top drawer",
+   "holder": "Both",
+   "reviewed": "2026-01-10",
+   "done": true,
+   "note": "Expires 2031."
+  },
+  {
+   "document": "Insurance policy",
+   "area": "insurance",
+   "location": "Shared online folder",
+   "holder": "Me",
+   "reviewed": "2026-03-02",
+   "done": true,
+   "note": "Policy number in the note."
+  },
+  {
+   "document": "Will",
+   "area": "property",
+   "location": "Solicitor, Kadıköy",
+   "holder": "Both",
+   "reviewed": "2024-09-14",
+   "done": false,
+   "note": "Needs review after the move."
+  },
+  {
+   "document": "Spare keys",
+   "area": "property",
+   "location": "Hall, key box",
+   "holder": "Neighbour",
+   "reviewed": "2025-06-01",
+   "done": true,
+   "note": ""
+  }
+ ]
+}

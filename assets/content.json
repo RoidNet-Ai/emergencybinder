@@ -1,0 +1,823 @@
+{
+ "chapters": [
+  {
+   "id": "five",
+   "titleEn": "Start with five things",
+   "titleAr": "ابدأ بخمسة أشياء",
+   "subtitleEn": "You do not need a filing system. You need five entries tonight.",
+   "subtitleAr": "لا تحتاج نظام أرشفة. تحتاج خمسة قيود الليلة.",
+   "items": [
+    {
+     "id": "a1",
+     "titleEn": "The identity documents",
+     "titleAr": "وثائق الهوية",
+     "bodyEn": "Passports, national identity, birth and marriage certificates. Record where the originals are, and who else could find them in an hour.",
+     "bodyAr": "جوازات السفر والهوية الوطنية وشهادات الميلاد والزواج. سجّل أين الأصول، ومن غيرك يستطيع إيجادها في ساعة.",
+     "tasks": [
+      {
+       "id": "a1t1",
+       "en": "Add each identity document",
+       "ar": "أضف كل وثيقة هوية"
+      },
+      {
+       "id": "a1t2",
+       "en": "Write where the original is",
+       "ar": "اكتب مكان الأصل"
+      },
+      {
+       "id": "a1t3",
+       "en": "Name one person who knows",
+       "ar": "اذكر شخصاً يعرف"
+      }
+     ]
+    },
+    {
+     "id": "a2",
+     "titleEn": "The insurance policies",
+     "titleAr": "بوالص التأمين",
+     "bodyEn": "Life, health, home and car. The policy number and the claims phone line matter more than the document itself when something happens at night.",
+     "bodyAr": "الحياة والصحة والمنزل والسيارة. رقم البوليصة وخط المطالبات أهم من الوثيقة نفسها حين يحدث شيء ليلاً.",
+     "tasks": [
+      {
+       "id": "a2t1",
+       "en": "Add each policy with its number",
+       "ar": "أضف كل بوليصة برقمها"
+      },
+      {
+       "id": "a2t2",
+       "en": "Add the claims phone line",
+       "ar": "أضف خط المطالبات"
+      }
+     ]
+    },
+    {
+     "id": "a3",
+     "titleEn": "The bank and the accounts",
+     "titleAr": "البنك والحسابات",
+     "bodyEn": "Which bank, which branch, and where the account papers are. Never the password itself: this app records locations, not secrets.",
+     "bodyAr": "أي بنك وأي فرع وأين أوراق الحساب. لا كلمة المرور نفسها أبداً: هذا التطبيق يسجل المواقع لا الأسرار.",
+     "tasks": [
+      {
+       "id": "a3t1",
+       "en": "Add each bank account",
+       "ar": "أضف كل حساب بنكي"
+      },
+      {
+       "id": "a3t2",
+       "en": "Note where the papers are",
+       "ar": "دوّن مكان الأوراق"
+      }
+     ]
+    },
+    {
+     "id": "a4",
+     "titleEn": "The property papers",
+     "titleAr": "أوراق العقار",
+     "bodyEn": "Deed, rent contract, mortgage and the last tax bill. These are the documents that take weeks to replace and days to need.",
+     "bodyAr": "السند وعقد الإيجار والرهن وآخر فاتورة ضريبة. وثائق تحتاج أسابيع لاستبدالها وأياماً للحاجة إليها.",
+     "tasks": [
+      {
+       "id": "a4t1",
+       "en": "Add the deed or lease",
+       "ar": "أضف السند أو عقد الإيجار"
+      },
+      {
+       "id": "a4t2",
+       "en": "Add the mortgage reference",
+       "ar": "أضف مرجع الرهن"
+      }
+     ]
+    },
+    {
+     "id": "a5",
+     "titleEn": "Two people to call first",
+     "titleAr": "شخصان يُتصل بهما أولاً",
+     "bodyEn": "A family member and one friend who is not family. In an emergency the phone is the first thing anyone reaches for, and the list should not be a guess.",
+     "bodyAr": "فرد من العائلة وصديق ليس من العائلة. في الطوارئ الهاتف أول ما يمد إليه أحد يده، والقائمة يجب ألا تكون تخميناً.",
+     "tasks": [
+      {
+       "id": "a5t1",
+       "en": "Add two emergency contacts",
+       "ar": "أضف جهتي اتصال للطوارئ"
+      },
+      {
+       "id": "a5t2",
+       "en": "Tell both that they are on it",
+       "ar": "أخبرهما أنهما على القائمة"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "money",
+   "titleEn": "Money and access",
+   "titleAr": "المال والوصول",
+   "subtitleEn": "Access is the part families lose first.",
+   "subtitleAr": "الوصول هو أول ما تفقده العائلات.",
+   "items": [
+    {
+     "id": "b1",
+     "titleEn": "List the accounts without the passwords",
+     "titleAr": "اكتب الحسابات بلا كلمات المرور",
+     "bodyEn": "Which institution, which product, and where the statements go. Passwords belong in a password manager with a recovery route, not in a notes app.",
+     "bodyAr": "أي مؤسسة وأي منتج وأين تصل الكشوف. كلمات المرور مكانها مدير كلمات مرور له طريق استرداد، لا تطبيق ملاحظات.",
+     "tasks": [
+      {
+       "id": "b1t1",
+       "en": "Add each account by institution",
+       "ar": "أضف كل حساب بالمؤسسة"
+      },
+      {
+       "id": "b1t2",
+       "en": "Note the statement destination",
+       "ar": "دوّن وجهة الكشوف"
+      }
+     ]
+    },
+    {
+     "id": "b2",
+     "titleEn": "Write down the recurring obligations",
+     "titleAr": "اكتب الالتزامات المتكررة",
+     "bodyEn": "Rent, school fees, loan instalments and subscriptions. Whoever takes over the paperwork needs to know what leaves the account every month.",
+     "bodyAr": "الإيجار ورسوم المدرسة وأقساط القروض والاشتراكات. من يتولى الأوراق يحتاج معرفة ما يخرج من الحساب شهرياً.",
+     "tasks": [
+      {
+       "id": "b2t1",
+       "en": "List the monthly obligations",
+       "ar": "اكتب الالتزامات الشهرية"
+      },
+      {
+       "id": "b2t2",
+       "en": "Note the due days",
+       "ar": "دوّن أيام الاستحقاق"
+      }
+     ]
+    },
+    {
+     "id": "b3",
+     "titleEn": "Name who can act if you cannot",
+     "titleAr": "حدد من يتصرف إن لم تستطع",
+     "bodyEn": "A power of attorney or an equivalent local instrument is a legal step, not an app setting. Note whether it exists and where it is kept.",
+     "bodyAr": "التوكيل أو ما يعادله محلياً خطوة قانونية لا إعداد في تطبيق. دوّن إن كان موجوداً وأين يُحفظ.",
+     "tasks": [
+      {
+       "id": "b3t1",
+       "en": "Check whether one exists",
+       "ar": "تحقق إن كان موجوداً"
+      },
+      {
+       "id": "b3t2",
+       "en": "Record where it is kept",
+       "ar": "سجّل مكان حفظه"
+      }
+     ]
+    },
+    {
+     "id": "b4",
+     "titleEn": "Keep a small cash reserve findable",
+     "titleAr": "احفظ احتياطي نقدي صغير يمكن إيجاده",
+     "bodyEn": "Accounts freeze and cards fail. A modest amount of cash, in a place one other person knows, covers the first forty-eight hours.",
+     "bodyAr": "الحسابات تُجمّد والبطاقات تفشل. مبلغ نقدي بسيط في مكان يعرفه شخص آخر يغطي أول ثمانٍ وأربعين ساعة.",
+     "tasks": [
+      {
+       "id": "b4t1",
+       "en": "Decide the reserve",
+       "ar": "حدد الاحتياطي"
+      },
+      {
+       "id": "b4t2",
+       "en": "Tell one person where",
+       "ar": "أخبر شخصاً واحداً بالمكان"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "health",
+   "titleEn": "Medical and wishes",
+   "titleAr": "الصحة والرغبات",
+   "subtitleEn": "The things people most regret not writing down.",
+   "subtitleAr": "أكثر ما يندم الناس على عدم كتابته.",
+   "items": [
+    {
+     "id": "c1",
+     "titleEn": "List conditions, medicines and allergies",
+     "titleAr": "اكتب الأمراض والأدوية والحساسية",
+     "bodyEn": "One entry that a stranger could hand to a doctor. Names, doses and the pharmacy that has the file.",
+     "bodyAr": "قيد واحد يستطيع غريب تسليمه لطبيب. الأسماء والجرعات والصيدلية التي لديها الملف.",
+     "tasks": [
+      {
+       "id": "c1t1",
+       "en": "Add conditions and medicines",
+       "ar": "أضف الأمراض والأدوية"
+      },
+      {
+       "id": "c1t2",
+       "en": "Add allergies",
+       "ar": "أضف الحساسية"
+      },
+      {
+       "id": "c1t3",
+       "en": "Name the pharmacy or clinic",
+       "ar": "اذكر الصيدلية أو العيادة"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "titleEn": "Record the family doctor and the dentist",
+     "titleAr": "سجّل طبيب العائلة وطبيب الأسنان",
+     "bodyEn": "Names, numbers and the clinic address. These are the two calls that unlock records for everyone else.",
+     "bodyAr": "الأسماء والأرقام وعنوان العيادة. هاتان المكالمتان تفتحان السجلات لكل الباقي.",
+     "tasks": [
+      {
+       "id": "c2t1",
+       "en": "Add both with numbers",
+       "ar": "أضف الاثنين بالأرقام"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "titleEn": "Write what you would want, plainly",
+     "titleAr": "اكتب ما تريده بوضوح",
+     "bodyEn": "Whether you want to be kept on machines, who should decide, and who should not. It is a hard paragraph, and it is the one that saves a family an argument.",
+     "bodyAr": "هل تريد البقاء على الأجهزة، ومن يقرر، ومن لا يقرر. فقرة صعبة، وهي التي توفر على العائلة جدالاً.",
+     "tasks": [
+      {
+       "id": "c3t1",
+       "en": "Write the wishes in one paragraph",
+       "ar": "اكتب الرغبات في فقرة"
+      },
+      {
+       "id": "c3t2",
+       "en": "Tell the person who would decide",
+       "ar": "أخبر من سيقرر"
+      }
+     ]
+    },
+    {
+     "id": "c4",
+     "titleEn": "Note the legal form your country requires",
+     "titleAr": "دوّن الصيغة القانونية في بلدك",
+     "bodyEn": "Some countries require a specific signed form for medical wishes, others accept a written note to the doctor. Check which applies before relying on this list.",
+     "bodyAr": "بعض الدول تشترط نموذجاً موقّعاً للرغبات الطبية وأخرى تقبل ملاحظة مكتوبة للطبيب. تحقق من المنطبق قبل الاعتماد على هذه القائمة.",
+     "tasks": [
+      {
+       "id": "c4t1",
+       "en": "Check the local requirement",
+       "ar": "تحقق من الشرط المحلي"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "digital",
+   "titleEn": "Digital life",
+   "titleAr": "الحياة الرقمية",
+   "subtitleEn": "Accounts outlive people unless someone can close them.",
+   "subtitleAr": "الحسابات تبقى بعد الناس إن لم يستطع أحد إغلاقها.",
+   "items": [
+    {
+     "id": "d1",
+     "titleEn": "List the accounts that matter",
+     "titleAr": "اكتب الحسابات المهمة",
+     "bodyEn": "Email, phone, cloud storage, social accounts and anything holding money or photographs. Email first, because it resets everything else.",
+     "bodyAr": "البريد والهاتف والتخزين السحابي والحسابات الاجتماعية وكل ما يحمل مالاً أو صوراً. البريد أولاً لأنه يعيد تعيين كل الباقي.",
+     "tasks": [
+      {
+       "id": "d1t1",
+       "en": "Add the main email",
+       "ar": "أضف البريد الرئيسي"
+      },
+      {
+       "id": "d1t2",
+       "en": "Add the phone contract",
+       "ar": "أضف عقد الهاتف"
+      },
+      {
+       "id": "d1t3",
+       "en": "Add the cloud storage",
+       "ar": "أضف التخزين السحابي"
+      }
+     ]
+    },
+    {
+     "id": "d2",
+     "titleEn": "Use a password manager with a recovery route",
+     "titleAr": "استخدم مدير كلمات مرور له طريق استرداد",
+     "bodyEn": "One emergency contact inside the manager, or a sealed recovery kit in the binder. The point is that someone can get in without guessing.",
+     "bodyAr": "جهة اتصال طوارئ داخل المدير، أو حزمة استرداد مختومة في الملف. الهدف أن يستطيع أحد الدخول بلا تخمين.",
+     "tasks": [
+      {
+       "id": "d2t1",
+       "en": "Set an emergency contact",
+       "ar": "اضبط جهة اتصال طوارئ"
+      },
+      {
+       "id": "d2t2",
+       "en": "Store the recovery kit",
+       "ar": "احفظ حزمة الاسترداد"
+      }
+     ]
+    },
+    {
+     "id": "d3",
+     "titleEn": "Note what should be deleted",
+     "titleAr": "دوّن ما يجب حذفه",
+     "bodyEn": "Some accounts you want closed, some you want kept for the family. Writing which is which takes ten minutes and saves a year of guessing.",
+     "bodyAr": "بعض الحسابات تريد إغلاقها وبعضها تريد إبقاءه للعائلة. كتابة أيها أيها تستغرق عشر دقائق وتوفر سنة من التخمين.",
+     "tasks": [
+      {
+       "id": "d3t1",
+       "en": "Mark keep or close",
+       "ar": "علّم: يبقى أو يُغلق"
+      }
+     ]
+    },
+    {
+     "id": "d4",
+     "titleEn": "Keep photos somewhere that is not one account",
+     "titleAr": "احفظ الصور خارج حساب واحد",
+     "bodyEn": "A single account is a single point of failure. One copy on a drive you own is the difference between a family archive and nothing.",
+     "bodyAr": "حساب واحد نقطة فشل واحدة. نسخة على قرص تملكه هي الفرق بين أرشيف عائلة ولا شيء.",
+     "tasks": [
+      {
+       "id": "d4t1",
+       "en": "Copy the photos to a drive",
+       "ar": "انسخ الصور إلى قرص"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "review",
+   "titleEn": "Keep it true",
+   "titleAr": "أبقِ الملف صادقاً",
+   "subtitleEn": "A binder from three years ago is a trap, not a help.",
+   "subtitleAr": "ملف من ثلاث سنوات فخ لا مساعدة.",
+   "items": [
+    {
+     "id": "e1",
+     "titleEn": "Review once a year on a fixed date",
+     "titleAr": "راجع مرة في السنة في تاريخ ثابت",
+     "bodyEn": "A birthday or the first day of the year. One date, the same every year, and the whole list stays usable.",
+     "bodyAr": "عيد ميلاد أو أول يوم في السنة. تاريخ واحد ثابت كل سنة، وتبقى القائمة صالحة.",
+     "tasks": [
+      {
+       "id": "e1t1",
+       "en": "Pick the review date",
+       "ar": "اختر تاريخ المراجعة"
+      },
+      {
+       "id": "e1t2",
+       "en": "Set a reminder",
+       "ar": "اضبط تذكيراً"
+      }
+     ]
+    },
+    {
+     "id": "e2",
+     "titleEn": "Update the entries that moved",
+     "titleAr": "حدّث القيود التي تغيرت",
+     "bodyEn": "A new bank, a new policy, a new address. Mark each one confirmed when you have actually checked it, not when you think it is still right.",
+     "bodyAr": "بنك جديد أو بوليصة جديدة أو عنوان جديد. علّم كل قيد مؤكداً بعد التحقق الفعلي لا بعد الظن.",
+     "tasks": [
+      {
+       "id": "e2t1",
+       "en": "Confirm each entry",
+       "ar": "أكّد كل قيد"
+      }
+     ]
+    },
+    {
+     "id": "e3",
+     "titleEn": "Tell one more person each year",
+     "titleAr": "أخبر شخصاً آخر كل سنة",
+     "bodyEn": "A list only one person knows is one accident away from being lost. One more trusted person a year is enough.",
+     "bodyAr": "قائمة يعرفها شخص واحد على بعد حادث من الضياع. شخص موثوق إضافي كل سنة يكفي.",
+     "tasks": [
+      {
+       "id": "e3t1",
+       "en": "Choose who to tell",
+       "ar": "اختر من تخبر"
+      },
+      {
+       "id": "e3t2",
+       "en": "Walk them through it",
+       "ar": "امشِ معهم على القائمة"
+      }
+     ]
+    },
+    {
+     "id": "e4",
+     "titleEn": "Keep a backup outside the phone",
+     "titleAr": "احفظ نسخة خارج الهاتف",
+     "bodyEn": "The binder is only useful if it survives the event it is for. Save a backup file and keep it somewhere a second person can reach.",
+     "bodyAr": "الملف مفيد فقط إن نجا من الحادثة التي أُعد لها. احفظ ملف نسخة احتياطية في مكان يصل إليه شخص ثانٍ.",
+     "tasks": [
+      {
+       "id": "e4t1",
+       "en": "Save a backup",
+       "ar": "احفظ نسخة"
+      },
+      {
+       "id": "e4t2",
+       "en": "Put it where the second person can find it",
+       "ar": "ضعها حيث يجدها الشخص الثاني"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "map",
+   "titleEn": "The full document map",
+   "titleAr": "خريطة الوثائق الكاملة",
+   "subtitleEn": "Seven areas, the documents inside each, and what to record about every one.",
+   "subtitleAr": "سبع مجالات، والوثائق داخل كل منها، وما يجب تسجيله عن كل واحدة.",
+   "items": [
+    {
+     "id": "mp1",
+     "titleEn": "Identity and civil status",
+     "titleAr": "الهوية والحالة المدنية",
+     "bodyEn": "The documents that prove who you are and who your family is. These are the ones an office asks for first and the ones that take weeks to replace.",
+     "bodyAr": "الوثائق التي تثبت من أنت ومن عائلتك. أول ما تطلبه الدوائر وأطول ما يستغرق استبداله أسابيع.",
+     "tasks": [
+      {
+       "id": "mp1-1",
+       "en": "Birth certificate",
+       "ar": "شهادة الميلاد"
+      },
+      {
+       "id": "mp1-2",
+       "en": "Passport and national ID",
+       "ar": "جواز السفر والهوية"
+      },
+      {
+       "id": "mp1-3",
+       "en": "Marriage or divorce record",
+       "ar": "عقد الزواج أو الطلاق"
+      },
+      {
+       "id": "mp1-4",
+       "en": "Residence or visa papers",
+       "ar": "أوراق الإقامة أو التأشيرة"
+      },
+      {
+       "id": "mp1-5",
+       "en": "Children's identity documents",
+       "ar": "وثائق هوية الأبناء"
+      }
+     ]
+    },
+    {
+     "id": "mp2",
+     "titleEn": "Property",
+     "titleAr": "العقار",
+     "bodyEn": "Deeds, leases, mortgages and the last tax bill. Record the registry number, not just the folder it lives in.",
+     "bodyAr": "السندات وعقود الإيجار والرهون وآخر فاتورة ضريبة. سجّل رقم السجل العقاري لا مكان الملف فقط.",
+     "tasks": [
+      {
+       "id": "mp2-1",
+       "en": "Deed or title",
+       "ar": "السند أو الملكية"
+      },
+      {
+       "id": "mp2-2",
+       "en": "Mortgage or loan reference",
+       "ar": "مرجع الرهن أو القرض"
+      },
+      {
+       "id": "mp2-3",
+       "en": "Lease, if you rent",
+       "ar": "عقد الإيجار إن كنت مستأجراً"
+      },
+      {
+       "id": "mp2-4",
+       "en": "Last property tax bill",
+       "ar": "آخر فاتورة ضريبة عقار"
+      }
+     ]
+    },
+    {
+     "id": "mp3",
+     "titleEn": "Money",
+     "titleAr": "المال",
+     "bodyEn": "Accounts, cards, pensions and anything with a beneficiary. Record the institution and the branch, never the password.",
+     "bodyAr": "الحسابات والبطاقات والمعاشات وكل ما له مستفيد. سجّل المؤسسة والفرع، ولا كلمة المرور أبداً.",
+     "tasks": [
+      {
+       "id": "mp3-1",
+       "en": "Each bank account",
+       "ar": "كل حساب بنكي"
+      },
+      {
+       "id": "mp3-2",
+       "en": "Pension or retirement account",
+       "ar": "حساب المعاش أو التقاعد"
+      },
+      {
+       "id": "mp3-3",
+       "en": "Investment or brokerage",
+       "ar": "حساب استثمار أو وساطة"
+      },
+      {
+       "id": "mp3-4",
+       "en": "Any debt and who holds it",
+       "ar": "أي دين ومن يحمله"
+      }
+     ]
+    },
+    {
+     "id": "mp4",
+     "titleEn": "Insurance",
+     "titleAr": "التأمين",
+     "bodyEn": "Life, health, home, car and travel. The policy number and the claims line are the two facts someone needs at 3am.",
+     "bodyAr": "الحياة والصحة والمنزل والسيارة والسفر. رقم البوليصة وخط المطالبات هما الحقيقتان المطلوبتان في الثالثة فجراً.",
+     "tasks": [
+      {
+       "id": "mp4-1",
+       "en": "Life policy and beneficiary",
+       "ar": "بوليصة الحياة والمستفيد"
+      },
+      {
+       "id": "mp4-2",
+       "en": "Health policy and card",
+       "ar": "بوليصة الصحة والبطاقة"
+      },
+      {
+       "id": "mp4-3",
+       "en": "Home and car policies",
+       "ar": "بوليصة المنزل والسيارة"
+      },
+      {
+       "id": "mp4-4",
+       "en": "Claims phone lines",
+       "ar": "خطوط المطالبات"
+      }
+     ]
+    },
+    {
+     "id": "mp5",
+     "titleEn": "Medical",
+     "titleAr": "الصحة",
+     "bodyEn": "Conditions, medicines, allergies, the doctor and the hospital. One entry a stranger could hand to a paramedic.",
+     "bodyAr": "الأمراض والأدوية والحساسية والطبيب والمستشفى. قيد واحد يستطيع غريب تسليمه لمسعف.",
+     "tasks": [
+      {
+       "id": "mp5-1",
+       "en": "Conditions and medicines",
+       "ar": "الأمراض والأدوية"
+      },
+      {
+       "id": "mp5-2",
+       "en": "Allergies",
+       "ar": "الحساسية"
+      },
+      {
+       "id": "mp5-3",
+       "en": "Doctor and hospital",
+       "ar": "الطبيب والمستشفى"
+      },
+      {
+       "id": "mp5-4",
+       "en": "Vaccination record",
+       "ar": "سجل التطعيمات"
+      }
+     ]
+    },
+    {
+     "id": "mp6",
+     "titleEn": "Digital",
+     "titleAr": "الرقمي",
+     "bodyEn": "The accounts that hold money, photographs or identity. Email first, because it resets everything else.",
+     "bodyAr": "الحسابات التي تحمل مالاً أو صوراً أو هوية. البريد أولاً لأنه يعيد تعيين كل الباقي.",
+     "tasks": [
+      {
+       "id": "mp6-1",
+       "en": "Main email",
+       "ar": "البريد الرئيسي"
+      },
+      {
+       "id": "mp6-2",
+       "en": "Phone contract and number",
+       "ar": "عقد الهاتف والرقم"
+      },
+      {
+       "id": "mp6-3",
+       "en": "Cloud storage and photo accounts",
+       "ar": "التخزين السحابي وحسابات الصور"
+      },
+      {
+       "id": "mp6-4",
+       "en": "Password manager and its recovery route",
+       "ar": "مدير كلمات المرور وطريق استرداده"
+      }
+     ]
+    },
+    {
+     "id": "mp7",
+     "titleEn": "Work and business",
+     "titleAr": "العمل والتجارة",
+     "bodyEn": "Contracts, licences, tax registration and the person who would take over. Even a freelance business has three documents somebody else would need.",
+     "bodyAr": "العقود والتراخيص والتسجيل الضريبي ومن سيتولى. حتى العمل الحر له ثلاث وثائق يحتاجها شخص آخر.",
+     "tasks": [
+      {
+       "id": "mp7-1",
+       "en": "Work contract or client agreements",
+       "ar": "عقد العمل أو اتفاقيات العملاء"
+      },
+      {
+       "id": "mp7-2",
+       "en": "Tax registration",
+       "ar": "التسجيل الضريبي"
+      },
+      {
+       "id": "mp7-3",
+       "en": "Licences and memberships",
+       "ar": "التراخيص والعضويات"
+      },
+      {
+       "id": "mp7-4",
+       "en": "Who takes over, and how to reach them",
+       "ar": "من يتولى وكيف يُبلغ"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "first48",
+   "titleEn": "The first 48 hours",
+   "titleAr": "أول 48 ساعة",
+   "subtitleEn": "What to do in order when something has happened to you, or to someone you are responsible for.",
+   "subtitleAr": "ما تفعله بالترتيب حين يحدث شيء لك أو لمن أنت مسؤول عنه.",
+   "items": [
+    {
+     "id": "f1",
+     "titleEn": "Open the binder before you call anyone",
+     "titleAr": "افتح الملف قبل أن تتصل بأحد",
+     "bodyEn": "The first hour is spent answering the same four questions: who, where, which policy, which doctor. The binder answers them in one screen.",
+     "bodyAr": "الساعة الأولى تُصرف في الإجابة عن الأسئلة الأربعة نفسها: من، وأين، وأي بوليصة، وأي طبيب. الملف يجيب عنها في شاشة واحدة.",
+     "tasks": [
+      {
+       "id": "f1-1",
+       "en": "Open the medical entry",
+       "ar": "افتح قيد الصحة"
+      },
+      {
+       "id": "f1-2",
+       "en": "Open the insurance entry",
+       "ar": "افتح قيد التأمين"
+      }
+     ]
+    },
+    {
+     "id": "f2",
+     "titleEn": "Do not cancel anything on day one",
+     "titleAr": "لا تلغِ شيئاً في اليوم الأول",
+     "bodyEn": "Phones, cards and accounts are easy to stop and hard to restart. Freeze what must be frozen, and leave the rest for the week after.",
+     "bodyAr": "الهواتف والبطاقات والحسابات سهلة الإيقاف وصعبة الإعادة. جمّد ما يجب تجميده واترك الباقي للأسبوع التالي.",
+     "tasks": [
+      {
+       "id": "f2-1",
+       "en": "List what must be frozen",
+       "ar": "اكتب ما يجب تجميده"
+      }
+     ]
+    },
+    {
+     "id": "f3",
+     "titleEn": "Tell three people, and write down who",
+     "titleAr": "أخبر ثلاثة واكتب من",
+     "bodyEn": "One family member, one person who can act, one employer or school. A short list with dates stops the same news being told five times badly.",
+     "bodyAr": "فرد من العائلة وشخص يستطيع التصرف وصاحب عمل أو مدرسة. قائمة قصيرة بالتواريخ تمنع إبلاغ الخبر نفسه خمس مرات بشكل سيئ.",
+     "tasks": [
+      {
+       "id": "f3-1",
+       "en": "Write the three names",
+       "ar": "اكتب الأسماء الثلاثة"
+      },
+      {
+       "id": "f3-2",
+       "en": "Note who was told and when",
+       "ar": "دوّن من أُبلغ ومتى"
+      }
+     ]
+    },
+    {
+     "id": "f4",
+     "titleEn": "Collect the papers in one place",
+     "titleAr": "اجمع الأوراق في مكان",
+     "bodyEn": "Certificates, policies and identity documents, physically in one folder, even if the binder has their locations. Offices still ask for paper.",
+     "bodyAr": "الشهادات والبوالص ووثائق الهوية، مادياً في ملف واحد، حتى لو كان الملف يذكر أماكنها. الدوائر ما تزال تطلب ورقاً.",
+     "tasks": [
+      {
+       "id": "f4-1",
+       "en": "Make the physical folder",
+       "ar": "جهّز الملف الورقي"
+      }
+     ]
+    },
+    {
+     "id": "f5",
+     "titleEn": "Note every reference number",
+     "titleAr": "دوّن كل رقم مرجعي",
+     "bodyEn": "Claim numbers, case numbers, the name of each person you spoke to. The week after an event is a fog, and the notes are the memory.",
+     "bodyAr": "أرقام المطالبات وأرقام الملفات واسم كل من كلمته. الأسبوع التالي للحادث ضباب، والملاحظات هي الذاكرة.",
+     "tasks": [
+      {
+       "id": "f5-1",
+       "en": "Add each reference as a note",
+       "ar": "أضف كل مرجع كملاحظة"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "notify",
+   "titleEn": "Who to notify, and in what order",
+   "titleAr": "من تُبلغ وبأي ترتيب",
+   "subtitleEn": "Five calls that each unlock the next one.",
+   "subtitleAr": "خمس مكالمات كل واحدة تفتح التي بعدها.",
+   "items": [
+    {
+     "id": "nt1",
+     "titleEn": "Employer or school",
+     "titleAr": "صاحب العمل أو المدرسة",
+     "bodyEn": "First, because it buys time. A single call about the next few days is easier than an absence explained later.",
+     "bodyAr": "أولاً، لأنه يشتري وقتاً. مكالمة واحدة عن الأيام القادمة أسهل من غياب يُفسَّر لاحقاً.",
+     "tasks": [
+      {
+       "id": "nt1-1",
+       "en": "Call and note who you spoke to",
+       "ar": "اتصل ودوّن من كلمته"
+      }
+     ]
+    },
+    {
+     "id": "nt2",
+     "titleEn": "Bank",
+     "titleAr": "البنك",
+     "bodyEn": "Cards, standing orders and access. Ask what they need in writing before you turn up at a branch with the wrong document.",
+     "bodyAr": "البطاقات والأوامر الدائمة والوصول. اسأل عمّا يحتاجونه كتابةً قبل الحضور لفرع بوثيقة خاطئة.",
+     "tasks": [
+      {
+       "id": "nt2-1",
+       "en": "Ask what documents they need",
+       "ar": "اسأل عن الوثائق المطلوبة"
+      }
+     ]
+    },
+    {
+     "id": "nt3",
+     "titleEn": "Insurer",
+     "titleAr": "شركة التأمين",
+     "bodyEn": "Within the policy's reporting window, with the policy number and the date. The first notice can be short; the details come later.",
+     "bodyAr": "خلال مهلة الإبلاغ في البوليصة، برقم البوليصة والتاريخ. الإشعار الأول يمكن أن يكون قصيراً والتفاصيل لاحقاً.",
+     "tasks": [
+      {
+       "id": "nt3-1",
+       "en": "Send the first notice",
+       "ar": "أرسل الإشعار الأول"
+      }
+     ]
+    },
+    {
+     "id": "nt4",
+     "titleEn": "Utilities and landlord",
+     "titleAr": "الخدمات والمالك",
+     "bodyEn": "If the property will be empty, tell the utility companies and whoever owns the building. An empty flat with a running tap is a second loss.",
+     "bodyAr": "إن كان العقار سيخلو، أبلغ شركات الخدمات ومن يملك المبنى. شقة خالية بصنبور مفتوح خسارة ثانية.",
+     "tasks": [
+      {
+       "id": "nt4-1",
+       "en": "List the utilities",
+       "ar": "اكتب الخدمات"
+      }
+     ]
+    },
+    {
+     "id": "nt5",
+     "titleEn": "Subscriptions and deliveries",
+     "titleAr": "الاشتراكات والتوصيل",
+     "bodyEn": "Anything that charges monthly or delivers to the door. These are the ones that keep running quietly for a year.",
+     "bodyAr": "كل ما يخصم شهرياً أو يوصّل للباب. هذه هي التي تستمر بصمت سنة.",
+     "tasks": [
+      {
+       "id": "nt5-1",
+       "en": "List the recurring charges",
+       "ar": "اكتب الخصومات المتكررة"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
