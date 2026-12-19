@@ -25,6 +25,25 @@ class SignaturePage extends StatelessWidget {
 
     Widget block(String title, String area, IconData icon) {
       final items = inArea(area);
+      if (items.isEmpty) {
+        return Padding(
+          padding: const EdgeInsets.only(bottom: 4),
+          child: Row(
+            children: [
+              Icon(icon, size: 18, color: p.ink.withValues(alpha: 0.45)),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(
+                  '$title · ${s.t('nothingShort')}',
+                  style: theme.textTheme.bodyMedium?.copyWith(
+                    color: p.ink.withValues(alpha: 0.55),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        );
+      }
       return SectionCard(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -52,16 +71,33 @@ class SignaturePage extends StatelessWidget {
                         builder: (_) => RecordEditorPage(record: item),
                       ),
                     ),
-                    child: Column(
+                    child: Row(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(
-                          '${item['document'] ?? ''}',
-                          style: theme.textTheme.bodyLarge,
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                '${item['document'] ?? ''}',
+                                style: theme.textTheme.bodyLarge,
+                              ),
+                              Text(
+                                '${item['location'] ?? ''}',
+                                style: theme.textTheme.bodySmall,
+                              ),
+                            ],
+                          ),
                         ),
-                        Text(
-                          '${item['location'] ?? ''}',
-                          style: theme.textTheme.bodySmall,
+                        Padding(
+                          padding: const EdgeInsets.only(left: 8, top: 2),
+                          child: Icon(
+                            item['done'] == true
+                                ? Icons.check_circle_outline
+                                : Icons.radio_button_unchecked,
+                            size: 18,
+                            color: item['done'] == true ? p.primary : p.accent,
+                          ),
                         ),
                       ],
                     ),
@@ -72,11 +108,12 @@ class SignaturePage extends StatelessWidget {
       );
     }
 
-    final reviewed = c.records.where((r) {
+    final notGathered = c.records.where((r) => r['done'] != true).length;
+    DateTime? oldest;
+    for (final r in c.records) {
       final d = parseDate(r['reviewed']);
-      if (d == null) return false;
-      return d.isBefore(DateTime.now());
-    }).length;
+      if (d != null && (oldest == null || d.isBefore(oldest))) oldest = d;
+    }
 
     return Scaffold(
       floatingActionButton: FloatingActionButton.extended(
@@ -121,6 +158,12 @@ class SignaturePage extends StatelessWidget {
           block(s.t('areaInsurance'), 'insurance', Icons.policy_outlined),
           const SizedBox(height: 10),
           block(s.t('areaIdentity'), 'identity', Icons.badge_outlined),
+          const SizedBox(height: 10),
+          block(s.t('areaProperty'), 'property', Icons.home_outlined),
+          const SizedBox(height: 10),
+          block(s.t('areaMoney'), 'money', Icons.savings_outlined),
+          const SizedBox(height: 10),
+          block(s.t('areaDigital'), 'digital', Icons.devices_outlined),
           const SizedBox(height: 14),
           SectionCard(
             child: Row(
@@ -134,15 +177,22 @@ class SignaturePage extends StatelessWidget {
                 ),
                 Expanded(
                   child: Figure(
-                    value: '$reviewed',
-                    label: s.t('needReview'),
-                    color: reviewed > 0 ? p.accent : p.primary,
+                    value: '$notGathered',
+                    label: s.t('notGathered'),
+                    color: notGathered > 0 ? p.accent : p.primary,
                     size: 24,
                   ),
                 ),
               ],
             ),
           ),
+          if (oldest != null) ...[
+            const SizedBox(height: 8),
+            Text(
+              '${s.t('oldestReview')}: ${formatDate(oldest, arabic)}',
+              style: theme.textTheme.bodySmall,
+            ),
+          ],
         ],
       ),
     );
