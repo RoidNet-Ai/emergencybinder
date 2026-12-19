@@ -1,8 +1,8 @@
-# Family Binder: Documents & Wishes
+# Family Binder
 
 One place that records where each important document is, who holds it, and when it was last checked: identity, insurance, money, property, medical and digital accounts.
 
-ملف العائلة: الوثائق والرغبات
+ملف العائلة
 
 ## What it is
 

@@ -1,8 +1,8 @@
 {
  "id": "emergencybinder",
  "package": "com.roidnet.emergencybinder",
- "nameEn": "Family Binder: Documents & Wishes",
- "nameAr": "ملف العائلة: الوثائق والرغبات",
+ "nameEn": "Family Binder",
+ "nameAr": "ملف العائلة",
  "taglineEn": "Where everything is, so nobody has to guess",
  "taglineAr": "أين كل شيء، حتى لا يضطر أحد للتخمين",
  "descriptionEn": "One place that records where each important document is, who holds it, and when it was last checked: identity, insurance, money, property, medical and digital accounts.",
@@ -254,5 +254,35 @@
    "done": true,
    "note": ""
   }
- ]
+ ],
+ "listing": {
+  "titleEn": "Family Binder",
+  "titleAr": "ملف العائلة",
+  "subtitleEn": "Where everything is",
+  "subtitleAr": "أين كل وثيقة",
+  "shortEn": "Where each document is, who holds it, and when it was last checked.",
+  "shortAr": "أين كل وثيقة ومن يحتفظ بها ومتى روجعت آخر مرة.",
+  "keywordsEn": "documents,family,emergency,will,insurance,records,estate,digital accounts,offline",
+  "keywordsAr": "وثائق,عائلة,طوارئ,وصية,تأمين,سجلات,حسابات رقمية,دون,إنترنت",
+  "bodyEn": [
+   "One place that records where each important document is, who holds it, and when it was last checked, so nobody has to guess at the worst possible moment.",
+   "The areas are the ones that matter: identity, insurance, money, property, medical, and the digital accounts that hold everything else. Each entry says the location, the holder and the review date, and the app shows what has gone longest without a check.",
+   "The first-48-hours page lists what to do and who to call in order, and the notify page keeps the people and companies that need telling, so the list exists before it is needed.",
+   "A calculator covers the one number families are always short of: what is needed to keep the household running for a month, and for three.",
+   "Offline, no account, English and Arabic. It holds twelve entries as it stands; the one-time Pro unlock removes the ads and lifts that limit."
+  ],
+  "bodyAr": [
+   "مكان واحد يسجّل أين كل وثيقة مهمة، ومن يحتفظ بها، ومتى روجعت آخر مرة، فلا يضطر أحد إلى التخمين في أسوأ لحظة.",
+   "المجالات هي التي تهم: الهوية والتأمين والمال والعقار والصحة والحسابات الرقمية التي تحمل الباقي. وكل سجل يذكر المكان والحائز وتاريخ المراجعة، ويعرض التطبيق ما طالت مراجعته.",
+   "تعرض صفحة أول 48 ساعة ما يجب فعله ومن يُتصل به بالترتيب، وتحفظ صفحة الإبلاغ الأشخاص والجهات التي يجب إخبارها، فتكون القائمة موجودة قبل الحاجة إليها.",
+   "حاسبة تغطي الرقم الذي تفتقده الأسر دائماً: ما يلزم لإدارة البيت شهراً، ولثلاثة أشهر.",
+   "يعمل دون إنترنت، بلا حساب، بالعربية والإنجليزية. يحفظ اثني عشر سجلاً كما هو، وفتح Pro لمرة واحدة يزيل الإعلانات ويرفع ذلك الحد."
+  ],
+  "notClaim": [
+   "No legal advice and no will drafting: it records where things are.",
+   "No password storage and no password manager.",
+   "No sharing with family members; the record stays on this phone."
+  ]
+ },
+ "descriptionAr": "مكان واحد يسجّل أين كل وثيقة مهمة ومن يحتفظ بها ومتى روجعت، فلا يضطر أحد إلى التخمين في أسوأ لحظة."
 }
