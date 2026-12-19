@@ -220,7 +220,7 @@ class SignaturePage extends StatelessWidget {
                     }),
                     style: theme.textTheme.bodyMedium,
                   )
-                else
+                else if (!gaps.anythingWrong)
                   Text(s.t('gapsNone'), style: theme.textTheme.bodyMedium),
                 if (gaps.overdue > 0) ...[
                   const SizedBox(height: 4),
