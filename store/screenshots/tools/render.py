@@ -185,10 +185,16 @@ def main():
     for lang in langs:
         if args.profile in ("apple", "both"):
             for i, s in enumerate(cfg.FRAMES, start=1):
+                # A frame can be held for one language: the number stays reserved
+                # so the set does not have to be renumbered when it comes back.
+                if lang in s.get("hold", ()):
+                    continue
                 frame(s, lang, os.path.join(args.out, "app-store", lang, "%02d.png" % i))
                 made += 1
         if args.profile in ("play", "both"):
             for i, s in enumerate(cfg.FRAMES, start=1):
+                if lang in s.get("hold", ()):
+                    continue
                 frame(s, lang, os.path.join(args.out, "google-play", lang, "%02d.png" % i),
                       profile="play")
                 made += 1

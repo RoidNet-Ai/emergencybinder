@@ -89,6 +89,12 @@ FRAMES = [
         bottom={"apple": (1950, 1740), "play": (1560, 1370)},
         cap_en="What is missing, who to call, and where every paper lives",
         cap_ar="ما ينقص، ومن تُتصل به، وأين توجد كل ورقة",
+        # Held in Arabic: the "ما ينقص" card drops the count on its first line
+        # ("فات تاريخ مراجعة." where English says "2 review dates have passed.")
+        # while its second line keeps a correct dual, and the card reserves more
+        # height than its content uses. Both are with the app owner. The English
+        # frame ships; this number stays reserved until the fix lands.
+        hold=("ar",),
     ),
 ]
 
