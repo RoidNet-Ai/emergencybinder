@@ -20,6 +20,7 @@
  "lib/core/guest_summary.dart",
  "lib/core/iap_config.dart",
  "lib/core/l10n.dart",
+ "lib/core/renewal_plan.dart",
  "lib/core/theme.dart",
  "lib/core/year_summary.dart",
  "lib/data/spec.dart",
@@ -48,5 +49,6 @@
  "test/cost_split_test.dart",
  "test/due_state_test.dart",
  "test/guest_summary_test.dart",
+ "test/renewal_plan_test.dart",
  "test/year_summary_test.dart"
 ]
