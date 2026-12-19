@@ -243,7 +243,7 @@
    "area": "identity",
    "location": "Study, top drawer",
    "holder": "Both",
-   "reviewed": "2026-01-10",
+   "reviewed": "2027-06-01",
    "done": true,
    "note": "The expiry date is printed on the document."
   },
@@ -252,7 +252,7 @@
    "area": "insurance",
    "location": "Shared online folder",
    "holder": "Both",
-   "reviewed": "2026-03-02",
+   "reviewed": "2027-03-02",
    "done": true,
    "note": "Policy number goes here."
   },
@@ -261,8 +261,8 @@
    "area": "property",
    "location": "Solicitor, Kadıköy",
    "holder": "Both",
-   "reviewed": "2024-09-14",
-   "done": false,
+   "reviewed": "2026-10-14",
+   "done": true,
    "note": "Review due."
   },
   {
@@ -270,8 +270,8 @@
    "area": "property",
    "location": "Hall, key box",
    "holder": "Neighbour",
-   "reviewed": "2025-06-01",
-   "done": true,
+   "reviewed": "2027-09-01",
+   "done": false,
    "note": ""
   }
  ],
@@ -312,7 +312,7 @@
     "area": "identity",
     "location": "Study, top drawer",
     "holder": "Both",
-    "reviewed": "2026-01-10",
+    "reviewed": "2027-06-01",
     "done": true,
     "note": "The expiry date is printed on the document."
    },
@@ -321,7 +321,7 @@
     "area": "insurance",
     "location": "Shared online folder",
     "holder": "Both",
-    "reviewed": "2026-03-02",
+    "reviewed": "2027-03-02",
     "done": true,
     "note": "Policy number goes here."
    },
@@ -330,8 +330,8 @@
     "area": "property",
     "location": "Solicitor, Kadıköy",
     "holder": "Both",
-    "reviewed": "2024-09-14",
-    "done": false,
+    "reviewed": "2026-10-14",
+    "done": true,
     "note": "Review due."
    },
    {
@@ -339,8 +339,8 @@
     "area": "property",
     "location": "Hall, key box",
     "holder": "Neighbour",
-    "reviewed": "2025-06-01",
-    "done": true,
+    "reviewed": "2027-09-01",
+    "done": false,
     "note": ""
    }
   ],
@@ -350,7 +350,7 @@
     "area": "identity",
     "location": "المكتب، الدرج الأعلى",
     "holder": "الطرفان",
-    "reviewed": "2026-01-10",
+    "reviewed": "2027-06-01",
     "done": true,
     "note": "تاريخ الانتهاء مكتوب في الوثيقة نفسها."
    },
@@ -359,7 +359,7 @@
     "area": "insurance",
     "location": "مجلد مشترك على الإنترنت",
     "holder": "الطرفان",
-    "reviewed": "2026-03-02",
+    "reviewed": "2027-03-02",
     "done": true,
     "note": "رقم الوثيقة يُكتب هنا."
    },
@@ -368,8 +368,8 @@
     "area": "property",
     "location": "عند المحامي، قاضي كوي",
     "holder": "الطرفان",
-    "reviewed": "2024-09-14",
-    "done": false,
+    "reviewed": "2026-10-14",
+    "done": true,
     "note": "المراجعة مطلوبة."
    },
    {
@@ -377,8 +377,8 @@
     "area": "property",
     "location": "المدخل، صندوق المفاتيح",
     "holder": "الجار",
-    "reviewed": "2025-06-01",
-    "done": true,
+    "reviewed": "2027-09-01",
+    "done": false,
     "note": ""
    }
   ]

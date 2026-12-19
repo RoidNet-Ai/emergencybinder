@@ -36,8 +36,8 @@ void main() {
   // ("identity", "insurance"), which are data, not copy, and are the same in
   // every language by design.
   Set<String> proseFields() => {
-        for (final f in (spec['fields'] as List?) ?? const [])
-          if ((f as Map)['type'] == 'text' || f['type'] == 'note') f['id'] as String,
+        for (final f in ((spec['fields'] as List?) ?? const []).cast<Map>())
+          if (f['type'] == 'text' || f['type'] == 'note') f['id'] as String,
       };
 
   test('every locale has the same rows, fields and figures as the example', () {
@@ -82,6 +82,11 @@ void main() {
         for (final field in prose) {
           final english = plain[field];
           if (english is! String || english.trim().isEmpty) continue;
+          // A code, a barcode or a serial carries no prose and is the same in
+          // every language; anything declared as a name is the same too.
+          final hasLetters = RegExp(r'[A-Za-z\u0600-\u06FF]').hasMatch(english);
+          final allowed = ((spec['seedLatinOk'] as List?) ?? const []).cast<String>();
+          if (!hasLetters || allowed.contains(english)) continue;
           final translated = localized[field];
           expect(translated, isA<String>(), reason: '$locale row $i lost $field');
           expect(translated, isNot(english),
@@ -107,6 +112,30 @@ void main() {
         final token = match.group(0)!;
         expect(allowed.contains(token) || allowed.contains(value), isTrue,
             reason: 'Arabic seed row has English in it: "$value" (word: $token)');
+      }
+    }
+  });
+
+  test('every choice value is an option the field actually offers', () {
+    if (example.isEmpty) return;
+    final options = <String, List<String>>{
+      for (final f in ((spec['fields'] as List?) ?? const []).cast<Map>())
+        if (f['type'] == 'choice')
+          f['id'] as String: [
+            for (final o in (f['options'] as List?) ?? const [])
+              (o is Map ? o['id'] : o).toString(),
+          ],
+    };
+    for (final locale in ['', ...byLocale.keys]) {
+      final rows = (locale.isEmpty ? example : byLocale[locale] as List).cast<Map>();
+      for (var i = 0; i < rows.length; i++) {
+        for (final entry in options.entries) {
+          final value = rows[i][entry.key];
+          if (value == null || value == '') continue;
+          expect(entry.value, contains(value),
+              reason: '${locale.isEmpty ? 'example' : locale} row $i sets '
+                  '${entry.key} to "$value", which is not one of ${entry.value}');
+        }
       }
     }
   });
