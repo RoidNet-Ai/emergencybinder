@@ -245,16 +245,16 @@
    "holder": "Both",
    "reviewed": "2026-01-10",
    "done": true,
-   "note": "Expires 2031."
+   "note": "The expiry date is printed on the document."
   },
   {
    "document": "Insurance policy",
    "area": "insurance",
    "location": "Shared online folder",
-   "holder": "Me",
+   "holder": "Both",
    "reviewed": "2026-03-02",
    "done": true,
-   "note": "Policy number in the note."
+   "note": "Policy number goes here."
   },
   {
    "document": "Will",
@@ -263,7 +263,7 @@
    "holder": "Both",
    "reviewed": "2024-09-14",
    "done": false,
-   "note": "Needs review after the move."
+   "note": "Review due."
   },
   {
    "document": "Spare keys",
@@ -304,5 +304,83 @@
    "No sharing with family members; the record stays on this phone."
   ]
  },
- "descriptionAr": "مكان واحد يسجّل أين كل وثيقة مهمة ومن يحتفظ بها ومتى روجعت، فلا يضطر أحد إلى التخمين في أسوأ لحظة."
+ "descriptionAr": "مكان واحد يسجّل أين كل وثيقة مهمة ومن يحتفظ بها ومتى روجعت، فلا يضطر أحد إلى التخمين في أسوأ لحظة.",
+ "exampleI18n": {
+  "en": [
+   {
+    "document": "Passport",
+    "area": "identity",
+    "location": "Study, top drawer",
+    "holder": "Both",
+    "reviewed": "2026-01-10",
+    "done": true,
+    "note": "The expiry date is printed on the document."
+   },
+   {
+    "document": "Insurance policy",
+    "area": "insurance",
+    "location": "Shared online folder",
+    "holder": "Both",
+    "reviewed": "2026-03-02",
+    "done": true,
+    "note": "Policy number goes here."
+   },
+   {
+    "document": "Will",
+    "area": "property",
+    "location": "Solicitor, Kadıköy",
+    "holder": "Both",
+    "reviewed": "2024-09-14",
+    "done": false,
+    "note": "Review due."
+   },
+   {
+    "document": "Spare keys",
+    "area": "property",
+    "location": "Hall, key box",
+    "holder": "Neighbour",
+    "reviewed": "2025-06-01",
+    "done": true,
+    "note": ""
+   }
+  ],
+  "ar": [
+   {
+    "document": "جواز السفر",
+    "area": "identity",
+    "location": "المكتب، الدرج الأعلى",
+    "holder": "الطرفان",
+    "reviewed": "2026-01-10",
+    "done": true,
+    "note": "تاريخ الانتهاء مكتوب في الوثيقة نفسها."
+   },
+   {
+    "document": "وثيقة التأمين",
+    "area": "insurance",
+    "location": "مجلد مشترك على الإنترنت",
+    "holder": "الطرفان",
+    "reviewed": "2026-03-02",
+    "done": true,
+    "note": "رقم الوثيقة يُكتب هنا."
+   },
+   {
+    "document": "الوصية",
+    "area": "property",
+    "location": "عند المحامي، قاضي كوي",
+    "holder": "الطرفان",
+    "reviewed": "2024-09-14",
+    "done": false,
+    "note": "المراجعة مطلوبة."
+   },
+   {
+    "document": "مفاتيح احتياطية",
+    "area": "property",
+    "location": "المدخل، صندوق المفاتيح",
+    "holder": "الجار",
+    "reviewed": "2025-06-01",
+    "done": true,
+    "note": ""
+   }
+  ]
+ }
 }
