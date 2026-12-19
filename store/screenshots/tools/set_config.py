@@ -23,11 +23,9 @@ app's own captures, by finding the blank bands between blocks:
     card. A crop shorter than the floor leaves a strip of blank paper under the
     app, a crop taller than the cap slices whatever is at the card edge.
 
-Home earns no frame yet: the all-clear line on it (lib/ui/signature_page.dart)
-printed "no review date has passed" above the count of review dates that have
-passed, so the screen contradicted itself. 884bb12 fixes that line and adds
-test/allclear_line_test.dart; home goes in on the word of whoever owns the queue,
-not before.
+Home is the fifth frame. Its all-clear line (lib/ui/signature_page.dart) used to
+say "no review date has passed" above the count of review dates that had passed;
+884bb12 fixes that, and these captures come from that head.
 """
 
 APP = {
@@ -79,6 +77,18 @@ FRAMES = [
         bottom={"apple": (2030, 1890), "play": (1985, 1850)},
         cap_en="Everything a neighbour would need to run the house for a week",
         cap_ar="كل ما يحتاجه الجار ليدير البيت أسبوعاً",
+    ),
+    # The start page, which is where a store listing should begin: it says what
+    # the app is for and then shows the app doing its job - two review dates
+    # past, two documents still unconfirmed. The crop opens below the app's own
+    # name line, because the frame's eyebrow already carries the name and a
+    # frame does not say it twice, and it stops in the paper below the last card.
+    dict(
+        capture="home",
+        offset={"apple": (100, 100), "play": (500, 400)},
+        bottom={"apple": (1950, 1740), "play": (1560, 1370)},
+        cap_en="What is missing, who to call, and where every paper lives",
+        cap_ar="ما ينقص، ومن تُتصل به، وأين توجد كل ورقة",
     ),
 ]
 

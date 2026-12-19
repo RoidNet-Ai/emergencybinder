@@ -39,6 +39,14 @@ language's own capture. A crop shorter than the card's floor leaves a blank pape
 strip inside the device; a crop taller than the card's cap gets sliced by the
 device edge at a place you did not choose.
 
+## The crop's height decides the card's height
+
+The card is built to the crop's aspect: `card_h = crop_h * (396/crop_w) * phone_scale`.
+Past roughly 630 css px tall on App Store or 470 on Play, the phone is scaled up
+to fill the frame's height and clipped sideways at the canvas edge - the frame
+looks like a screen shot too close, with the card running off both sides. Shorten
+the window or move its top down; do not just widen the crop.
+
 ## The graphics clip too
 
 The feature and search graphics show the same capture on a smaller device, so
