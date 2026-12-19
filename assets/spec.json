@@ -185,8 +185,12 @@
    "gapsNone": "Every area has something recorded, and no review date has passed.",
    "gapsOverdue.one": "{n} review date has passed.",
    "gapsOverdue.many": "{n} review dates have passed.",
+   "gapsOverdue.two": "{n} review dates have passed.",
+   "gapsOverdue.few": "{n} review dates have passed.",
    "gapsUnconfirmed.one": "{n} document is not confirmed yet.",
    "gapsUnconfirmed.many": "{n} documents are not confirmed yet.",
+   "gapsUnconfirmed.two": "{n} documents are not confirmed yet.",
+   "gapsUnconfirmed.few": "{n} documents are not confirmed yet.",
    "oldestReviewLine": "Oldest review {date}, {state}"
   },
   "ar": {
