@@ -6,6 +6,7 @@ import '../core/l10n.dart';
 import '../core/theme.dart';
 import '../data/spec.dart';
 import '../data/store.dart';
+import '../ui/profile_page.dart';
 import '../ui/record_editor.dart';
 import '../ui/widgets.dart';
 
@@ -145,6 +146,43 @@ class SignaturePage extends StatelessWidget {
           const SizedBox(height: 6),
           Text(s.t('startHereBody'), style: theme.textTheme.bodyMedium),
           const SizedBox(height: 16),
+          if (c.spec.profile != null) ...[
+            SectionCard(
+              child: InkWell(
+                onTap: () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(builder: (_) => const ProfilePage()),
+                ),
+                child: Row(
+                  children: [
+                    Container(
+                      width: 44,
+                      height: 44,
+                      decoration: BoxDecoration(
+                        color: p.primarySoft,
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                      child: Icon(Icons.folder_shared_outlined, color: p.primary),
+                    ),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(s.t('childCardTitle'),
+                              style: theme.textTheme.titleMedium),
+                          const SizedBox(height: 2),
+                          Text(s.t('childCardBody'),
+                              style: theme.textTheme.bodySmall),
+                        ],
+                      ),
+                    ),
+                    Icon(Icons.chevron_right, color: p.inkSoft),
+                  ],
+                ),
+              ),
+            ),
+            const SizedBox(height: 16),
+          ],
           Container(
             padding: const EdgeInsets.all(16),
             decoration: BoxDecoration(

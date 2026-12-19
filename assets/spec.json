@@ -29,6 +29,161 @@
   "groupField": "area",
   "doneField": "done"
  },
+ "profile": {
+  "titleEn": "The household, on one page",
+  "titleAr": "البيت في صفحة واحدة",
+  "introEn": "The page someone opens when they cannot ask you. Who lives here, who to call, where the papers are, and how the house runs. Copy it as a message before you need it.",
+  "introAr": "الصفحة التي يفتحها أحدهم حين لا يستطيع سؤالك. من يسكن هنا، ومن يتصل به، وأين الأوراق، وكيف يسير البيت. انسخها رسالةً قبل أن تحتاجها.",
+  "groups": [
+   {
+    "id": "people",
+    "titleEn": "Who lives here",
+    "titleAr": "من يسكن هنا",
+    "fields": [
+     {
+      "id": "household",
+      "labelEn": "Everyone in the house",
+      "labelAr": "كل من في البيت",
+      "hintEn": "Names, ages, and who is the child of whom",
+      "hintAr": "الأسماء والأعمار ومن هو ابن من",
+      "type": "long"
+     },
+     {
+      "id": "firstCall",
+      "labelEn": "Call first",
+      "labelAr": "اتصل أولاً",
+      "hintEn": "Name, relation, number",
+      "hintAr": "الاسم، الصلة، الرقم"
+     },
+     {
+      "id": "secondCall",
+      "labelEn": "Call second",
+      "labelAr": "اتصل ثانياً",
+      "hintEn": "Someone who can make decisions",
+      "hintAr": "شخص يستطيع اتخاذ القرار"
+     },
+     {
+      "id": "doctor",
+      "labelEn": "Family doctor",
+      "labelAr": "طبيب العائلة",
+      "hintEn": "Practice and number",
+      "hintAr": "العيادة والرقم"
+     },
+     {
+      "id": "conditions",
+      "labelEn": "Conditions and medication",
+      "labelAr": "الحالات والأدوية",
+      "hintEn": "Who takes what, and where it is kept",
+      "hintAr": "من يأخذ ماذا، وأين يُحفظ",
+      "type": "long"
+     },
+     {
+      "id": "school",
+      "labelEn": "School and nursery",
+      "labelAr": "المدرسة والحضانة",
+      "hintEn": "Name, number, and who may collect",
+      "hintAr": "الاسم والرقم ومن يحق له الاستلام"
+     }
+    ]
+   },
+   {
+    "id": "papers",
+    "titleEn": "Where the papers are",
+    "titleAr": "أين الأوراق",
+    "fields": [
+     {
+      "id": "binder",
+      "labelEn": "The binder or folder",
+      "labelAr": "الملف أو الحافظة",
+      "hintEn": "The drawer, the shelf, the room",
+      "hintAr": "الدرج، الرف، الغرفة"
+     },
+     {
+      "id": "safe",
+      "labelEn": "Safe or lockbox",
+      "labelAr": "الخزنة أو الصندوق",
+      "hintEn": "Where it is, and who else can open it",
+      "hintAr": "أين هي، ومن يمكنه فتحها"
+     },
+     {
+      "id": "will",
+      "labelEn": "Will and power of attorney",
+      "labelAr": "الوصية والتوكيل",
+      "hintEn": "Who holds the original, and the solicitor's number",
+      "hintAr": "من يحفظ الأصل، ورقم المحامي"
+     },
+     {
+      "id": "insurance",
+      "labelEn": "Insurance policies",
+      "labelAr": "بوالص التأمين",
+      "hintEn": "Life, health, home: company and policy number",
+      "hintAr": "الحياة، الصحة، المنزل: الشركة ورقم البوليصة",
+      "type": "long"
+     },
+     {
+      "id": "bank",
+      "labelEn": "Accounts and the bank",
+      "labelAr": "الحسابات والبنك",
+      "hintEn": "Which bank, which branch, who is a signatory",
+      "hintAr": "أي بنك، أي فرع، من له حق التوقيع",
+      "type": "long"
+     },
+     {
+      "id": "digital",
+      "labelEn": "Where the passwords live",
+      "labelAr": "أين كلمات المرور",
+      "hintEn": "The manager, not the passwords themselves",
+      "hintAr": "مدير كلمات المرور، لا الكلمات نفسها"
+     }
+    ]
+   },
+   {
+    "id": "house",
+    "titleEn": "How the house runs",
+    "titleAr": "كيف يسير البيت",
+    "fields": [
+     {
+      "id": "utilities",
+      "labelEn": "Utilities",
+      "labelAr": "الخدمات",
+      "hintEn": "Electricity, water, gas: supplier and account",
+      "hintAr": "الكهرباء والماء والغاز: المزود والحساب",
+      "type": "long"
+     },
+     {
+      "id": "shutoff",
+      "labelEn": "Water and gas shut-offs",
+      "labelAr": "محابس الماء والغاز",
+      "hintEn": "Where they are and what they look like",
+      "hintAr": "أين هي وكيف تبدو",
+      "type": "long"
+     },
+     {
+      "id": "alarm",
+      "labelEn": "Alarm and keys",
+      "labelAr": "الإنذار والمفاتيح",
+      "hintEn": "Code holder, spare keys, who has one",
+      "hintAr": "حامل الرمز، المفاتيح الاحتياطية، من لديه واحد"
+     },
+     {
+      "id": "pets",
+      "labelEn": "Pets",
+      "labelAr": "الحيوانات",
+      "hintEn": "Names, vet, food, medication",
+      "hintAr": "الأسماء، الطبيب البيطري، الطعام، الدواء",
+      "type": "long"
+     },
+     {
+      "id": "help",
+      "labelEn": "Regular help",
+      "labelAr": "المساعدة المعتادة",
+      "hintEn": "Cleaner, carer, gardener: name and day",
+      "hintAr": "عاملة، مقدم رعاية، بستاني: الاسم واليوم"
+     }
+    ]
+   }
+  ]
+ },
  "fields": [
   {
    "id": "document",
@@ -180,6 +335,9 @@
    "tabRecords": "Documents",
    "tabLibrary": "Binder",
    "tabSettings": "Settings",
+   "childCardTitle": "The household, on one page",
+   "childCardBody": "Who lives here, who to call, where the papers are, how the house runs.",
+   "childCardAction": "Open the page",
    "gapsTitle": "What is missing",
    "gapsMissing": "Nothing recorded in {areas}.",
    "gapsNone": "Every area has something recorded, and no review date has passed.",
@@ -220,6 +378,9 @@
    "tabRecords": "المستندات",
    "tabLibrary": "الملف",
    "tabSettings": "الإعدادات",
+   "childCardTitle": "البيت في صفحة واحدة",
+   "childCardBody": "من يسكن هنا، ومن تتصل به، وأين الأوراق، وكيف يسير البيت.",
+   "childCardAction": "افتح الصفحة",
    "gapsTitle": "ما ينقص",
    "gapsMissing": "لا شيء مسجَّل في: {areas}.",
    "gapsNone": "كل قسم فيه شيء مسجَّل، ولا تاريخ مراجعة فات.",

@@ -818,6 +818,202 @@
      ]
     }
    ]
+  },
+  {
+   "id": "others",
+   "titleEn": "When someone else has to run the house",
+   "titleAr": "حين يدير البيت شخص آخر",
+   "subtitleEn": "A neighbour, a grandparent, a carer. They need four things, not everything.",
+   "subtitleAr": "جار، جدّة، مقدم رعاية. يحتاجون أربعة أشياء، لا كل شيء.",
+   "items": [
+    {
+     "id": "oth1",
+     "titleEn": "The key, and who may use it",
+     "titleAr": "المفتاح، ومن يحق له استخدامه",
+     "bodyEn": "Where the spare key is. Who is allowed to take it. One sentence each.",
+     "bodyAr": "أين المفتاح الاحتياطي. ومن يحق له أخذه. جملة واحدة لكل منهما.",
+     "tasks": [
+      {
+       "id": "oth1s1",
+       "en": "Write where the spare key is",
+       "ar": "اكتب أين المفتاح الاحتياطي"
+      },
+      {
+       "id": "oth1s2",
+       "en": "Name the one person who may take it",
+       "ar": "حدد الشخص الوحيد الذي يحق له أخذه"
+      }
+     ]
+    },
+    {
+     "id": "oth2",
+     "titleEn": "One page on the fridge",
+     "titleAr": "صفحة واحدة على الثلاجة",
+     "bodyEn": "Two phone numbers, the water shut-off, the vet, the school. Nothing else. A page nobody has to read twice.",
+     "bodyAr": "رقمان، ومحبس الماء، والطبيب البيطري، والمدرسة. لا شيء غير ذلك. صفحة لا تحتاج قراءة ثانية.",
+     "tasks": [
+      {
+       "id": "oth2s1",
+       "en": "Print the one-page list",
+       "ar": "اطبع القائمة ذات الصفحة"
+      },
+      {
+       "id": "oth2s2",
+       "en": "Put it where anyone would look",
+       "ar": "ضعها حيث ينظر أي شخص"
+      }
+     ]
+    },
+    {
+     "id": "oth3",
+     "titleEn": "What they may decide without you",
+     "titleAr": "ما يمكنهم تقريره بدونك",
+     "bodyEn": "A doctor's appointment, a school trip, a broken boiler. Say what is fine and what must wait for a call.",
+     "bodyAr": "موعد طبيب، رحلة مدرسية، غلاية معطلة. قل ما هو مقبول وما يجب أن ينتظر مكالمة.",
+     "tasks": [
+      {
+       "id": "oth3s1",
+       "en": "Write the two lists",
+       "ar": "اكتب القائمتين"
+      }
+     ]
+    },
+    {
+     "id": "oth4",
+     "titleEn": "How long they can act",
+     "titleAr": "مدة ما يمكنهم فعله",
+     "bodyEn": "If you are away for a week, say so and say what changes at the end of it. An open-ended arrangement becomes a guess.",
+     "bodyAr": "إن كنت غائباً أسبوعاً، قل ذلك وقل ما يتغير في نهايته. الترتيب المفتوح يصبح تخميناً.",
+     "tasks": [
+      {
+       "id": "oth4s1",
+       "en": "Give the arrangement an end date",
+       "ar": "حدد تاريخ انتهاء للترتيب"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "after",
+   "titleEn": "After the first week",
+   "titleAr": "بعد الأسبوع الأول",
+   "subtitleEn": "The paperwork follows the emergency. One log, one folder, one call at a time.",
+   "subtitleAr": "الأوراق تتبع الحادث. سجل واحد، وملف واحد، ومكالمة في كل مرة.",
+   "items": [
+    {
+     "id": "aft1",
+     "titleEn": "Keep one log of every call",
+     "titleAr": "احفظ سجلاً واحداً لكل مكالمة",
+     "bodyEn": "Date, who you spoke to, what they said, what they asked for. Ten days in, nobody remembers the fourth call.",
+     "bodyAr": "التاريخ، ومن كلمته، وما قاله، وما طلبه. بعد عشرة أيام لا أحد يتذكر المكالمة الرابعة.",
+     "tasks": [
+      {
+       "id": "aft1s1",
+       "en": "Start the log today",
+       "ar": "ابدأ السجل اليوم"
+      }
+     ]
+    },
+    {
+     "id": "aft2",
+     "titleEn": "Ask each office what it needs, in writing",
+     "titleAr": "اسأل كل جهة عمّا تحتاجه، كتابةً",
+     "bodyEn": "Banks, insurers and pension offices ask for different documents in different orders. Ask for the list, then collect once.",
+     "bodyAr": "البنوك وشركات التأمين ومكاتب التقاعد تطلب وثائق مختلفة بترتيب مختلف. اطلب القائمة، ثم اجمع مرة واحدة.",
+     "tasks": [
+      {
+       "id": "aft2s1",
+       "en": "Ask for the list from each office",
+       "ar": "اطلب القائمة من كل جهة"
+      },
+      {
+       "id": "aft2s2",
+       "en": "Keep the lists in one folder",
+       "ar": "احفظ القوائم في ملف واحد"
+      }
+     ]
+    },
+    {
+     "id": "aft3",
+     "titleEn": "Do not cancel anything the same week",
+     "titleAr": "لا تلغِ شيئاً في الأسبوع نفسه",
+     "bodyEn": "Subscriptions, accounts and utilities often need to stay open while a claim or an estate is settled. Pausing is easier to undo than closing.",
+     "bodyAr": "الاشتراكات والحسابات والخدمات تحتاج غالباً أن تبقى مفتوحة حتى تُسوّى مطالبة أو تركة. الإيقاف أسهل في التراجع من الإغلاق.",
+     "tasks": [
+      {
+       "id": "aft3s1",
+       "en": "List what must stay open",
+       "ar": "اكتب ما يجب أن يبقى مفتوحاً"
+      }
+     ]
+    },
+    {
+     "id": "aft4",
+     "titleEn": "Get one professional, not five",
+     "titleAr": "استعن بمهني واحد لا بخمسة",
+     "bodyEn": "A solicitor, an accountant or a claims adviser, depending on what happened. One person who sees the whole file beats five who see a page each.",
+     "bodyAr": "محامٍ أو محاسب أو مستشار مطالبات، حسب ما حدث. شخص واحد يرى الملف كاملاً أفضل من خمسة يرى كل منهم صفحة.",
+     "tasks": [
+      {
+       "id": "aft4s1",
+       "en": "Decide which professional you need",
+       "ar": "حدد المهني الذي تحتاجه"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "drill",
+   "titleEn": "Once a year, open the binder",
+   "titleAr": "مرة في السنة، افتح الملف",
+   "subtitleEn": "A binder nobody has opened in three years is a binder with wrong numbers in it.",
+   "subtitleAr": "ملف لم يُفتح ثلاث سنوات هو ملف فيه أرقام خاطئة.",
+   "items": [
+    {
+     "id": "dr1",
+     "titleEn": "Ring one number from the list",
+     "titleAr": "اتصل برقم واحد من القائمة",
+     "bodyEn": "The doctor, the school, the insurer. If it does not answer, the number is wrong and you have just found out at a good time.",
+     "bodyAr": "الطبيب، المدرسة، شركة التأمين. إن لم يجب، فالرقم خاطئ وقد عرفت ذلك في وقت مناسب.",
+     "tasks": [
+      {
+       "id": "dr1s1",
+       "en": "Call one number and confirm it",
+       "ar": "اتصل برقم وتأكد منه"
+      }
+     ]
+    },
+    {
+     "id": "dr2",
+     "titleEn": "Check who is named",
+     "titleAr": "تحقق من الأسماء المذكورة",
+     "bodyEn": "People move, separate and die. The person you named two years ago may no longer be the right one.",
+     "bodyAr": "الناس ينتقلون ويفترقون ويموتون. من ذكرته قبل سنتين قد لا يكون المناسب الآن.",
+     "tasks": [
+      {
+       "id": "dr2s1",
+       "en": "Read the names out loud",
+       "ar": "اقرأ الأسماء بصوت مسموع"
+      }
+     ]
+    },
+    {
+     "id": "dr3",
+     "titleEn": "Give one copy to one person",
+     "titleAr": "أعطِ نسخة واحدة لشخص واحد",
+     "bodyEn": "The point of a binder is that someone else can find it. One trusted person, told where it is, turns it from a private habit into a plan.",
+     "bodyAr": "الغرض من الملف أن يجده شخص آخر. شخص واحد موثوق يعرف مكانه يحوّله من عادة خاصة إلى خطة.",
+     "tasks": [
+      {
+       "id": "dr3s1",
+       "en": "Tell one person where it is",
+       "ar": "أخبر شخصاً واحداً بمكانه"
+      }
+     ]
+    }
+   ]
   }
  ]
 }
