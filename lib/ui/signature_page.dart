@@ -1,7 +1,10 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../app.dart';
+import '../core/binder_gaps.dart';
+import '../core/l10n.dart';
 import '../core/theme.dart';
+import '../data/spec.dart';
 import '../data/store.dart';
 import '../ui/record_editor.dart';
 import '../ui/widgets.dart';
@@ -108,12 +111,23 @@ class SignaturePage extends StatelessWidget {
       );
     }
 
-    final notGathered = c.records.where((r) => r['done'] != true).length;
-    DateTime? oldest;
-    for (final r in c.records) {
-      final d = parseDate(r['reviewed']);
-      if (d != null && (oldest == null || d.isBefore(oldest))) oldest = d;
-    }
+    // The counts come from the tested function, not from a second reading of
+    // the same records: "oldest review" used to take the earliest date even when
+    // it was in the future, and a review due today was called overdue.
+    final areaIds = c.spec.field('area')?.options.map((o) => o.id).toList() ??
+        const <String>[];
+    final gaps = binderGaps(
+      c.records,
+      areas: areaIds,
+      now: DateTime.now(),
+      parse: parseDate,
+    );
+    final notGathered = gaps.unconfirmed;
+    final oldest = gaps.worstOverdue;
+    final areaNames = {
+      for (final o in c.spec.field('area')?.options ?? const <OptionSpec>[])
+        o.id: o.label(arabic),
+    };
 
     return Scaffold(
       floatingActionButton: FloatingActionButton.extended(
@@ -147,6 +161,39 @@ class SignaturePage extends StatelessWidget {
                     style: theme.textTheme.bodyMedium?.copyWith(color: p.ink),
                   ),
                 ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 14),
+          // The page is only trustworthy if it says what it does not have. This
+          // card is the answer for the person who opens it in a hurry: what is
+          // missing, what has gone stale, and what nobody has confirmed.
+          SectionCard(
+            title: s.t('gapsTitle'),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                if (gaps.missingAreas.isNotEmpty)
+                  Text(
+                    s.t('gapsMissing', {
+                      'areas': gaps.missingAreas
+                          .map((a) => areaNames[a] ?? a)
+                          .join(arabic ? '، ' : ', '),
+                    }),
+                    style: theme.textTheme.bodyMedium,
+                  )
+                else
+                  Text(s.t('gapsNone'), style: theme.textTheme.bodyMedium),
+                if (gaps.overdue > 0) ...[
+                  const SizedBox(height: 4),
+                  Text(s.tn('gapsOverdue', gaps.overdue),
+                      style: theme.textTheme.bodySmall),
+                ],
+                if (gaps.unconfirmed > 0) ...[
+                  const SizedBox(height: 4),
+                  Text(s.tn('gapsUnconfirmed', gaps.unconfirmed),
+                      style: theme.textTheme.bodySmall),
+                ],
               ],
             ),
           ),
@@ -189,7 +236,10 @@ class SignaturePage extends StatelessWidget {
           if (oldest != null) ...[
             const SizedBox(height: 8),
             Text(
-              '${s.t('oldestReview')}: ${formatDate(oldest, arabic)}',
+              s.t('oldestReviewLine', {
+                'date': formatDate(oldest, arabic),
+                'state': dueStateLabel(s, oldest, DateTime.now()),
+              }),
               style: theme.textTheme.bodySmall,
             ),
           ],

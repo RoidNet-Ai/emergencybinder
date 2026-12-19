@@ -179,7 +179,15 @@
    "nothingHere": "Nothing recorded in this area yet.",
    "tabRecords": "Documents",
    "tabLibrary": "Binder",
-   "tabSettings": "Settings"
+   "tabSettings": "Settings",
+   "gapsTitle": "What is missing",
+   "gapsMissing": "Nothing recorded in {areas}.",
+   "gapsNone": "Every area has something recorded, and no review date has passed.",
+   "gapsOverdue.one": "{n} review date has passed.",
+   "gapsOverdue.many": "{n} review dates have passed.",
+   "gapsUnconfirmed.one": "{n} document is not confirmed yet.",
+   "gapsUnconfirmed.many": "{n} documents are not confirmed yet.",
+   "oldestReviewLine": "Oldest review {date}, {state}"
   },
   "ar": {
    "intro1Title": "قائمة واحدة يعرفها شخصان",
@@ -207,7 +215,19 @@
    "nothingHere": "لا شيء مسجل في هذا المجال بعد.",
    "tabRecords": "المستندات",
    "tabLibrary": "الملف",
-   "tabSettings": "الإعدادات"
+   "tabSettings": "الإعدادات",
+   "gapsTitle": "ما ينقص",
+   "gapsMissing": "لا شيء مسجَّل في: {areas}.",
+   "gapsNone": "كل قسم فيه شيء مسجَّل، ولا تاريخ مراجعة فات.",
+   "gapsOverdue.one": "فات تاريخ مراجعة واحد.",
+   "gapsOverdue.two": "فات تاريخا مراجعة.",
+   "gapsOverdue.few": "فاتت {n} تواريخ مراجعة.",
+   "gapsOverdue.many": "فات {n} تاريخ مراجعة.",
+   "gapsUnconfirmed.one": "وثيقة واحدة غير مؤكَّدة بعد.",
+   "gapsUnconfirmed.two": "وثيقتان غير مؤكَّدتين بعد.",
+   "gapsUnconfirmed.few": "{n} وثائق غير مؤكَّدة بعد.",
+   "gapsUnconfirmed.many": "{n} وثيقة غير مؤكَّدة بعد.",
+   "oldestReviewLine": "أقدم مراجعة {date}، {state}"
   }
  },
  "nav": [
