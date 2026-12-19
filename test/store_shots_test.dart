@@ -1,0 +1,343 @@
+// Store-art captures, not regression goldens.
+//
+// Every frame is this app's own widget tree drawn at phone size and written
+// straight to PNG through RepaintBoundary.toImage. Nothing is compared by the
+// suite, so a plain `flutter test` writes nothing: the captures are rebuilt on
+// purpose only.
+//
+//   flutter test --dart-define=CAPTURE_MODE=true test/store_shots_test.dart \
+//     --plain-name "capture en"
+//
+// One test per language, because on Flutter 3.50.3 a second widget test in the
+// same file can hang. Data is seeded through the same prefs keys the app reads,
+// with the worked example turned off and its banner gone, so the frames show a
+// household's own records rather than the app's example.
+import 'dart:convert';
+import 'dart:io';
+import 'dart:ui' as ui;
+
+import 'package:flutter/rendering.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import 'package:emergencybinder/app.dart';
+import 'package:emergencybinder/core/theme.dart';
+import 'package:emergencybinder/data/store.dart';
+import 'package:emergencybinder/ui/library_page.dart';
+import 'package:emergencybinder/ui/records_page.dart';
+import 'package:emergencybinder/ui/profile_page.dart';
+
+Map<String, Object?> _rec(String id, String document, String area,
+        String location, String holder, String reviewed, bool done, String note) =>
+    {
+      'id': id,
+      'document': document,
+      'area': area,
+      'location': location,
+      'holder': holder,
+      'reviewed': reviewed,
+      'done': done,
+      'note': note,
+    };
+
+final _recordsEn = [
+  _rec('r1', 'Passport', 'identity', 'Study, top drawer', 'Both of us',
+      '2027-06-01', true, 'Renewed at the post office; old one cancelled.'),
+  _rec('r2', 'Insurance policy', 'insurance', 'Shared online folder',
+      'Both of us', '2027-03-02', true, 'Policy number is on the first page.'),
+  _rec('r3', 'Will', 'property', "Solicitor's office", 'Our solicitor',
+      '2026-10-14', true, 'Signed copy, witnessed last October.'),
+  _rec('r4', 'Spare keys', 'property', 'Hall cupboard', 'Both of us',
+      '2027-09-01', false, 'Two sets, one for the neighbour.'),
+  _rec('r5', 'Bank accounts', 'money', 'Online, see the note', 'Both of us',
+      '2027-01-20', true, 'Two current accounts, one savings.'),
+  _rec('r6', 'Prescriptions', 'medical', 'Bathroom cabinet', 'Both of us',
+      '2026-12-05', true, 'Repeat prescriptions at the corner pharmacy.'),
+  _rec('r7', 'Emergency contacts', 'contacts', 'Fridge door', 'Everyone',
+      '2027-04-11', true, 'Two numbers, written large.'),
+  _rec('r8', 'Photo backup', 'digital', 'Cloud account', 'Both of us',
+      '2027-02-08', false, 'Recovery code is in the safe.'),
+];
+
+final _recordsAr = [
+  _rec('r1', 'جواز السفر', 'identity', 'درج المكتب، فوق', 'أنا وزوجتي',
+      '2027-06-01', true, 'جُدّد في مكتب البريد، والقديم أُلغي.'),
+  _rec('r2', 'بوليصة التأمين', 'insurance', 'المجلد المشترك على الإنترنت',
+      'أنا وزوجتي', '2027-03-02', true, 'رقم البوليصة في الصفحة الأولى.'),
+  _rec('r3', 'الوصية', 'property', 'مكتب المحامي', 'محامينا', '2026-10-14',
+      true, 'نسخة موقّعة ومشهود عليها في أكتوبر.'),
+  _rec('r4', 'مفاتيح احتياطية', 'property', 'خزانة المدخل', 'أنا وزوجتي',
+      '2027-09-01', false, 'مجموعتان، واحدة للجار.'),
+  _rec('r5', 'الحسابات البنكية', 'money', 'عبر الإنترنت، انظر الملاحظة',
+      'أنا وزوجتي', '2027-01-20', true, 'حسابان جاريان وحساب توفير.'),
+  _rec('r6', 'الوصفات الطبية', 'medical', 'خزانة الحمام', 'أنا وزوجتي',
+      '2026-12-05', true, 'الوصفات المتكررة في صيدلية الزاوية.'),
+  _rec('r7', 'جهات الاتصال للطوارئ', 'contacts', 'على باب الثلاجة', 'الجميع',
+      '2027-04-11', true, 'رقمان مكتوبان بخط كبير.'),
+  _rec('r8', 'نسخة الصور الاحتياطية', 'digital', 'حساب سحابي', 'أنا وزوجتي',
+      '2027-02-08', false, 'رمز الاستعادة في الخزنة.'),
+];
+
+/// Six of the eleven steps in "Start with five things" and two in "Money and
+/// access": the checklist opens showing work already done and work still open,
+/// not a row of untouched boxes.
+const _tasks = <String, bool>{
+  'a1t1': true,
+  'a1t2': true,
+  'a1t3': true,
+  'a2t1': true,
+  'a2t2': true,
+  'a3t1': true,
+  'a3t2': false,
+  'b1t1': true,
+  'b1t2': true,
+};
+
+const _profileEn = <String, String>{
+  'household': 'Me, my wife, two children (9 and 6).',
+  'firstCall': 'Wife, +90 532 000 00 00',
+  'secondCall': 'My brother, +90 533 000 00 00',
+  'doctor': 'Dr Aydin, family practice, Kadikoy',
+  'conditions': 'Blood pressure tablets, morning and night.',
+  'school': 'Primary school, 8:30 to 15:00',
+  'binder': 'Blue folder, study, second shelf',
+  'safe': 'Under the bed, key in the kitchen drawer',
+  'will': "Solicitor's office, signed copy at home",
+  'insurance': 'Home and car with the same insurer',
+  'bank': 'Two current accounts, one savings',
+  'digital': 'Password book in the safe',
+  'utilities': 'Electricity and water on one bill',
+  'shutoff': 'Water under the kitchen sink, gas on the balcony',
+  'alarm': 'Alarm code written on the binder page',
+  'pets': 'One cat, fed twice a day',
+  'help': 'Cleaner on Thursdays',
+};
+
+const _profileAr = <String, String>{
+  'household': 'أنا وزوجتي وطفلان (٩ و٦ سنوات).',
+  // The number as one unbroken run, the way the app prints its own dates in
+  // Arabic. Groups split by spaces are laid out in the paragraph direction, so
+  // '+90 532 000 00 00' came out with its groups in the wrong order.
+  'firstCall': 'زوجتي 05320000000',
+  'secondCall': 'أخي 05330000000',
+  'doctor': 'د. أيدن، عيادة الأسرة، قاضي كوي',
+  'conditions': 'حبوب ضغط، صباحاً ومساءً.',
+  'school': 'المدرسة الابتدائية، ٨:٣٠ إلى ١٥:٠٠',
+  'binder': 'المجلد الأزرق، المكتب، الرف الثاني',
+  'safe': 'تحت السرير، والمفتاح في درج المطبخ',
+  'wills': 'مكتب المحامي، ونسخة موقّعة في البيت',
+  'will': 'مكتب المحامي، ونسخة موقّعة في البيت',
+  'insurance': 'البيت والسيارة عند نفس الشركة',
+  'bank': 'حسابان جاريان وحساب توفير',
+  'digital': 'دفتر كلمات المرور في الخزنة',
+  'utilities': 'الكهرباء والماء في فاتورة واحدة',
+  'shutoff': 'الماء تحت حوض المطبخ، والغاز في الشرفة',
+  'alarm': 'رمز الإنذار مكتوب في صفحة المجلد',
+  'pets': 'قطة واحدة، تُطعم مرتين في اليوم',
+  'help': 'عاملة التنظيف أيام الخميس',
+};
+
+/// Where the frames go: the first ancestor holding a store/ directory.
+String captureDir() {
+  var d = Directory.current;
+  for (var i = 0; i < 4; i++) {
+    if (Directory('${d.path}/store').existsSync()) return '${d.path}/store/captures';
+    d = d.parent;
+  }
+  return 'store/captures';
+}
+
+/// The app bundles Almarai for Arabic and Noto Sans for Latin, and the test
+/// engine starts with neither, so both are loaded from the repo's own asset
+/// folder. MaterialIcons comes from the SDK that is running this test.
+Future<void> _loadFonts() async {
+  final root = Platform.environment['FLUTTER_ROOT'];
+  final families = <String, List<String>>{
+    'Almarai': [
+      'assets/fonts/almarai/Almarai-Regular.ttf',
+      'assets/fonts/almarai/Almarai-Bold.ttf',
+      'assets/fonts/almarai/Almarai-ExtraBold.ttf',
+    ],
+    'Noto Sans': [
+      'assets/fonts/noto/NotoSans-Regular.ttf',
+      'assets/fonts/noto/NotoSans-Bold.ttf',
+    ],
+    // A tick drawn in a sentence is not in either app font; DejaVu rides along
+    // as the fallback so the frame does not ship a box where the phone shows a
+    // tick. Nothing about the app changes.
+    'DejaVu Sans': ['/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf'],
+    'MaterialIcons': [
+      if (root != null && root.isNotEmpty)
+        '$root/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf',
+      '/tmp/flutter/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf',
+    ],
+  };
+  for (final entry in families.entries) {
+    final loader = FontLoader(entry.key);
+    var loaded = 0;
+    for (final path in entry.value) {
+      final file = File(path);
+      if (!file.existsSync()) continue;
+      loader.addFont(Future.value(ByteData.sublistView(file.readAsBytesSync())));
+      loaded++;
+    }
+    if (loaded > 0) await loader.load();
+  }
+}
+
+String? _skipReason;
+const _captureMode = bool.fromEnvironment('CAPTURE_MODE');
+
+Future<AppController> _boot({required bool arabic}) async {
+  // ignore: invalid_use_of_visible_for_testing_member
+  SharedPreferences.setMockInitialValues({
+    'language': arabic ? 'ar' : 'en',
+    'records': jsonEncode(arabic ? _recordsAr : _recordsEn),
+    'tasks': jsonEncode(_tasks),
+    'profile': jsonEncode(arabic ? _profileAr : _profileEn),
+    'example_seeded': true,
+    'example_active': false,
+  });
+  return AppController.load();
+}
+
+void main() {
+  setUpAll(() async {
+    if (!_captureMode) {
+      // A plain `flutter test` must never write into tracked store art.
+      _skipReason = 'capture run only: --dart-define=CAPTURE_MODE=true';
+      return;
+    }
+    Directory(captureDir()).createSync(recursive: true);
+    await _loadFonts();
+  });
+
+  for (final arabic in [false, true]) {
+    final lang = arabic ? 'ar' : 'en';
+    testWidgets('capture $lang', (tester) async {
+      if (_skipReason != null) {
+        markTestSkipped(_skipReason!);
+        return;
+      }
+      // flutter_test paints every shadow as a solid black shape, which turns a
+      // raised card into a black ring. The flag is read at paint time.
+      debugDisableShadows = false;
+      addTearDown(() => debugDisableShadows = true);
+
+      tester.view.physicalSize = const Size(390 * 3, 844 * 3);
+      tester.view.devicePixelRatio = 3;
+      addTearDown(tester.view.reset);
+
+      final controller = await _boot(arabic: arabic);
+      final key = GlobalKey();
+
+      // Framework assertions that a screen raises while it is drawn are logged
+      // and drained: this file writes pictures, it does not police the app.
+      // Anything they say about a frame shows up when the frame is looked at.
+      void drain() {
+        for (Object? e = tester.takeException();
+            e != null;
+            e = tester.takeException()) {
+          debugPrint('drawn with: $e');
+        }
+      }
+
+      Future<void> shot(String name) async {
+        await tester.pump(const Duration(milliseconds: 400));
+        drain();
+        final boundary =
+            key.currentContext!.findRenderObject()! as RenderRepaintBoundary;
+        await tester.runAsync(() async {
+          final image = await boundary.toImage(pixelRatio: 3.0);
+          final bytes = await image.toByteData(format: ui.ImageByteFormat.png);
+          File('${captureDir()}/${lang}_$name.png')
+              .writeAsBytesSync(bytes!.buffer.asUint8List());
+          image.dispose();
+        });
+      }
+
+      Future<void> pumpPage(Widget page) async {
+        await tester.pumpWidget(
+          RepaintBoundary(
+            key: key,
+            child: AppScope(
+              controller: controller,
+              child: MaterialApp(
+                debugShowCheckedModeBanner: false,
+                theme: AppTheme.build(controller.spec, Brightness.light,
+                        arabic: controller.arabic)
+                    .copyWith(
+                  textTheme: AppTheme.build(controller.spec, Brightness.light,
+                          arabic: controller.arabic)
+                      .textTheme
+                      .apply(fontFamilyFallback: const [
+                    'DejaVu Sans',
+                  ]),
+                ),
+                locale: Locale(arabic ? 'ar' : 'en'),
+                home: page,
+              ),
+            ),
+          ),
+        );
+        await tester.pump(const Duration(milliseconds: 300));
+        drain();
+      }
+
+      await tester.pumpWidget(
+        RepaintBoundary(key: key, child: RoidApp(controller: controller)),
+      );
+      await tester.pump(const Duration(milliseconds: 400));
+      drain();
+
+      await shot('home');
+
+      final nav = controller.spec.nav;
+      for (var i = 0; i < nav.length; i++) {
+        // The nav bar is laid out right to left in Arabic, so the same pixel is
+        // a different page: count from the other end or every Arabic frame is
+        // filed under the English page's name.
+        final slot = arabic ? nav.length - 1 - i : i;
+        final x = (slot + 0.5) * 390 / nav.length;
+        await tester.tapAt(Offset(x, 844 - 32));
+        await tester.pump(const Duration(milliseconds: 400));
+        await shot(nav[i]);
+      }
+
+      // The first chapter open with its first item expanded: the checklist is
+      // where progress is visible, and a row of collapsed rows shows none.
+      final chapter = controller.content.chapters.first;
+      await pumpPage(ChapterPage(chapter: chapter));
+      await tester.tap(find.text(chapter.items.first.title(arabic)));
+      await tester.pump(const Duration(milliseconds: 400));
+      drain();
+      await shot('chapter');
+
+      if (controller.spec.profile != null) {
+        await pumpPage(const ProfilePage());
+        await shot('profile');
+      }
+
+      // Two screens are taller than a phone: the documents list runs past the
+      // bottom of the page, and the household page's first card is longer than
+      // the screen. A frame of either needs a window that ends under a card, so
+      // the page is scrolled and the whole page is kept: the card's closing
+      // border and the paper below it are what the crop lands on.
+      await pumpPage(const RecordsPage());
+      await tester.drag(find.byType(ListView).first, const Offset(0, -800));
+      await tester.pump(const Duration(milliseconds: 500));
+      drain();
+      await shot('records_b');
+
+      await pumpPage(const ProfilePage());
+      await tester.drag(find.byType(ListView).first, const Offset(0, -520));
+      await tester.pump(const Duration(milliseconds: 500));
+      drain();
+      await shot('profile_b');
+
+      await tester.pumpWidget(const SizedBox.shrink());
+    }, timeout: const Timeout(Duration(seconds: 90)));
+  }
+}
