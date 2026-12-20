@@ -74,7 +74,7 @@
      "titleEn": "The property papers",
      "titleAr": "أوراق العقار",
      "bodyEn": "Deed, rent contract, mortgage and the last tax bill. These are the documents that take weeks to replace and days to need.",
-     "bodyAr": "السند وعقد الإيجار والرهن وآخر فاتورة ضريبة. وثائق تحتاج أسابيع لاستبدالها وأياماً للحاجة إليها.",
+     "bodyAr": "السند وعقد الإيجار والرهن وآخر فاتورة ضريبة. هي وثائق تحتاج أسابيع لاستبدالها وأياماً للحاجة إليها.",
      "tasks": [
       {
        "id": "a4t1",
@@ -329,7 +329,7 @@
      "titleEn": "Note what should be deleted",
      "titleAr": "دوّن ما يجب حذفه",
      "bodyEn": "Some accounts you want closed, some you want kept for the family. Writing which is which takes ten minutes and saves a year of guessing.",
-     "bodyAr": "بعض الحسابات تريد إغلاقها وبعضها تريد إبقاءه للعائلة. كتابة أيها أيها تستغرق عشر دقائق وتوفر سنة من التخمين.",
+     "bodyAr": "بعض الحسابات تريد إغلاقها وبعضها تريد إبقاءه للعائلة. كتابة أيّها يُغلق وأيّها يبقى تستغرق عشر دقائق وتوفر سنة من التخمين.",
      "tasks": [
       {
        "id": "d3t1",

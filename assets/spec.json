@@ -362,7 +362,7 @@
    "startHere": "إن حدث شيء، ابدأ هنا",
    "startHereBody": "صفحة واحدة لمن يقف في مطبخك ولا يعرف أين شيء.",
    "startHereNote": "لا شيء هنا كلمة مرور أو رقم حساب. إنها خريطة للأماكن ومن يمكن الاتصال به.",
-   "areaContacts": "من تُتصل به",
+   "areaContacts": "من تتصل به",
    "areaMedical": "الصحة",
    "areaInsurance": "التأمين",
    "areaIdentity": "الهوية",
@@ -448,7 +448,7 @@
   "shortEn": "Where each document is, who holds it, and when it was last checked.",
   "shortAr": "أين كل وثيقة ومن يحتفظ بها ومتى روجعت آخر مرة.",
   "keywordsEn": "documents,family,emergency,will,insurance,records,estate,digital accounts,offline",
-  "keywordsAr": "وثائق,عائلة,طوارئ,وصية,تأمين,سجلات,حسابات رقمية,دون,إنترنت",
+  "keywordsAr": "وثائق,عائلة,طوارئ,وصية,تأمين,سجلات,حسابات رقمية,بدون إنترنت",
   "bodyEn": [
    "One place that records where each important document is, who holds it, and when it was last checked, so nobody has to guess at the worst possible moment.",
    "The areas are the ones that matter: identity, insurance, money, property, medical, and the digital accounts that hold everything else. Each entry says the location, the holder and the review date, and the app shows what has gone longest without a check.",
