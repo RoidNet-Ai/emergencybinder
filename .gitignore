@@ -15,3 +15,6 @@ ios/Flutter/flutter_export_environment.sh
 .idea/
 .DS_Store
 tool/shots/
+
+# Python cache from the screenshot tools in store/screenshots/tools/.
+__pycache__/
