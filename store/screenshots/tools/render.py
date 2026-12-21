@@ -174,6 +174,10 @@ def main():
     global ROOT
     root = repo_root(args.repo)
     ROOT = root
+    import manifest
+    # A frame carries the head it was shot from: stop before the first frame
+    # when the captures cannot be shown to come from this head.
+    manifest.check(root)
     fonts = os.path.join(root, "assets", "fonts", "almarai")
     if os.path.isdir(fonts):
         os.environ["APP_FONT_DIR"] = fonts
@@ -205,7 +209,9 @@ def main():
             # truth for one asset.
             graphics(lang, os.path.join(args.out, "app-store"))
             made += 2
+    mpath = manifest.write(args.out, root)
     print("built %d files into %s (captures from %s)" % (made, args.out, cfg.APP["captures_commit"]))
+    print("manifest: " + mpath)
 
 
 if __name__ == "__main__":
