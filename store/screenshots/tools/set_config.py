@@ -25,7 +25,8 @@ app's own captures, by finding the blank bands between blocks:
 
 Home is the fifth frame. Its all-clear line (lib/ui/signature_page.dart) used to
 say "no review date has passed" above the count of review dates that had passed;
-884bb12 fixes that, and these captures come from that head.
+884bb12 fixes that. These captures were deleted and re-shot at 6d0611b, the head
+this set is cut at; the manifest beside the frames carries that head.
 """
 
 APP = {
@@ -34,7 +35,7 @@ APP = {
     "palette": dict(primary="#3A4B3F", paper="#F4F2EE", accent="#A2603C", ink="#17181A"),
     "motif": "shield",
     "captures_dir": "store/captures",
-    "captures_commit": "884bb12",
+    "captures_commit": "6d0611b",
 }
 
 # One entry per frame. capture/offset/bottom take either one value or a dict
@@ -48,8 +49,8 @@ FRAMES = [
         capture="records_b",
         offset={"apple": (425, 425), "play": (836, 836)},
         bottom={"apple": (2230, 2230), "play": (2010, 2010)},
-        cap_en="Eight documents, where each one lives, and when it was last checked",
-        cap_ar="ثماني وثائق، وأين توجد كل واحدة، ومتى روجعت آخر مرة",
+        cap_en="Each document, where it lives, and when the review is due",
+        cap_ar="كل وثيقة، وأين توجد، ومتى موعد مراجعتها",
     ),
     # The binder index: eleven chapters, three of them already part-answered.
     dict(
@@ -75,8 +76,8 @@ FRAMES = [
         capture={"apple": "profile", "play": "profile_b"},
         offset={"apple": (0, 0), "play": (570, 440)},
         bottom={"apple": (2030, 1890), "play": (1985, 1850)},
-        cap_en="Everything a neighbour would need to run the house for a week",
-        cap_ar="كل ما يحتاجه الجار ليدير البيت أسبوعاً",
+        cap_en="Where every paper lives, and who else could find it",
+        cap_ar="أين يوجد كل مستند، ومن غيرك يعرف مكانه",
     ),
     # The start page, which is where a store listing should begin: it says what
     # the app is for and then shows the app doing its job - two review dates
@@ -85,10 +86,10 @@ FRAMES = [
     # frame does not say it twice, and it stops in the paper below the last card.
     dict(
         capture="home",
-        offset={"apple": (100, 100), "play": (500, 400)},
-        bottom={"apple": (1950, 1740), "play": (1560, 1370)},
-        cap_en="What is missing, who to call, and where every paper lives",
-        cap_ar="ما ينقص، ومن تُتصل به، وأين توجد كل ورقة",
+        offset={"apple": (100, 100), "play": (500, 340)},
+        bottom={"apple": (1940, 1710), "play": (1550, 1330)},
+        cap_en="What is missing, and what to fix first",
+        cap_ar="ما ينقص في الملف، وما يجب إصلاحه أولاً قبل غيره",
     ),
 ]
 
