@@ -1,0 +1,131 @@
+{
+  "app": "Family Binder",
+  "built_at": "2026-12-21T16:56:37+03:00",
+  "head": "cb23fedc5ca413c3da7c8e0796d81d9cf647dfcf",
+  "head_short": "cb23fed",
+  "captures_commit": "777c633a1722891b01a73452a9248c90bcf3bf1b",
+  "captures_dir": "store/captures",
+  "frame_count": 10,
+  "frames": [
+    {
+      "file": "app-store/en/01.png",
+      "store": "apple",
+      "lang": "en",
+      "capture": "records_b",
+      "offset": 425,
+      "bottom": 2230,
+      "capture_file": "en_records_b.png",
+      "capture_sha256": "7fe71c2d42a2f672d717593098eac9bf6c244ebc46bfc49a8d2f524fa34830c0",
+      "sha256": "37983890ec9468770e076a15a48410c2026e5b9e0c6f56d2f243f8019b39cbc5",
+      "bytes": 829177
+    },
+    {
+      "file": "app-store/en/02.png",
+      "store": "apple",
+      "lang": "en",
+      "capture": "library",
+      "offset": 395,
+      "bottom": 2340,
+      "capture_file": "en_library.png",
+      "capture_sha256": "b45d10e284190199bee3c44a6aab26a87fe4303751388fcccae03dde3eea2ac4",
+      "sha256": "21dcd1a023a251ce7153b97fb8e7be8dc6cfbed7879ca95732f8a075895f102c",
+      "bytes": 810588
+    },
+    {
+      "file": "app-store/en/03.png",
+      "store": "apple",
+      "lang": "en",
+      "capture": "chapter",
+      "offset": 355,
+      "bottom": 2295,
+      "capture_file": "en_chapter.png",
+      "capture_sha256": "32cec4964187c6c2de7ae4082f313197cddda6ac67007b18d43f4dafe8861532",
+      "sha256": "d10815e793524ecbb295663f7f237cf3a135f5b076ddf84d3ede5e018d47a71d",
+      "bytes": 819318
+    },
+    {
+      "file": "app-store/en/04.png",
+      "store": "apple",
+      "lang": "en",
+      "capture": "profile",
+      "offset": 0,
+      "bottom": 2030,
+      "capture_file": "en_profile.png",
+      "capture_sha256": "b18af5cdb688322d101002e40710f9b41588e637aa804591a01b3ceb330646a9",
+      "sha256": "311e20e142a97e2fa90d093740c2b61aaf60d4f5bf420f1c0f1543a54351f2bd",
+      "bytes": 888670
+    },
+    {
+      "file": "app-store/en/05.png",
+      "store": "apple",
+      "lang": "en",
+      "capture": "home",
+      "offset": 100,
+      "bottom": 1940,
+      "capture_file": "en_home.png",
+      "capture_sha256": "fb8c0bdeb625e2ebfe6fa31c75858563b5e6a1f8bf3236b0bfeb86b9529574d4",
+      "sha256": "f0832b8f251c8a11602aa23df82e17fde3af3c15ea31d49d9a30aecf2dc1d1e0",
+      "bytes": 869945
+    },
+    {
+      "file": "app-store/ar/01.png",
+      "store": "apple",
+      "lang": "ar",
+      "capture": "records_b",
+      "offset": 425,
+      "bottom": 2230,
+      "capture_file": "ar_records_b.png",
+      "capture_sha256": "6fe20006d45935f55bcca56de246556bb70147cb03be279f21cc0dd6494122ff",
+      "sha256": "552e98c93d26014e5375bbfb6ecf476f71f6a03d0c8f96fbf6b4dc6a65791489",
+      "bytes": 798991
+    },
+    {
+      "file": "app-store/ar/02.png",
+      "store": "apple",
+      "lang": "ar",
+      "capture": "library",
+      "offset": 330,
+      "bottom": 2065,
+      "capture_file": "ar_library.png",
+      "capture_sha256": "56973bb84381baddacd434570bf2aef22c02b3276e0842038c58bdae9ec757c2",
+      "sha256": "8d30e3820ffa9f20cdbb58a471c33fe36a5476dddfff836719af871d0fa81fa3",
+      "bytes": 755159
+    },
+    {
+      "file": "app-store/ar/03.png",
+      "store": "apple",
+      "lang": "ar",
+      "capture": "chapter",
+      "offset": 290,
+      "bottom": 2150,
+      "capture_file": "ar_chapter.png",
+      "capture_sha256": "b76bab97c610a14d5026b1521493a2e4b5382a5d483814f7ea51faaaef0cd24a",
+      "sha256": "78ecb3d936768a18cf71843c49422b4e8a0a44fb362ac73d9ef94e136bc626bb",
+      "bytes": 744261
+    },
+    {
+      "file": "app-store/ar/04.png",
+      "store": "apple",
+      "lang": "ar",
+      "capture": "profile",
+      "offset": 0,
+      "bottom": 1890,
+      "capture_file": "ar_profile.png",
+      "capture_sha256": "00e6f1017e1b80a7f8fa6819e70ee173309daef600690bd24558cfe002c2245b",
+      "sha256": "4560452c0dffb8e11a33685077914dac1bfea925338880e65efe4db4cd807bd9",
+      "bytes": 801301
+    },
+    {
+      "file": "app-store/ar/05.png",
+      "store": "apple",
+      "lang": "ar",
+      "capture": "home",
+      "offset": 100,
+      "bottom": 1710,
+      "capture_file": "ar_home.png",
+      "capture_sha256": "2021c6df32e2029adfe04dd90f8ade455051ccbaf4a29117c71e3a57f613a070",
+      "sha256": "cc55152a7c1dcd359e7c424516ac14d70141f0ea8a5c4170ca31291b2f922d6d",
+      "bytes": 791446
+    }
+  ]
+}
