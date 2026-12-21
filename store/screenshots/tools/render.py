@@ -55,7 +55,16 @@ def capture_path(name, lang):
     # This app's harness writes the language into the file name, ahead of the
     # screen: en_home.png, ar_home.png. One directory, both languages, no
     # guessing which one a bare name belongs to.
-    return os.path.join(ROOT, d, lang + "_" + name + ".png")
+    path = os.path.join(ROOT, d, lang + "_" + name + ".png")
+    if not os.path.exists(path):
+        for legacy_name in (name + ".png", name + "_" + lang + ".png"):
+            legacy_path = os.path.join(ROOT, d, legacy_name)
+            if os.path.exists(legacy_path):
+                raise SystemExit(
+                    "capture filename is missing required language prefix: "
+                    + legacy_name + " must be named " + lang + "_" + name + ".png"
+                )
+    return path
 
 
 def pick(value, profile, lang):
