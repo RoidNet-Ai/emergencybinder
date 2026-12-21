@@ -2,7 +2,7 @@
     <!-- No location permission is requested in this version: every trip is
          logged by hand, so the app never asks for background location. -->
     <application
-        android:label="Family Binder: Documents & Wishes"
+        android:label="Family Binder: Documents &amp; Wishes"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity
