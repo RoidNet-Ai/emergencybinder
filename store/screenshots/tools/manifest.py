@@ -1,18 +1,16 @@
 # -*- coding: utf-8 -*-
 """The set manifest: every frame beside the head it was shot from.
 
-A frame is a photograph of the head its capture was written at. The harness
-leaves an existing capture alone, so a set built on captures from an older head
-looks finished and is a picture of a previous app - renewalguard shipped one,
-and an Arabic plural defect that the app had already fixed was reported against
-code that did not have it.
+A frame is a photograph produced by the app's capture harness. The harness
+leaves existing captures alone, so render.py reruns it and compares the actual
+PNG bytes before building any frame. This detects stale output without using
+checkout mtimes, which can be reset on a fresh clone.
 
 This module does two things about that:
 
-  check(root)      refuse to build when the config's captures_commit is not the
-                   head being built, or when a capture in captures_dir is older
-                   than that head's commit. Called by render.py before the first
-                   frame is drawn.
+  check(root)      refuse to build when the config's captures_commit is not an
+                   ancestor of the head, or when the current capture harness
+                   produces different PNG bytes. Called before the first frame.
   write(out, root) write manifest.json beside the frames: the head, the stamp,
                    and for every frame its file, store, language, source
                    capture, that capture's sha256, the offset and bottom it was
@@ -25,7 +23,10 @@ import datetime
 import hashlib
 import json
 import os
+import shutil
 import subprocess
+import tempfile
+from pathlib import Path
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -53,6 +54,70 @@ def captures_dir(root):
     return os.path.join(root, d)
 
 
+def verify_capture_content(root):
+    """Re-run the capture harness and compare its PNG bytes with this set.
+
+    The harness writes into captures_dir, so move existing PNGs aside first and
+    restore them after comparison. A failed check cannot replace the committed
+    art with an unreviewed capture.
+    """
+    d = captures_dir(root)
+    os.makedirs(d, exist_ok=True)
+    with tempfile.TemporaryDirectory(prefix="emergencybinder-capture-check-") as td:
+        saved = os.path.join(td, "saved")
+        os.makedirs(saved)
+        originals = {}
+        for fn in sorted(os.listdir(d)):
+            path = os.path.join(d, fn)
+            if fn.endswith(".png") and os.path.isfile(path):
+                shutil.move(path, os.path.join(saved, fn))
+                originals[fn] = os.path.join(saved, fn)
+        try:
+            try:
+                result = subprocess.run(
+                    ["flutter", "test", "--dart-define=CAPTURE_MODE=true",
+                     "test/store_shots_test.dart"],
+                    cwd=root, capture_output=True, text=True, timeout=180)
+            except FileNotFoundError:
+                raise SystemExit(
+                    "cannot verify capture freshness by content: flutter was not found "
+                    "in PATH; run the capture harness before rendering")
+            except subprocess.TimeoutExpired:
+                raise SystemExit(
+                    "cannot verify capture freshness by content: the capture harness "
+                    "timed out after 180 seconds")
+            if result.returncode != 0:
+                raise SystemExit(
+                    "cannot verify capture freshness by content: the capture harness "
+                    "failed (exit %d).\n%s" %
+                    (result.returncode, (result.stdout + result.stderr)[-1200:]))
+            generated = {fn: os.path.join(d, fn) for fn in os.listdir(d)
+                         if fn.endswith(".png") and os.path.isfile(os.path.join(d, fn))}
+            missing = sorted(set(originals) - set(generated))
+            extra = sorted(set(generated) - set(originals))
+            changed = sorted(fn for fn in set(originals) & set(generated)
+                             if Path(originals[fn]).read_bytes() != Path(generated[fn]).read_bytes())
+            if missing or extra or changed:
+                details = []
+                if missing:
+                    details.append("missing from harness output: " + ", ".join(missing))
+                if extra:
+                    details.append("new harness output: " + ", ".join(extra))
+                if changed:
+                    details.append("content changed: " + ", ".join(changed))
+                raise SystemExit(
+                    "capture content differs from the current app source: %s. "
+                    "Re-shoot the captures, inspect them, and update the set."
+                    % "; ".join(details))
+        finally:
+            for fn in os.listdir(d):
+                path = os.path.join(d, fn)
+                if fn.endswith(".png") and os.path.isfile(path):
+                    os.remove(path)
+            for fn, source in originals.items():
+                shutil.move(source, os.path.join(d, fn))
+
+
 def check(root):
     """Refuse a set whose captures cannot be shown to come from this head.
 
@@ -70,40 +135,14 @@ def check(root):
               "the head %s but cannot prove the captures match it" % head[:7],
               file=sys.stderr)
         return head
-    if not head.startswith(stamped):
-        # The stamp does not have to be the head: it has to be a head the app
-        # did not change after. A commit that only carries frames, or this tool,
-        # leaves every capture a true picture of the app, and demanding equality
-        # would refuse a set for the crime of having been committed.
-        anc = subprocess.run(["git", "-C", root, "merge-base", "--is-ancestor",
-                              stamped, head], capture_output=True, text=True)
-        if anc.returncode != 0:
-            raise SystemExit(
-                "captures_commit %s is not an ancestor of %s. Delete %s, re-shoot "
-                "the captures at this head, and update the stamp."
-                % (stamped, head[:7], cfg.APP.get("captures_dir")))
-        app_changes = git(root, "log", "--format=%h %s", "%s..%s" % (stamped, head),
-                          "--", "lib", "assets", "test")
-        if app_changes:
-            raise SystemExit(
-                "the app changed between the stamp %s and the head %s:\n%s\n"
-                "Delete %s, re-shoot the captures at this head, and update the "
-                "stamp - a frame whose stamp predates an app change is a picture "
-                "of a previous app." % (stamped, head[:7], app_changes,
-                                        cfg.APP.get("captures_dir")))
-    committed = int(git(root, "log", "-1", "--format=%ct", stamped) or 0)
-    d = captures_dir(root)
-    if committed and os.path.isdir(d):
-        stale = [f for f in sorted(os.listdir(d))
-                 if f.endswith(".png")
-                 and os.path.getmtime(os.path.join(d, f)) < committed]
-        if stale:
-            raise SystemExit(
-                "stale captures in %s: %s. They are older than the head %s, so they "
-                "were shot before it. Delete the capture directory and re-shoot."
-                % (os.path.relpath(d, root), ", ".join(stale[:6])
-                   + (" and %d more" % (len(stale) - 6) if len(stale) > 6 else ""),
-                   head[:7]))
+    anc = subprocess.run(["git", "-C", root, "merge-base", "--is-ancestor",
+                          stamped, head], capture_output=True, text=True)
+    if anc.returncode != 0:
+        raise SystemExit(
+            "captures_commit %s is not an ancestor of %s. Delete %s, re-shoot "
+            "the captures at this head, and update the stamp."
+            % (stamped, head[:7], cfg.APP.get("captures_dir")))
+    verify_capture_content(root)
     return head
 
 
