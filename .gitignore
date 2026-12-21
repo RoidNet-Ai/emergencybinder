@@ -18,3 +18,7 @@ tool/shots/
 
 # Python cache from the screenshot tools in store/screenshots/tools/.
 __pycache__/
+
+# Harness runs leave bytecode next to the tools
+__pycache__/
+*.pyc
