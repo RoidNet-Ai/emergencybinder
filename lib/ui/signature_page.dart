@@ -1,3 +1,4 @@
+import 'package:clock/clock.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../app.dart';
@@ -120,7 +121,7 @@ class SignaturePage extends StatelessWidget {
     final gaps = binderGaps(
       c.records,
       areas: areaIds,
-      now: DateTime.now(),
+      now: clock.now(),
       parse: parseDate,
     );
     final notGathered = gaps.unconfirmed;
@@ -276,7 +277,7 @@ class SignaturePage extends StatelessWidget {
             Text(
               s.t('oldestReviewLine', {
                 'date': formatDate(oldest, arabic),
-                'state': dueStateLabel(s, oldest, DateTime.now()),
+                'state': dueStateLabel(s, oldest, clock.now()),
               }),
               style: theme.textTheme.bodySmall,
             ),
