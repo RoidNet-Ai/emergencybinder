@@ -35,7 +35,7 @@ APP = {
     "palette": dict(primary="#3A4B3F", paper="#F4F2EE", accent="#A2603C", ink="#17181A"),
     "motif": "shield",
     "captures_dir": "store/captures",
-    "captures_commit": "777c633a1722891b01a73452a9248c90bcf3bf1b",
+    "captures_commit": "6777e29bd8e410d16c04587daa3571efda869fc6",
 }
 
 # One entry per frame. capture/offset/bottom take either one value or a dict

@@ -1,11 +1,11 @@
 {
   "app": "Family Binder",
-  "built_at": "2026-12-21T16:56:37+03:00",
-  "head": "cb23fedc5ca413c3da7c8e0796d81d9cf647dfcf",
-  "head_short": "cb23fed",
-  "captures_commit": "777c633a1722891b01a73452a9248c90bcf3bf1b",
+  "built_at": "2026-12-22T17:48:13+03:00",
+  "head": "420048a8b390646cfc22a8e871831e6b3c80dddc",
+  "head_short": "420048a",
+  "captures_commit": "6777e29bd8e410d16c04587daa3571efda869fc6",
   "captures_dir": "store/captures",
-  "frame_count": 10,
+  "frame_count": 22,
   "frames": [
     {
       "file": "app-store/en/01.png",
@@ -126,6 +126,150 @@
       "capture_sha256": "2021c6df32e2029adfe04dd90f8ade455051ccbaf4a29117c71e3a57f613a070",
       "sha256": "cc55152a7c1dcd359e7c424516ac14d70141f0ea8a5c4170ca31291b2f922d6d",
       "bytes": 791446
+    },
+    {
+      "file": "google-play/en/01.png",
+      "store": "play",
+      "lang": "en",
+      "capture": "records_b",
+      "offset": 836,
+      "bottom": 2010,
+      "capture_file": "en_records_b.png",
+      "capture_sha256": "7fe71c2d42a2f672d717593098eac9bf6c244ebc46bfc49a8d2f524fa34830c0",
+      "sha256": "dde384c1349bd2cb209384e9de711ecad6af51ae5fcf673c32e8620f0cd6a4d7",
+      "bytes": 570200
+    },
+    {
+      "file": "google-play/en/02.png",
+      "store": "play",
+      "lang": "en",
+      "capture": "library",
+      "offset": 420,
+      "bottom": 1821,
+      "capture_file": "en_library.png",
+      "capture_sha256": "b45d10e284190199bee3c44a6aab26a87fe4303751388fcccae03dde3eea2ac4",
+      "sha256": "5eeff0933ca2c3c85e11dfb2d678d5a8ba0897c30994655f4c1dd94db25048bb",
+      "bytes": 560215
+    },
+    {
+      "file": "google-play/en/03.png",
+      "store": "play",
+      "lang": "en",
+      "capture": "chapter",
+      "offset": 355,
+      "bottom": 1650,
+      "capture_file": "en_chapter.png",
+      "capture_sha256": "32cec4964187c6c2de7ae4082f313197cddda6ac67007b18d43f4dafe8861532",
+      "sha256": "c86431ee58aa35d0f0fac5a3405d08f8273839fefd9aae4a7bf02cf00243eb93",
+      "bytes": 569699
+    },
+    {
+      "file": "google-play/en/04.png",
+      "store": "play",
+      "lang": "en",
+      "capture": "profile_b",
+      "offset": 570,
+      "bottom": 1985,
+      "capture_file": "en_profile_b.png",
+      "capture_sha256": "39d4d8fb7cd62a79e1132dd4da2109c1e6a9b379a130187620221ae520764804",
+      "sha256": "29bb111aa45a759ed85f32b1eac3ab5dd14a9f1e6fff0dcec6eaa955dc9a375c",
+      "bytes": 591556
+    },
+    {
+      "file": "google-play/en/05.png",
+      "store": "play",
+      "lang": "en",
+      "capture": "home",
+      "offset": 500,
+      "bottom": 1550,
+      "capture_file": "en_home.png",
+      "capture_sha256": "fb8c0bdeb625e2ebfe6fa31c75858563b5e6a1f8bf3236b0bfeb86b9529574d4",
+      "sha256": "dacc8978f8c19d0a60a7b60761198d204841a2a0956e36d4f9e1084b3befd68d",
+      "bytes": 572921
+    },
+    {
+      "file": "google-play/ar/01.png",
+      "store": "play",
+      "lang": "ar",
+      "capture": "records_b",
+      "offset": 836,
+      "bottom": 2010,
+      "capture_file": "ar_records_b.png",
+      "capture_sha256": "6fe20006d45935f55bcca56de246556bb70147cb03be279f21cc0dd6494122ff",
+      "sha256": "0fc8267f9a778dfbf88cb877c3cc3df9e855a6db0476e6e75c2f00aebfbfe91d",
+      "bytes": 554523
+    },
+    {
+      "file": "google-play/ar/02.png",
+      "store": "play",
+      "lang": "ar",
+      "capture": "library",
+      "offset": 355,
+      "bottom": 1614,
+      "capture_file": "ar_library.png",
+      "capture_sha256": "56973bb84381baddacd434570bf2aef22c02b3276e0842038c58bdae9ec757c2",
+      "sha256": "7c314a39229a6cbd7da4bb99781f925bf44a2cdea8d8f8cb35d7201f0db90bed",
+      "bytes": 520035
+    },
+    {
+      "file": "google-play/ar/03.png",
+      "store": "play",
+      "lang": "ar",
+      "capture": "chapter",
+      "offset": 290,
+      "bottom": 1508,
+      "capture_file": "ar_chapter.png",
+      "capture_sha256": "b76bab97c610a14d5026b1521493a2e4b5382a5d483814f7ea51faaaef0cd24a",
+      "sha256": "7cb3c9371305d17350e4f601a57f6c61bff595577ffbc354ed0e939c601f480b",
+      "bytes": 530020
+    },
+    {
+      "file": "google-play/ar/04.png",
+      "store": "play",
+      "lang": "ar",
+      "capture": "profile_b",
+      "offset": 440,
+      "bottom": 1850,
+      "capture_file": "ar_profile_b.png",
+      "capture_sha256": "a7e820f4c63176ede3f9529afe11fad6b418d0f1bcf53fd923ea113f12a4be4d",
+      "sha256": "402af3150d46baa21d971e0050380528d9dd65122a907e16a7b4d97a17cbfeaf",
+      "bytes": 531157
+    },
+    {
+      "file": "google-play/ar/05.png",
+      "store": "play",
+      "lang": "ar",
+      "capture": "home",
+      "offset": 340,
+      "bottom": 1330,
+      "capture_file": "ar_home.png",
+      "capture_sha256": "2021c6df32e2029adfe04dd90f8ade455051ccbaf4a29117c71e3a57f613a070",
+      "sha256": "a0db81c9d1d770d342e2c8d574d314546e1755444836a011f196bcfc892f146b",
+      "bytes": 533105
+    },
+    {
+      "file": "graphics/en/feature.png",
+      "store": "graphics",
+      "lang": "en",
+      "capture": "records_b",
+      "offset": 146,
+      "bottom": 2486,
+      "capture_file": "en_records_b.png",
+      "capture_sha256": "7fe71c2d42a2f672d717593098eac9bf6c244ebc46bfc49a8d2f524fa34830c0",
+      "sha256": "3fe7aad64cf167e8eccec90a67055dbb6028a4928fa3ec2e40dd0e783fcaa5f2",
+      "bytes": 238072
+    },
+    {
+      "file": "graphics/ar/feature.png",
+      "store": "graphics",
+      "lang": "ar",
+      "capture": "records_b",
+      "offset": 146,
+      "bottom": 2486,
+      "capture_file": "ar_records_b.png",
+      "capture_sha256": "6fe20006d45935f55bcca56de246556bb70147cb03be279f21cc0dd6494122ff",
+      "sha256": "f7b002160dc7f9996ec7746dc45490bc6fba17324f8b51ccc7daaf26d390ef33",
+      "bytes": 233451
     }
   ]
 }

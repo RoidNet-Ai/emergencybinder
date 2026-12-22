@@ -160,16 +160,13 @@ h1{font-size:%dpx;font-weight:800;line-height:1.14;letter-spacing:-.01em}
         p.primary, p.deep, darken(p.deep, 0.22),
         nsize, size, p.paper,
         icon(MOTIFS.get(cfg.APP["motif"], "list"), 26, "#fff"), name, promise, src)
-    shot(html, os.path.join(out_dir, lang, "feature.png"), (1024, 500))
+    shot(html, os.path.join(out_dir, "graphics", lang, "feature.png"), (1024, 500))
+    return 1
 
-    claim = cfg.SEARCH["claim_en"] if lang == "en" else cfg.SEARCH["claim_ar"]
-    src = cropped(capture_path(cfg.SEARCH["capture"], lang),
-                  cfg.SEARCH.get("offset"), cfg.SEARCH.get("bottom"), "search_" + lang)
-    inner = "<div style='line-height:0'><img src='file://%s' style='display:block;width:396px'></div>" % src
-    html = canvas2.canvas_html(p, lang, name, claim, "", inner, motif=cfg.APP["motif"],
-                               phone_top=cfg.SEARCH["phone_top"],
-                               headline_size=cfg.SEARCH["headline_size"])
-    shot(html, os.path.join(out_dir, lang, "search.png"), (1290, 2796))
+# No search graphic. It is a 1290x2796 ad creative, not a store asset: no store
+# listing consumes it, and the other sets in this fleet do not ship one.
+# set_config keeps the SEARCH block so the creative can be built again if a
+# campaign ever needs it, but it is not part of the set.
 
 
 def main():
@@ -212,12 +209,12 @@ def main():
                       profile="play")
                 made += 1
         if not args.skip_graphics and args.profile in ("apple", "play", "both"):
-            # search and feature belong beside the frames they ship with:
-            # app-store/<lang>/search.png and feature.png is where the committed
-            # set keeps them, and a second copy under graphics/ is two sources of
-            # truth for one asset.
-            graphics(lang, os.path.join(args.out, "app-store"))
-            made += 2
+            # The feature graphic is a Play asset - 1024x500 is the Play spec and
+            # the App Store has no such slot - so it does not go under app-store/.
+            # graphics/<lang>/feature.png is where the kit and the rest of the
+            # fleet keep it: one asset, one home, and the manifest records it with
+            # store "graphics" rather than claiming a store that cannot use it.
+            made += graphics(lang, args.out)
     mpath = manifest.write(args.out, root)
     print("built %d files into %s (captures from %s)" % (made, args.out, cfg.APP["captures_commit"]))
     print("manifest: " + mpath)

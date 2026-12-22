@@ -12,3 +12,25 @@ Capture naming: this app's harness writes `en_<screen>.png` / `ar_<screen>.png`
 and this app's render.py builds that path directly, so captures must keep the
 prefix. Renaming them to `<screen>.png` / `<screen>_ar.png` makes the renderer
 report them missing - it is not a stale-capture problem.
+
+## Re-shot at 6777e29 (the set was stamped 22010ad)
+
+App code moved after the set was stamped (lib/core/l10n.dart, lib/ui/signature_page.dart), so the
+captures were deleted and re-shot at 6777e29 and the set re-rendered. Every frame came back
+byte-identical, so the code change did not reach any screen in this set; only the manifest's stamp
+moved. That is the same evidence shape as a refactor: identical pixels prove the frames still
+describe the build, and a re-shoot is the only way to know it rather than assume it.
+
+The feature graphic was missing from the committed set, and the copy that was there sat under
+app-store/<lang>/, which was wrong twice over: 1024x500 is the Play feature-graphic spec and the App
+Store has no such slot, and every other set in this fleet keeps its feature graphics in
+graphics/<lang>/. render.py now writes graphics/<lang>/feature.png and the manifest records it with
+store "graphics", so no manifest claims a store that cannot use the file. search.png is no longer
+built: it is a 1290x2796 ad creative, no listing consumes it, and the rest of the fleet does not ship
+one. The SEARCH block stays in set_config so the creative can be built again for a campaign.
+
+Known false positives in checks/card_fill.py on this set, checked by eye at 1:1 and left alone:
+app-store/en/01.png (strip 453 px at the end edge) and google-play/en/03.png (strip 186 px). Both
+frames' captures reach the card edge; the pale band the check reads as paper is the app's own
+screen background inside the card. The card band it measures in google-play/ar/02.png is the app's
+empty bottom, not uncovered card.
