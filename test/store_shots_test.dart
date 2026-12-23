@@ -139,14 +139,28 @@ const _profileAr = <String, String>{
   'help': 'عاملة التنظيف أيام الخميس',
 };
 
+/// Which pass this run is: the default capture dir, or the Play one. A Play
+/// frame must show the app laid out for a 9:16 phone, so Play is shot as its own
+/// pass rather than composed from the 6.7-inch captures.
+const _captureSubdir =
+    String.fromEnvironment('CAPTURE_SUBDIR', defaultValue: 'captures');
+const _shotSize = String.fromEnvironment('SHOT_SIZE', defaultValue: '');
+
+/// The physical size for this pass: the documented default, or SHOT_SIZE.
+Size _physicalSize() {
+  if (_shotSize.isEmpty) return const Size(390 * 3, 844 * 3);
+  final parts = _shotSize.split('x');
+  return Size(double.parse(parts[0]), double.parse(parts[1]));
+}
+
 /// Where the frames go: the first ancestor holding a store/ directory.
 String captureDir() {
   var d = Directory.current;
   for (var i = 0; i < 4; i++) {
-    if (Directory('${d.path}/store').existsSync()) return '${d.path}/store/captures';
+    if (Directory('${d.path}/store').existsSync()) return '${d.path}/store/$_captureSubdir';
     d = d.parent;
   }
-  return 'store/captures';
+  return 'store/$_captureSubdir';
 }
 
 /// The app bundles Almarai for Arabic and Noto Sans for Latin, and the test
@@ -226,7 +240,7 @@ void main() {
       debugDisableShadows = false;
       addTearDown(() => debugDisableShadows = true);
 
-      tester.view.physicalSize = const Size(390 * 3, 844 * 3);
+      tester.view.physicalSize = _physicalSize();
       tester.view.devicePixelRatio = 3;
       addTearDown(tester.view.reset);
 
@@ -300,8 +314,12 @@ void main() {
         // a different page: count from the other end or every Arabic frame is
         // filed under the English page's name.
         final slot = arabic ? nav.length - 1 - i : i;
-        final x = (slot + 0.5) * 390 / nav.length;
-        await tester.tapAt(Offset(x, 844 - 32));
+        // Placed against the view's own logical size: pinned to 390x844 the tap
+        // landed below a 360x640 Play screen, hit nothing, and every Play capture
+        // came back as the home screen.
+        final logical = tester.view.physicalSize / tester.view.devicePixelRatio;
+        final x = (slot + 0.5) * logical.width / nav.length;
+        await tester.tapAt(Offset(x, logical.height - 32));
         await tester.pump(const Duration(milliseconds: 400));
         await shot(nav[i]);
       }

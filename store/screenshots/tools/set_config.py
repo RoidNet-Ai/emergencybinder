@@ -35,7 +35,8 @@ APP = {
     "palette": dict(primary="#3A4B3F", paper="#F4F2EE", accent="#A2603C", ink="#17181A"),
     "motif": "shield",
     "captures_dir": "store/captures",
-    "captures_commit": "6777e29bd8e410d16c04587daa3571efda869fc6",
+    "captures_dir_play": "store/captures_play",
+    "captures_commit": "bbe1385",
 }
 
 # One entry per frame. capture/offset/bottom take either one value or a dict
@@ -47,16 +48,16 @@ FRAMES = [
     # tick because those two are not confirmed yet.
     dict(
         capture="records_b",
-        offset={"apple": (425, 425), "play": (836, 836)},
-        bottom={"apple": (2230, 2230), "play": (2010, 2010)},
+        offset={"apple": (425, 425), "play": (0, 0)},
+        bottom={"apple": (2230, 2230), "play": (1920, 1920)},
         cap_en="Each document, where it lives, and when the review is due",
         cap_ar="كل وثيقة، وأين توجد، ومتى موعد مراجعتها",
     ),
     # The binder index: eleven chapters, three of them already part-answered.
     dict(
         capture="library",
-        offset={"apple": (395, 330), "play": (420, 355)},
-        bottom={"apple": (2340, 2065), "play": (1821, 1614)},
+        offset={"apple": (395, 330), "play": (0, 0)},
+        bottom={"apple": (2340, 2065), "play": (1920, 1920)},
         cap_en="The whole binder in eleven short chapters, and how far you have got",
         cap_ar="الملف كله في أحد عشر فصلاً قصيراً، وإلى أين وصلت",
     ),
@@ -64,8 +65,8 @@ FRAMES = [
     # is here to show that an answer stays answered.
     dict(
         capture="chapter",
-        offset={"apple": (355, 290), "play": (355, 290)},
-        bottom={"apple": (2295, 2150), "play": (1650, 1508)},
+        offset={"apple": (355, 290), "play": (0, 0)},
+        bottom={"apple": (2295, 2150), "play": (1920, 1920)},
         cap_en="Each step is one thing to do, and a tick stays ticked",
         cap_ar="كل خطوة عمل واحد، والعلامة تبقى محفوظة",
     ),
@@ -74,8 +75,8 @@ FRAMES = [
     # card alone is taller than a Play card can show.
     dict(
         capture={"apple": "profile", "play": "profile_b"},
-        offset={"apple": (0, 0), "play": (570, 440)},
-        bottom={"apple": (2030, 1890), "play": (1985, 1850)},
+        offset={"apple": (0, 0), "play": (228, 297)},
+        bottom={"apple": (2030, 1890), "play": (1920, 1920)},
         cap_en="Where every paper lives, and who else could find it",
         cap_ar="أين يوجد كل مستند، ومن غيرك يعرف مكانه",
     ),
@@ -86,8 +87,8 @@ FRAMES = [
     # frame does not say it twice, and it stops in the paper below the last card.
     dict(
         capture="home",
-        offset={"apple": (100, 100), "play": (500, 340)},
-        bottom={"apple": (1940, 1710), "play": (1550, 1330)},
+        offset={"apple": (100, 100), "play": (0, 0)},
+        bottom={"apple": (1940, 1710), "play": (1920, 1920)},
         cap_en="What is missing, and what to fix first",
         cap_ar="ما ينقص في الملف، وما يجب إصلاحه أولاً قبل غيره",
     ),
