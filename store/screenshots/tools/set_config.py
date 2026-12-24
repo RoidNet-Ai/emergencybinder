@@ -76,7 +76,13 @@ FRAMES = [
     dict(
         capture={"apple": "profile", "play": "profile_b"},
         offset={"apple": (0, 0), "play": (228, 297)},
-        bottom={"apple": (2030, 1890), "play": (1920, 1920)},
+        # Play stops at 1890 in both languages, in the paper between the last
+        # item card and the line below it. The English capture carries the top
+        # of that next line on its own last rows (ink 1902-1919), so at 1920 the
+        # frame ended with "Where the passwords live" sliced through the glyphs
+        # by the card's bottom edge. The Arabic capture has no ink after 1748,
+        # so it is cut at the same row and the pair keeps one phone height.
+        bottom={"apple": (2030, 1890), "play": (1890, 1890)},
         cap_en="Where every paper lives, and who else could find it",
         cap_ar="أين يوجد كل مستند، ومن غيرك يعرف مكانه",
     ),

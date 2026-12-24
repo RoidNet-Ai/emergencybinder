@@ -118,6 +118,12 @@ def verify_capture_content(root):
                 shutil.move(source, os.path.join(d, fn))
 
 
+def git_ok(root, *args):
+    """True/False for a git question answered by its exit code."""
+    return subprocess.run(["git", "-C", root] + list(args),
+                          capture_output=True, text=True).returncode == 0
+
+
 def check(root):
     """Refuse a set whose captures cannot be shown to come from this head.
 
@@ -135,9 +141,28 @@ def check(root):
               "the head %s but cannot prove the captures match it" % head[:7],
               file=sys.stderr)
         return head
-    anc = subprocess.run(["git", "-C", root, "merge-base", "--is-ancestor",
-                          stamped, head], capture_output=True, text=True)
-    if anc.returncode != 0:
+    # An object absent from the clone is not evidence about the captures. A
+    # depth-1 clone has no history, and this used to print "captures_commit is
+    # not an ancestor of the head" - a verdict - when what it meant was "I
+    # cannot see the history". Deepen, look again, and if it is still absent say
+    # UNVERIFIED rather than judging the frames. Same rule as a witness that
+    # cannot run: it fails the run, it does not go quiet.
+    if not git_ok(root, "cat-file", "-e", stamped + "^{commit}"):
+        for fetch in (["fetch", "--deepen=200", "--quiet"],
+                      ["fetch", "--unshallow", "--quiet"]):
+            print("note: %s is not in this clone; trying git %s"
+                  % (stamped[:7], " ".join(fetch)), file=sys.stderr)
+            subprocess.run(["git", "-C", root] + fetch, capture_output=True)
+            if git_ok(root, "cat-file", "-e", stamped + "^{commit}"):
+                break
+        if not git_ok(root, "cat-file", "-e", stamped + "^{commit}"):
+            raise SystemExit(
+                "UNVERIFIED: the stamped commit %s is not in this clone, so the "
+                "captures cannot be dated. That is not a finding about the frames "
+                "- the history is absent, not the stamp wrong. Deepen the clone "
+                "(git fetch --unshallow) or re-shoot at the head %s."
+                % (stamped[:7], head[:7]))
+    if not git_ok(root, "merge-base", "--is-ancestor", stamped, head):
         raise SystemExit(
             "captures_commit %s is not an ancestor of %s. Delete %s, re-shoot "
             "the captures at this head, and update the stamp."
