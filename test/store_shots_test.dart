@@ -116,7 +116,7 @@ const _profileEn = <String, String>{
 };
 
 const _profileAr = <String, String>{
-  'household': 'أنا وزوجتي وطفلان (٩ و٦ سنوات).',
+  'household': 'أنا وزوجتي وطفلان (9 و6 سنوات).',
   // The number as one unbroken run, the way the app prints its own dates in
   // Arabic. Groups split by spaces are laid out in the paragraph direction, so
   // '+90 532 000 00 00' came out with its groups in the wrong order.
@@ -124,7 +124,7 @@ const _profileAr = <String, String>{
   'secondCall': 'أخي 05330000000',
   'doctor': 'د. أيدن، عيادة الأسرة، قاضي كوي',
   'conditions': 'حبوب ضغط، صباحاً ومساءً.',
-  'school': 'المدرسة الابتدائية، ٨:٣٠ إلى ١٥:٠٠',
+  'school': 'المدرسة الابتدائية، 8:30 إلى 15:00',
   'binder': 'المجلد الأزرق، المكتب، الرف الثاني',
   'safe': 'تحت السرير، والمفتاح في درج المطبخ',
   'wills': 'مكتب المحامي، ونسخة موقّعة في البيت',
