@@ -120,6 +120,11 @@ android {
             // so without this file the app dies during provider startup before any
             // Dart code runs. The rule itself is in proguard-rules.pro.
             proguardFile("proguard-rules.pro")
+            // Resource shrinking as well as code shrinking: the ads SDK brings a
+            // pile of resources this app never names, and the arm64 release APK is
+            // 22.2 MB with them. Anything the app or the SDK reaches for is kept;
+            // what goes is what nothing references.
+            isShrinkResources = true
         }
     }
 }
