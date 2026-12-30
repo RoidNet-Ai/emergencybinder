@@ -339,6 +339,20 @@ void main() {
 
       await shot('home');
 
+      // One question, the way a stranger first meets it: the wizard's first step,
+      // where «ليس الآن» sits beside «التالي» at the same weight.
+      await tester.tap(find.byType(FilledButton).first);
+      await tester.pump(const Duration(milliseconds: 400));
+      drain();
+      await shot('question');
+      await tester.pumpWidget(const SizedBox.shrink());
+      await tester.pump();
+      await tester.pumpWidget(
+        RepaintBoundary(key: key, child: RoidApp(controller: controller)),
+      );
+      await tester.pump(const Duration(milliseconds: 400));
+      drain();
+
       // The sheet itself, with the five answers in it: the page the app exists to
       // produce, captured from the widget tree rather than drawn.
       SharedPreferences.setMockInitialValues({
