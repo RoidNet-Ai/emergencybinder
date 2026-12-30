@@ -374,7 +374,7 @@ void main() {
       // The start-here page scrolled to its expiry card: the question this app
       // exists to answer, and a different screen from the same page's top.
       await pumpPage(const SignaturePage());
-      await tester.drag(find.byType(ListView).first, const Offset(0, -760));
+      await tester.drag(find.byType(ListView).first, const Offset(0, -430));
       await tester.pump(const Duration(milliseconds: 500));
       drain();
       await shot('signature_b');
