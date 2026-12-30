@@ -3,6 +3,8 @@
 # The script lives in the kit, not in this repo: an app has no scripts/art_manifest.py.
 # A line that no longer matches is a graphic that changed without the manifest,
 # which is how a stale count or a stale screenshot reaches a store page.
+.github/store-icons/icon-1024.png	349b0d6095362bfda8ba2b50e96b1580f76ad00372fcc235d4e9ebd137114458
+.github/store-icons/icon-512.png	00621325845f0a807f2d4c40514ea566b4381eb83a8ddf8a732cd21078af7d95
 store/captures/ar_chapter.png	b76bab97c610a14d5026b1521493a2e4b5382a5d483814f7ea51faaaef0cd24a
 store/captures/ar_home.png	2021c6df32e2029adfe04dd90f8ade455051ccbaf4a29117c71e3a57f613a070
 store/captures/ar_library.png	56973bb84381baddacd434570bf2aef22c02b3276e0842038c58bdae9ec757c2
@@ -49,8 +51,8 @@ store/screenshots/app-store/ar/07.png	590697d066a5ede8b7128e500f1984a3800c45a48c
 store/screenshots/app-store/ar/08.png	30d2c2e2a038d7dab6383957911eae81b807d00947c6107b71b1b388ccc35dbf
 store/screenshots/app-store/ar/09.png	6f3e48ee99ef58113efb24a1d8f917357026280ef6e30f54ba4a685f86b488d5
 store/screenshots/app-store/ar/10.png	5edc4c44a4032a08e5ef38a37feae377300fe067f11fe934fa5b0ffb28dece94
-store/screenshots/app-store/ar/header.png	b1fcc9840d2a59dd44d7b652495bced259574c1b8bb6421636444e787f4008f1
-store/screenshots/app-store/ar/search.png	a689e4de3f19fbc7f96c16d0b6c3b0b54afbbcfaf07f9000d4f5500ca3fad7b5
+store/screenshots/app-store/ar/header.png	bcddd32068fda2c49bce883cde1c8804edc80c04364a324077150901005e4a9b
+store/screenshots/app-store/ar/search.png	e46eee0042945b310f5a879c780946a53836a4f17e5847e651a1822771ce1046
 store/screenshots/app-store/en/01.png	7bb12465cfae9d480a7687625fdab27a74ae1be4eb9e07719ea54085d88d07ab
 store/screenshots/app-store/en/02.png	0bf43371d8868fd1adc8d041abd7175d1c6bd2c7d630d807234171d78c1f7006
 store/screenshots/app-store/en/03.png	d27ef17b8f3b6eb61b12bde4558e3bb8e42e7c0fdd2f8eb610783cd902b0dbe0
@@ -61,8 +63,8 @@ store/screenshots/app-store/en/07.png	c3cc4dbd35c4a1c614eb0bd38ebcaf4c78e91fe73a
 store/screenshots/app-store/en/08.png	84cfa00084072c0d37c2bc9229c22aeeacd915d3ffe14c39aa1bd995dc6813d4
 store/screenshots/app-store/en/09.png	44d6037ed029b835ffd905864bb4fe9f40087c5b8eeb9429252e3dedbc1b2188
 store/screenshots/app-store/en/10.png	9b812bcb2d33fce3c79f126928599fcb39c09237ac3dbdbd5eef73419064f017
-store/screenshots/app-store/en/header.png	025e051732f3025584312454dd679e47dd1c1054ca15f1f205c73996a1f43e26
-store/screenshots/app-store/en/search.png	70f804610c22a09ad33b7030a2e243ae192111d526f9c5e2d3bb80e253dea8e5
+store/screenshots/app-store/en/header.png	a841b15d2041ac321fb815570536b6613b81a78501c318e05dfcee9fb0e1008b
+store/screenshots/app-store/en/search.png	a4dd0c796848e7480c3849775c0ce51d66a942d678194aead825eb4a34350198
 store/screenshots/google-play/ar/01.png	567d3417db1ffa2ef0369917fd95454f20c8425899a00510612e174670288ef2
 store/screenshots/google-play/ar/02.png	8c3037a77e2773c9366e502a35eee872f0e58e8609d84073730718c206fdf411
 store/screenshots/google-play/ar/03.png	08d14cb785d91eebf5fbf37848b8885d09fd663c8aa72e752b953e35554d099c
@@ -81,8 +83,6 @@ store/screenshots/google-play/en/07.png	145708f0b38e8cd9936a8fc2219ae8d0cd4e87dd
 store/screenshots/google-play/en/08.png	060ab38a5a22283ad9b4bae8deeaa798891fb1dc215dacb7cf3b35e6a6900a11
 store/screenshots/graphics/ar/feature.png	0a10112ef859b37920e7e306c513cfb7bb7bbb0e9a9786e93aaf63147d1ac525
 store/screenshots/graphics/en/feature.png	a206d961a261ed41c12d233081f4e64b5af25547b6c30b5de7bcca88740331dc
-store/screenshots/graphics/icon-1024.png	349b0d6095362bfda8ba2b50e96b1580f76ad00372fcc235d4e9ebd137114458
-store/screenshots/graphics/icon-512.png	00621325845f0a807f2d4c40514ea566b4381eb83a8ddf8a732cd21078af7d95
 store/screenshots/ipad/ar/01.png	d03343d9cb00c1e97cc8a391803a56d6863045d3afc48682fe6760c74203ed2e
 store/screenshots/ipad/ar/02.png	91cab805a9281a6a6ee40a77736edf2f3026855189eb586a574441b497af0003
 store/screenshots/ipad/ar/03.png	4b107446ca4f84b302c58cffd10642e67abf910351effaff657c1513a7ce9387
