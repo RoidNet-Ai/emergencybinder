@@ -5,7 +5,9 @@
 # Two passes, because the two stores and the two Apple device classes need
 # different windows: the phone pass at 390x844 logical (the documented capture
 # window) and the tablet pass at 834x1194, which is what an iPad frame is
-# composed from.
+# composed from. The tablet size is physical pixels for a 834x1194 logical
+# window at 3x, which is what makes the capture an iPad layout rather than a
+# phone layout at a small window.
 name: capture
 
 on:
@@ -39,7 +41,7 @@ jobs:
         run: |
           flutter test --dart-define=CAPTURE_MODE=true \
             --dart-define=CAPTURE_SUBDIR=captures_ipad \
-            --dart-define=SHOT_SIZE=834x1194 \
+            --dart-define=SHOT_SIZE=2502x3582 \
             test/store_shots_test.dart
 
       - name: upload the captures
