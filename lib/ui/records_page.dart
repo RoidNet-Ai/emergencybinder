@@ -2,7 +2,6 @@ import 'package:material_ui/material_ui.dart';
 
 import '../app.dart';
 import '../core/theme.dart';
-import '../data/store.dart';
 import 'free_limit.dart';
 import 'native_ad_card.dart';
 import 'record_editor.dart';
