@@ -354,6 +354,11 @@ void main() {
         }),
       });
       final sheetController = await AppController.load();
+      // Dispose the first tree first: a second RoidApp at the same position
+      // reuses the screen's State, so its initState never runs again and the
+      // seeded sheet is never read.
+      await tester.pumpWidget(const SizedBox.shrink());
+      await tester.pump();
       await tester.pumpWidget(
         RepaintBoundary(key: key, child: RoidApp(controller: sheetController)),
       );

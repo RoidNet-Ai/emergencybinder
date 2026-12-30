@@ -312,7 +312,7 @@
       "intro2Body": "A date on every document tells you what has gone stale before a hard week finds it.",
       "intro3Title": "Stays on this phone",
       "intro3Body": "No account, no cloud, no upload. A backup you keep yourself is the copy.",
-      "tabSignature": "Start here",
+      "tabSignature": "My sheet",
       "startHere": "If something happens, start here",
       "startHereBody": "One page for the person standing in your kitchen who does not know where anything is.",
       "startHereNote": "Nothing here is a password or an account number. It is a map of where things are and who to call.",
@@ -330,7 +330,7 @@
       "oldestReview": "Oldest review",
       "nothingHere": "Nothing recorded in this area yet.",
       "tabRecords": "Documents",
-      "tabLibrary": "Binder",
+      "tabLibrary": "The checklists",
       "tabSettings": "Settings",
       "childCardTitle": "The household, on one page",
       "childCardBody": "Who lives here, who to call, where the papers are, how the house runs.",
@@ -379,7 +379,8 @@
       "website": "Website",
       "privacyPolicy": "Privacy policy",
       "termsOfUse": "Terms of use",
-      "sourcesTitle": "Where the facts come from"
+      "sourcesTitle": "Where the facts come from",
+      "tabExtra": "More cards"
     },
     "ar": {
       "intro1Title": "قائمة واحدة يعرفها شخصان",
@@ -388,7 +389,7 @@
       "intro2Body": "تاريخ على كل وثيقة يخبرك بما صار قديماً قبل أن يكتشفه أسبوع صعب.",
       "intro3Title": "يبقى على هذا الهاتف",
       "intro3Body": "بلا حساب وبلا سحابة وبلا رفع. النسخة الاحتياطية التي تحفظها بنفسك هي النسخة.",
-      "tabSignature": "ابدأ هنا",
+      "tabSignature": "ورقتي",
       "startHere": "إن حدث شيء، ابدأ هنا",
       "startHereBody": "صفحة واحدة لمن يقف في مطبخك ولا يعرف أين شيء.",
       "startHereNote": "لا شيء هنا كلمة مرور أو رقم حساب. إنها خريطة للأماكن ومن يمكن الاتصال به.",
@@ -406,7 +407,7 @@
       "oldestReview": "أقدم مراجعة",
       "nothingHere": "لا شيء مسجل في هذا المجال بعد.",
       "tabRecords": "المستندات",
-      "tabLibrary": "الملف",
+      "tabLibrary": "قوائم الخطوات",
       "tabSettings": "الإعدادات",
       "childCardTitle": "البيت في صفحة واحدة",
       "childCardBody": "من يسكن هنا، ومن تتصل به، وأين الأوراق، وكيف يسير البيت.",
@@ -455,7 +456,8 @@
       "website": "الموقع",
       "privacyPolicy": "سياسة الخصوصية",
       "termsOfUse": "شروط الاستخدام",
-      "sourcesTitle": "من أين جاءت المعلومات"
+      "sourcesTitle": "من أين جاءت المعلومات",
+      "tabExtra": "كروت أخرى"
     }
   },
   "nav": [
