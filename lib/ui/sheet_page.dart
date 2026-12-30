@@ -193,12 +193,20 @@ class _SheetWizardState extends State<SheetWizard> {
     // past a short screen.
     final grows = _step == 0 || _step >= 2;
     final steps = <Widget>[
-      _question(copy.t('qHousehold'), copy.t('hHousehold'), <String>['household'], grow: grows),
+      _question(copy.t('qHousehold'), copy.t('hHousehold'), <String>['household'],
+          grow: grows, placeholders: <String, String>{'household': copy.t('phHousehold')}),
       _question(copy.t('qCall1'), copy.t('hCall'), <String>['call1', 'call2'],
-          secondHint: copy.t('qCall2')),
-      _question(copy.t('qMeds'), copy.t('hMeds'), <String>['meds'], grow: grows),
-      _question(copy.t('qPapers'), copy.t('hPapers'), <String>['papers'], grow: grows),
-      _question(copy.t('qCopy'), copy.t('hCopy'), <String>['copy'], grow: grows),
+          secondHint: copy.t('qCall2'),
+          placeholders: <String, String>{
+            'call1': copy.t('phCall1'),
+            'call2': copy.t('phCall2'),
+          }),
+      _question(copy.t('qMeds'), copy.t('hMeds'), <String>['meds'],
+          grow: grows, placeholders: <String, String>{'meds': copy.t('phMeds')}),
+      _question(copy.t('qPapers'), copy.t('hPapers'), <String>['papers'],
+          grow: grows, placeholders: <String, String>{'papers': copy.t('phPapers')}),
+      _question(copy.t('qCopy'), copy.t('hCopy'), <String>['copy'],
+          grow: grows, placeholders: <String, String>{'copy': copy.t('phCopy')}),
     ];
     return Scaffold(
       appBar: AppBar(
@@ -228,11 +236,8 @@ class _SheetWizardState extends State<SheetWizard> {
                 ),
               ),
               const SizedBox(height: 12),
-              Expanded(
-                child: grows
-                    ? steps[_step]
-                    : SingleChildScrollView(child: steps[_step]),
-              ),
+              if (grows) steps[_step] else Expanded(child: SingleChildScrollView(child: steps[_step])),
+              if (grows) const Spacer(),
               const SizedBox(height: 12),
               SizedBox(
                 width: double.infinity,
@@ -265,6 +270,7 @@ class _SheetWizardState extends State<SheetWizard> {
     List<String> keys, {
     String? secondHint,
     bool grow = false,
+    Map<String, String> placeholders = const <String, String>{},
   }) {
     final theme = Theme.of(context);
     Widget field(String key) => TextField(
@@ -275,7 +281,13 @@ class _SheetWizardState extends State<SheetWizard> {
           textAlignVertical: grow ? TextAlignVertical.top : TextAlignVertical.center,
           textInputAction: grow ? TextInputAction.newline : TextInputAction.next,
           keyboardType: grow ? TextInputType.multiline : TextInputType.text,
-          decoration: const InputDecoration(border: OutlineInputBorder()),
+          decoration: InputDecoration(
+            border: const OutlineInputBorder(),
+            hintText: placeholders[key],
+            hintStyle: theme.textTheme.bodyMedium?.copyWith(
+              color: theme.colorScheme.onSurfaceVariant,
+            ),
+          ),
         );
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -289,7 +301,9 @@ class _SheetWizardState extends State<SheetWizard> {
             const SizedBox(height: 24),
             Text(secondHint, style: theme.textTheme.titleMedium),
           ],
-          if (grow) Expanded(child: field(key)) else field(key),
+          // A one-box question used to take two thirds of the page and read as a
+          // blank form; it is a fixed writing area with an example in it now.
+          if (grow) SizedBox(height: 168, child: field(key)) else field(key),
           const SizedBox(height: 12),
         ],
       ],

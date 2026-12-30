@@ -217,8 +217,8 @@ Future<void> _loadFonts() async {
 
 const _sheetEn = <String, String>{
   'household': 'Me, my wife, two children (9 and 6).',
-  'call1': 'Wife, +90 532 000 00 00',
-  'call2': 'My brother, +90 533 000 00 00',
+  'call1': 'Wife, +90 532 418 26 40',
+  'call2': 'My brother, +90 533 705 19 82',
   'meds': 'Blood pressure, one tablet in the morning. Allergy to penicillin.',
   'papers': 'Blue folder in the study, second shelf.',
   'copy': 'My brother has a copy of the keys and the papers.',
@@ -226,8 +226,8 @@ const _sheetEn = <String, String>{
 
 const _sheetAr = <String, String>{
   'household': 'أنا وزوجتي وولدان، ٩ و٦ سنوات.',
-  'call1': 'زوجتي، ٠٥٣٢ ٠٠٠ ٠٠ ٠٠',
-  'call2': 'أخي، ٠٥٣٣ ٠٠٠ ٠٠ ٠٠',
+  'call1': 'زوجتي، ٠٥٣٢ ٤١٨ ٢٦ ٤٠',
+  'call2': 'أخي، ٠٥٣٣ ٧٠٥ ١٩ ٨٢',
   'meds': 'ضغط، حبة صباحًا. حساسية من البنسلين.',
   'papers': 'ملف أزرق في المكتب، الدور الثاني.',
   'copy': 'أخي عنده نسخة من المفاتيح والأوراق.',

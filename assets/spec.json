@@ -380,7 +380,13 @@
       "privacyPolicy": "Privacy policy",
       "termsOfUse": "Terms of use",
       "sourcesTitle": "Where the facts come from",
-      "tabExtra": "More cards"
+      "tabExtra": "More cards",
+      "phHousehold": "e.g. Me, my wife, two children",
+      "phCall1": "e.g. Wife, and the number",
+      "phCall2": "e.g. My brother, and the number",
+      "phMeds": "e.g. Blood pressure, one tablet",
+      "phPapers": "e.g. Blue folder in the study",
+      "phCopy": "e.g. My brother has a copy"
     },
     "ar": {
       "intro1Title": "قائمة واحدة يعرفها شخصان",
@@ -457,7 +463,13 @@
       "privacyPolicy": "سياسة الخصوصية",
       "termsOfUse": "شروط الاستخدام",
       "sourcesTitle": "من أين جاءت المعلومات",
-      "tabExtra": "كروت أخرى"
+      "tabExtra": "كروت أخرى",
+      "phHousehold": "مثال: أنا وزوجتي وولدان",
+      "phCall1": "مثال: زوجتي، والرقم",
+      "phCall2": "مثال: أخي، والرقم",
+      "phMeds": "مثال: ضغط، حبة صباحًا",
+      "phPapers": "مثال: ملف أزرق في المكتب",
+      "phCopy": "مثال: أخي عنده نسخة"
     }
   },
   "nav": [
