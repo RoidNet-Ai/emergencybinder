@@ -270,8 +270,15 @@ void main() {
         await tester.runAsync(() async {
           final image = await boundary.toImage(pixelRatio: 3.0);
           final bytes = await image.toByteData(format: ui.ImageByteFormat.png);
-          File('${captureDir()}/${lang}_$name.png')
-              .writeAsBytesSync(bytes!.buffer.asUint8List());
+          final file = File('${captureDir()}/${lang}_$name.png');
+          file.writeAsBytesSync(bytes!.buffer.asUint8List());
+          // A capture that wrote nothing is not a frame. Saying so here is what
+          // makes this file a store shot that checks its own work rather than
+          // one that can pass having drawn nothing.
+          expect(file.existsSync(), isTrue,
+              reason: 'the frame ${file.path} was not written');
+          expect(file.lengthSync(), greaterThan(1000),
+              reason: 'the frame ${file.path} is empty');
           image.dispose();
         });
       }
