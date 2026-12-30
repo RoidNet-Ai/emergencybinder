@@ -53,6 +53,7 @@ jobs:
           set -euo pipefail
           flutter build apk --debug \
             --dart-define=ADMOB_PROOF=true \
+            --dart-define=PROOF_PRICES=true \
             --dart-define=ADMOB_APP_ID_ANDROID=ca-app-pub-3940256099942544~3347511713 \
             --dart-define=ADMOB_BANNER_ANDROID=ca-app-pub-3940256099942544/6300978111 \
             --dart-define=ADMOB_INTERSTITIAL_ANDROID=ca-app-pub-3940256099942544/1033173712 \

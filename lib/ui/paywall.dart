@@ -4,6 +4,7 @@ import 'package:purchases_flutter/purchases_flutter.dart';
 import '../app.dart';
 import '../core/billing.dart';
 import '../core/iap_config.dart';
+import '../core/proof_prices.dart';
 import '../core/theme.dart';
 import 'artwork.dart';
 
@@ -134,6 +135,16 @@ class _PaywallSheetState extends State<PaywallSheet> {
             const SizedBox(height: 18),
             if (_loading)
               const Center(child: CircularProgressIndicator())
+            else if (_packages.isEmpty && ProofPrices.enabled)
+              // Proof build with no store products: the intended price, so the
+              // screen can be looked at. The build says so in the log.
+              Padding(
+                padding: const EdgeInsets.only(bottom: 10),
+                child: FilledButton(
+                  onPressed: _busy ? null : () => ProofPrices.announce(),
+                  child: Text('${s.t('proTitle')} · ${ProofPrices.lifetime}'),
+                ),
+              )
             else if (_packages.isEmpty)
               Text(
                 s.t('proUnavailable'),
@@ -264,6 +275,11 @@ class _DiscountSheetState extends State<DiscountSheet> {
             const SizedBox(height: 18),
             if (_loading)
               const Center(child: CircularProgressIndicator())
+            else if (package == null && ProofPrices.enabled)
+              FilledButton(
+                onPressed: _busy ? null : () => ProofPrices.announce(),
+                child: Text(s.t('discountCta', {'price': ProofPrices.launch})),
+              )
             else if (package == null)
               Text(
                 s.t('discountEnded'),
