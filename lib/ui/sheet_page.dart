@@ -86,12 +86,12 @@ class _Hero extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     return SafeArea(
-      child: Padding(
+      child: SingleChildScrollView(
         padding: const EdgeInsets.fromLTRB(24, 32, 24, 24),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: <Widget>[
-            const Spacer(),
+            const SizedBox(height: 24),
             Text(
               copy.t('appSentence'),
               style: theme.textTheme.headlineSmall?.copyWith(height: 1.35),
@@ -111,7 +111,6 @@ class _Hero extends StatelessWidget {
             Text(copy.t('fiveQuestions'), style: theme.textTheme.bodyMedium),
             const SizedBox(height: 24),
             TextButton(onPressed: onOpen, child: Text(copy.t('haveSheet'))),
-            const Spacer(flex: 2),
           ],
         ),
       ),
@@ -215,7 +214,7 @@ class _SheetWizardState extends State<SheetWizard> {
                   style: FilledButton.styleFrom(
                     padding: const EdgeInsets.symmetric(vertical: 18),
                   ),
-                  child: Text(_step >= 4 ? copy.t('done') : copy.t('next')),
+                  child: Text(_step >= 4 ? copy.t('doneStep') : copy.t('nextStep')),
                 ),
               ),
               const SizedBox(height: 8),
@@ -325,13 +324,13 @@ class _SheetViewState extends State<SheetView> {
             crossAxisAlignment: pw.CrossAxisAlignment.start,
             children: <pw.Widget>[
               pw.Text(copy.t('sheetTitle'),
-                  style: pw.TextStyle(fontSize: 26, fontWeight: pw.FontWeight.bold)),
+                  style: pw.TextStyle(font: font, fontSize: 26, fontWeight: pw.FontWeight.bold)),
               pw.SizedBox(height: 16),
               for (final section in _sections) ...<pw.Widget>[
                 pw.Text(section.key,
-                    style: pw.TextStyle(fontSize: 15, fontWeight: pw.FontWeight.bold)),
+                    style: pw.TextStyle(font: font, fontSize: 15, fontWeight: pw.FontWeight.bold)),
                 pw.SizedBox(height: 4),
-                pw.Text(section.value, style: const pw.TextStyle(fontSize: 13)),
+                pw.Text(section.value, style: pw.TextStyle(font: font, fontSize: 13)),
                 pw.SizedBox(height: 14),
               ],
             ],
@@ -372,7 +371,7 @@ class _SheetViewState extends State<SheetView> {
       appBar: AppBar(
         title: Text(copy.t('sheetTitle')),
         actions: <Widget>[
-          TextButton(onPressed: widget.onEdit, child: Text(copy.t('edit'))),
+          TextButton(onPressed: widget.onEdit, child: Text(copy.t('editSheet'))),
         ],
       ),
       body: SafeArea(
@@ -388,7 +387,7 @@ class _SheetViewState extends State<SheetView> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: <Widget>[
-                      Text(copy.t('ready'), style: theme.textTheme.labelLarge),
+                      Text(copy.t('sheetReady'), style: theme.textTheme.labelLarge),
                       const SizedBox(height: 4),
                       Text(copy.t('sheetTitle'), style: theme.textTheme.headlineSmall),
                       const SizedBox(height: 4),
@@ -453,5 +452,5 @@ class SheetTab extends StatelessWidget {
   final L l10n;
 
   @override
-  Widget build(BuildContext context) => SheetPage(copy: SheetCopy(l10n.isArabic));
+  Widget build(BuildContext context) => SheetPage(copy: SheetCopy(l10n));
 }
