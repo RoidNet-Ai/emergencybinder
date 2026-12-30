@@ -21,14 +21,23 @@ void main() {
     await tester.pumpWidget(RoidApp(controller: controller));
     await tester.pump(const Duration(milliseconds: 400));
 
-    // Find the library tab by the label the app itself uses for it.
-    final label = controller.strings.t('tabLibrary');
-    final tab = find.text(label);
-    if (tab.evaluate().isEmpty) {
-      fail('no tab reaches the content: "${controller.spec.id}" has '
-          '${chapters.length} chapters and no "$label" tab');
+    // The content is reached from the cards screen: the first tab is the sheet
+    // now, and the binder sits behind one tap from "More cards" rather than
+    // behind a tab of its own.
+    final cardsTab = find.text(controller.strings.t('tabExtra'));
+    if (cardsTab.evaluate().isEmpty) {
+      fail('no tab reaches the cards screen: "${controller.spec.id}" has '
+          '${chapters.length} chapters and no "${controller.strings.t('tabExtra')}" tab');
     }
-    await tester.tap(tab.first);
+    await tester.tap(cardsTab.first);
+    await tester.pump(const Duration(milliseconds: 400));
+
+    final entry = find.text(controller.strings.t('tabLibrary'));
+    if (entry.evaluate().isEmpty) {
+      fail('the cards screen has no route to the content: "${controller.spec.id}" '
+          'ships ${chapters.length} chapters and nothing that opens them');
+    }
+    await tester.tap(entry.first);
     await tester.pump(const Duration(milliseconds: 400));
 
     expect(
