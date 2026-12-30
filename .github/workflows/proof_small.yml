@@ -1,0 +1,64 @@
+# A proof APK small enough to hand over.
+#
+# The debug proof build is 168 MB because it carries every ABI and the debug
+# engine; that is fine on an emulator and useless as a file to send someone. This
+# lane builds profile mode for arm64 only, split per ABI: still not a release
+# build, so the test ad units and the proof prices are compiled in, and small
+# enough to attach.
+name: proof small
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Profile arm64 proof APK
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.50.3'
+          channel: stable
+          cache: true
+
+      - name: pub get
+        run: flutter pub get
+
+      - name: build profile, arm64 only, split
+        env:
+          ORG_GRADLE_PROJECT_ADMOB_APP_ID_ANDROID: ca-app-pub-3940256099942544~3347511713
+          ORG_GRADLE_PROJECT_allowTestAdmob: 'true'
+        run: |
+          set -euo pipefail
+          flutter build apk --profile \
+            --target-platform android-arm64 \
+            --split-per-abi \
+            --dart-define=ADMOB_PROOF=true \
+            --dart-define=PROOF_PRICES=true \
+            --dart-define=ADMOB_APP_ID_ANDROID=ca-app-pub-3940256099942544~3347511713 \
+            --dart-define=ADMOB_BANNER_ANDROID=ca-app-pub-3940256099942544/6300978111 \
+            --dart-define=ADMOB_INTERSTITIAL_ANDROID=ca-app-pub-3940256099942544/1033173712 \
+            --dart-define=ADMOB_APP_OPEN_ANDROID=ca-app-pub-3940256099942544/9257395921 \
+            --dart-define=ADMOB_NATIVE_ANDROID=ca-app-pub-3940256099942544/2247696110 \
+            --dart-define=ADMOB_REWARDED_ANDROID=ca-app-pub-3940256099942544/5224354917
+
+      - name: report sizes
+        run: ls -lh build/app/outputs/flutter-apk/
+
+      - name: upload
+        uses: actions/upload-artifact@v4
+        with:
+          name: emergencybinder-proof-arm64
+          path: build/app/outputs/flutter-apk/*arm64*.apk
+          if-no-files-found: error
