@@ -1,0 +1,52 @@
+# The capture lane: this app's own widget tree, drawn at phone and tablet size,
+# written straight to PNG. The store frames are composed from these, so a frame
+# can never show a screen the app does not have.
+#
+# Two passes, because the two stores and the two Apple device classes need
+# different windows: the phone pass at 390x844 logical (the documented capture
+# window) and the tablet pass at 834x1194, which is what an iPad frame is
+# composed from.
+name: capture
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  capture:
+    name: Capture both languages, phone and tablet
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.50.3'
+          channel: stable
+          cache: true
+
+      - name: pub get
+        run: flutter pub get
+
+      - name: phone pass
+        run: |
+          flutter test --dart-define=CAPTURE_MODE=true test/store_shots_test.dart
+
+      - name: tablet pass
+        run: |
+          flutter test --dart-define=CAPTURE_MODE=true \
+            --dart-define=CAPTURE_SUBDIR=captures_ipad \
+            --dart-define=SHOT_SIZE=834x1194 \
+            test/store_shots_test.dart
+
+      - name: upload the captures
+        uses: actions/upload-artifact@v4
+        with:
+          name: emergencybinder-captures
+          path: |
+            store/captures/*.png
+            store/captures_ipad/*.png
+          if-no-files-found: error
