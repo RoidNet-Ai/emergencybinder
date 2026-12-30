@@ -215,6 +215,24 @@ Future<void> _loadFonts() async {
   }
 }
 
+const _sheetEn = <String, String>{
+  'household': 'Me, my wife, two children (9 and 6).',
+  'call1': 'Wife, +90 532 000 00 00',
+  'call2': 'My brother, +90 533 000 00 00',
+  'meds': 'Blood pressure, one tablet in the morning. Allergy to penicillin.',
+  'papers': 'Blue folder in the study, second shelf.',
+  'copy': 'My brother has a copy of the keys and the papers.',
+};
+
+const _sheetAr = <String, String>{
+  'household': 'أنا وزوجتي وولدان، ٩ و٦ سنوات.',
+  'call1': 'زوجتي، ٠٥٣٢ ٠٠٠ ٠٠ ٠٠',
+  'call2': 'أخي، ٠٥٣٣ ٠٠٠ ٠٠ ٠٠',
+  'meds': 'ضغط، حبة صباحًا. حساسية من البنسلين.',
+  'papers': 'ملف أزرق في المكتب، الدور الثاني.',
+  'copy': 'أخي عنده نسخة من المفاتيح والأوراق.',
+};
+
 const _captureMode = bool.fromEnvironment('CAPTURE_MODE');
 
 Future<AppController> _boot({required bool arabic}) async {
@@ -320,6 +338,28 @@ void main() {
       drain();
 
       await shot('home');
+
+      // The sheet itself, with the five answers in it: the page the app exists to
+      // produce, captured from the widget tree rather than drawn.
+      SharedPreferences.setMockInitialValues({
+        'language': arabic ? 'ar' : 'en',
+        'records': jsonEncode(arabic ? _recordsAr : _recordsEn),
+        'tasks': jsonEncode(_tasks),
+        'profile': jsonEncode(arabic ? _profileAr : _profileEn),
+        'example_seeded': true,
+        'example_active': false,
+        'sheet_v1': jsonEncode(<String, dynamic>{
+          'answers': arabic ? _sheetAr : _sheetEn,
+          'updatedAt': '2026-12-30T20:00:00.000',
+        }),
+      });
+      final sheetController = await AppController.load();
+      await tester.pumpWidget(
+        RepaintBoundary(key: key, child: RoidApp(controller: sheetController)),
+      );
+      await tester.pump(const Duration(milliseconds: 400));
+      drain();
+      await shot('sheet');
 
       final nav = controller.spec.nav;
       for (var i = 0; i < nav.length; i++) {

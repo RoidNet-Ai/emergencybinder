@@ -86,41 +86,49 @@ class _Hero extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     return SafeArea(
-      child: SingleChildScrollView(
-        padding: const EdgeInsets.fromLTRB(24, 32, 24, 24),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: <Widget>[
-            const SizedBox(height: 24),
-            Text(
-              copy.t('appSentence'),
-              style: theme.textTheme.headlineSmall?.copyWith(height: 1.35),
-            ),
-            const SizedBox(height: 32),
-            SizedBox(
-              width: double.infinity,
-              child: FilledButton(
-                onPressed: onStart,
-                style: FilledButton.styleFrom(
-                  padding: const EdgeInsets.symmetric(vertical: 18),
-                ),
-                child: Text(copy.t('startSheet')),
+      child: LayoutBuilder(
+        builder: (BuildContext context, BoxConstraints constraints) {
+          return SingleChildScrollView(
+            padding: const EdgeInsets.fromLTRB(24, 24, 24, 24),
+            child: ConstrainedBox(
+              constraints: BoxConstraints(minHeight: constraints.maxHeight - 48),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: <Widget>[
+                  Text(
+                    copy.t('appSentence'),
+                    style: theme.textTheme.headlineSmall?.copyWith(height: 1.35),
+                  ),
+                  const SizedBox(height: 12),
+                  Text(copy.t('sheetHolds'), style: theme.textTheme.bodyMedium),
+                  const SizedBox(height: 28),
+                  SizedBox(
+                    width: double.infinity,
+                    child: FilledButton(
+                      onPressed: onStart,
+                      style: FilledButton.styleFrom(
+                        padding: const EdgeInsets.symmetric(vertical: 18),
+                      ),
+                      child: Text(copy.t('startSheet')),
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                  Text(copy.t('fiveQuestions'), style: theme.textTheme.bodyMedium),
+                  const SizedBox(height: 20),
+                  TextButton(onPressed: onOpen, child: Text(copy.t('haveSheet'))),
+                  const SizedBox(height: 24),
+                  Text(copy.t('privacyLine'), style: theme.textTheme.bodySmall),
+                ],
               ),
             ),
-            const SizedBox(height: 12),
-            Text(copy.t('fiveQuestions'), style: theme.textTheme.bodyMedium),
-            const SizedBox(height: 24),
-            TextButton(onPressed: onOpen, child: Text(copy.t('haveSheet'))),
-          ],
-        ),
+          );
+        },
       ),
     );
   }
 }
 
-/// Five questions, one per screen. Every one of them can be answered later:
-/// «ليس الآن» sits under the field at the same size as the way forward, and no
-/// answer is ever marked as missing.
 class SheetWizard extends StatefulWidget {
   const SheetWizard({super.key, required this.copy, required this.sheet});
 
