@@ -352,7 +352,10 @@ class _SheetViewState extends State<SheetView> {
     void add(String titleKey, List<String> keys) {
       final values = keys.map((k) => sheet[k]).whereType<String>().toList();
       if (values.isEmpty) return;
-      out.add(MapEntry(copy.t(titleKey), _isolateNumbers(values.join('\n'))));
+      out.add(MapEntry(
+        copy.t(titleKey),
+        _isolateNumbers(latinDigits(values.join('\n'))),
+      ));
     }
 
     add('sectionWho', <String>['household']);

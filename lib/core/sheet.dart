@@ -2,6 +2,8 @@ import 'dart:convert';
 
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'l10n.dart';
+
 /// The emergency sheet: five answers, and nothing else required.
 ///
 /// The sheet is the product. Everything the app offers beyond it is optional
@@ -43,7 +45,10 @@ class Sheet {
     if (value == null || value.trim().isEmpty) {
       next.remove(key);
     } else {
-      next[key] = value.trim();
+      // Every number is Latin, whatever keyboard typed it. An Arabic keyboard
+      // writes ٠٥٣٢, and a sheet someone dials from cannot hold a number in a
+      // form that reads differently depending on which way the line runs.
+      next[key] = latinDigits(value).trim();
     }
     return Sheet(answers: next, updatedAt: DateTime.now());
   }
