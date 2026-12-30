@@ -32,8 +32,17 @@ class IapConfig {
   static const String _androidDefine = String.fromEnvironment('RC_ANDROID_KEY');
   static const String _iosDefine = String.fromEnvironment('RC_IOS_KEY');
 
-  static String get revenueCatApiKeyAndroid => _androidDefine.trim();
-  static String get revenueCatApiKeyIos => _iosDefine.trim();
+  /// The project's public SDK keys, which are public by design: they ship in
+  /// every build of the app and identify the project, not the account. Carrying
+  /// them here is what lets a release build without an RC secret in the repo
+  /// (key_in_build), which is the state this repo is in.
+  static const String _androidKeyInBuild = 'goog_LINclgDYYJBEYwOmDTziGoMSYzs';
+  static const String _iosKeyInBuild = 'appl_VpEyAmqnJtzBOuMGFxtSjXIZuBM';
+
+  static String get revenueCatApiKeyAndroid =>
+      _androidDefine.trim().isEmpty ? _androidKeyInBuild : _androidDefine.trim();
+  static String get revenueCatApiKeyIos =>
+      _iosDefine.trim().isEmpty ? _iosKeyInBuild : _iosDefine.trim();
 
   static String get revenueCatApiKey => defaultTargetPlatform == TargetPlatform.iOS
       ? revenueCatApiKeyIos
