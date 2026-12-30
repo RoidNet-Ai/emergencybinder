@@ -15,7 +15,6 @@ import 'ui/library_page.dart';
 import 'ui/records_page.dart';
 import 'ui/settings_page.dart';
 import 'ui/sheet_page.dart';
-import 'ui/signature_page.dart';
 import 'ui/tools_page.dart';
 import 'ui/widgets.dart';
 
