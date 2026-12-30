@@ -97,6 +97,16 @@ const _tasks = <String, bool>{
   'a3t2': false,
   'b1t1': true,
   'b1t2': true,
+  'b2t1': true,
+  // The health and digital chapters too: a checklist that reads "0 of 7" on two
+  // of the four cards on screen looks like an app nobody has opened, which is the
+  // one thing a store frame must not say.
+  'c1t1': true,
+  'c1t2': true,
+  'c1t3': true,
+  'c2t1': true,
+  'd1t1': true,
+  'd1t2': true,
 };
 
 const _profileEn = <String, String>{
@@ -359,8 +369,12 @@ void main() {
       await shot('profile_b');
 
       // The first question of the editor: the one screen that shows the app
-      // asking rather than listing.
+      // asking rather than listing. The field is filled, because an empty box
+      // under "What is the document?" is a frame of a form nobody has touched.
       await pumpPage(const RecordEditorPage());
+      await tester.enterText(find.byType(TextField).first, 'Life insurance policy');
+      await tester.pump(const Duration(milliseconds: 300));
+      drain();
       await shot('editor');
 
       // The start-here page scrolled to its expiry card: the question this app
