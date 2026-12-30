@@ -80,13 +80,16 @@ jobs:
         with:
           api-level: ${{ inputs.api_level }}
           arch: x86_64
+          # A Play Store image, not a bare AOSP one: the ads SDK needs Google
+          # Play services on the device before any placement can fill.
+          target: playstore
           disable-animations: true
           script: |
             set -x
             adb install -r build/app/outputs/flutter-apk/app-debug.apk
             adb logcat -c
             adb shell am start -n com.roidnet.emergencybinder/.MainActivity
-            sleep 40
+            sleep 60
             adb logcat -d > /tmp/logcat.txt
             grep -E "AdsInit|Ads: " /tmp/logcat.txt || echo "NO ADS LINES IN LOGCAT"
             adb shell pidof com.roidnet.emergencybinder
