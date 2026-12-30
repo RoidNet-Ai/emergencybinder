@@ -1,11 +1,10 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../app.dart';
-import '../core/ads/banner_ad_bar.dart';
 import '../core/theme.dart';
 import '../data/store.dart';
-import '../report/export.dart';
-import 'paywall.dart';
+import 'free_limit.dart';
+import 'native_ad_card.dart';
 import 'record_editor.dart';
 import 'record_view.dart';
 import 'widgets.dart';
@@ -20,14 +19,11 @@ class RecordsPage extends StatefulWidget {
 class _RecordsPageState extends State<RecordsPage> {
   String _query = '';
   String _filter = 'all';
-  bool _busy = false;
 
   @override
   Widget build(BuildContext context) {
     final c = AppScope.of(context);
     final s = c.strings;
-    final theme = Theme.of(context);
-    final p = Palette.of(c.spec, theme.brightness);
 
     final choiceField = c.spec.fields.where((f) => f.isChoice).firstOrNull;
     final all = c.sortedRecords;
@@ -44,46 +40,13 @@ class _RecordsPageState extends State<RecordsPage> {
       return false;
     }).toList();
 
-    final total = filtered.fold<num>(0, (sum, r) => sum + c.amountOf(r));
-    // Committed money is what counts; pending money is real but not yet part of
-    // the total, which is the promise a ledger makes. With no commit field the
-    // two are the same and nothing changes.
-    final commitField = c.spec.record.commitField;
-    final committed = commitField.isEmpty
-        ? total
-        : filtered
-            .where((r) => r[commitField] == true)
-            .fold<num>(0, (sum, r) => sum + c.amountOf(r));
-    final pending = total - committed;
-    final hasMoney = c.spec.record.amountField.isNotEmpty;
-
-    Future<void> export({required bool pdf}) async {
-      setState(() => _busy = true);
-      try {
-        final file = pdf ? await buildPdfReport(c, filtered) : await buildCsvReport(c, filtered);
-        if (file == null) {
-          if (!context.mounted) return;
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text(s.t('exportFailed'))),
-          );
-          return;
-        }
-        await shareFile(file, subject: c.spec.name(c.arabic));
-      } finally {
-        if (mounted) setState(() => _busy = false);
-      }
-    }
-
     return Scaffold(
       floatingActionButton: FloatingActionButton.extended(
         heroTag: null,
         onPressed: () async {
-          final navigator = Navigator.of(context);
-          if (c.atFreeLimit) {
-            await showPaywall(context);
-            return;
-          }
-          await navigator.push(
+          if (!await mayAddRecord(context)) return;
+          if (!context.mounted) return;
+          await Navigator.of(context).push(
             MaterialPageRoute<void>(builder: (_) => const RecordEditorPage()),
           );
         },
@@ -132,48 +95,12 @@ class _RecordsPageState extends State<RecordsPage> {
                     ],
                   ),
                 const SizedBox(height: 14),
-                if (hasMoney && filtered.isNotEmpty)
-                  SectionCard(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Row(
-                          crossAxisAlignment: CrossAxisAlignment.end,
-                          children: [
-                            Expanded(
-                              child: Figure(
-                                value: formatAmount(committed, c.currency,
-                                    arabic: c.arabic),
-                                label: s.t('total'),
-                              ),
-                            ),
-                            Pill(
-                              text: s.tn('recordsCount', filtered.length),
-                              tone: PillTone.quiet,
-                            ),
-                          ],
-                        ),
-                        if (pending != 0) ...[
-                          const SizedBox(height: 8),
-                          Text(
-                            s.t('pendingMoney', {
-                              'amount': formatAmount(pending, c.currency,
-                                  arabic: c.arabic),
-                            }),
-                            style: theme.textTheme.bodySmall
-                                ?.copyWith(color: p.accent),
-                          ),
-                        ],
-                      ],
-                    ),
-                  )
-                else
-                  SectionCard(
-                    child: Figure(
-                      value: '${filtered.length}',
-                      label: s.t('yourRecords'),
-                    ),
+                SectionCard(
+                  child: Figure(
+                    value: '${filtered.length}',
+                    label: s.t('yourRecords'),
                   ),
+                ),
                 const SizedBox(height: 14),
                 if (filtered.isEmpty)
                   SectionCard(
@@ -203,73 +130,14 @@ class _RecordsPageState extends State<RecordsPage> {
                     ),
                   ),
                 const SizedBox(height: 18),
-                Row(
-                  children: [
-                    Expanded(
-                      child: OutlinedButton.icon(
-                        onPressed: _busy ? null : () => export(pdf: false),
-                        icon: const Icon(Icons.table_chart_outlined, size: 20),
-                        label: Text(s.t('exportCsv')),
-                      ),
-                    ),
-                    const SizedBox(width: 12),
-                    Expanded(
-                      child: OutlinedButton.icon(
-                        onPressed: _busy ? null : () => export(pdf: true),
-                        icon: const Icon(Icons.picture_as_pdf_outlined, size: 20),
-                        label: Text(s.t('exportPdf')),
-                      ),
-                    ),
-                  ],
-                ),
-                if (hasMoney && c.records.isNotEmpty) ...[
-                  const SizedBox(height: 18),
-                  SectionCard(
-                    title: s.t('byGroup'),
-                    child: Column(
-                      children: [
-                        for (final entry in c.groupTotals().entries)
-                          Padding(
-                            padding: const EdgeInsets.symmetric(vertical: 6),
-                            child: Row(
-                              children: [
-                                Expanded(
-                                  child: Text(
-                                    _groupLabel(c, entry.key),
-                                    style: theme.textTheme.bodyLarge,
-                                  ),
-                                ),
-                                Text(
-                                  formatAmount(entry.value, c.currency, arabic: c.arabic),
-                                  style: theme.textTheme.titleMedium?.copyWith(
-                                    color: p.primary,
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                      ],
-                    ),
-                  ),
-                ],
+                const NativeAdCard(),
               ],
             ),
           ),
-          const BannerAdBar(),
         ],
       ),
     ));
   }
-}
-
-/// The words for a group total's key. The totals are keyed by what is stored -
-/// an option id when the group is a choice - so this is the one place a key
-/// becomes something to read, and an id with no option falls back to "None"
-/// rather than printing itself.
-String _groupLabel(AppController c, String key) {
-  if (key.isEmpty) return c.strings.t('none');
-  final label = c.spec.choiceText(c.spec.record.groupField, key, c.arabic);
-  return label.isEmpty ? c.strings.t('none') : label;
 }
 
 class _FilterChip extends StatelessWidget {

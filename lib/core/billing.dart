@@ -18,9 +18,6 @@ class Billing {
   static bool configured = false;
   static String? lastError;
 
-  /// What Pro lifts. Free keeps unlimited manual logging and every rate.
-  static const int freeVehicles = 1;
-
   static bool get gating => !isPro.value;
 
   static Future<void> start() async {
@@ -83,6 +80,21 @@ class Billing {
       lastError = '$e';
       return const [];
     }
+  }
+
+  /// One product by store id, or null when the store has nothing under it.
+  /// The discount sheet asks for its own id, so a store that carries only the
+  /// regular unlock shows no offer rather than the wrong price.
+  static Future<Package?> packageById(String id) async {
+    for (final package in await packages()) {
+      final storeId = package.storeProduct.identifier;
+      if (storeId == id ||
+          storeId.startsWith('$id:') ||
+          storeId.endsWith('.$id')) {
+        return package;
+      }
+    }
+    return null;
   }
 
   static Future<bool> purchase(Package package) async {

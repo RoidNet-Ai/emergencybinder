@@ -184,7 +184,6 @@ class RecordSpec {
     required this.dateField,
     required this.groupField,
     required this.doneField,
-    this.commitField = '',
   });
 
   final String oneEn;
@@ -196,15 +195,9 @@ class RecordSpec {
   final String dateField;
   final String groupField;
 
-  /// The boolean field that means "this one is finished", so a paid rent
-  /// payment is not counted as overdue.
+  /// The boolean field that means "this one is confirmed", so a document
+  /// nobody has checked is counted as unconfirmed rather than as done.
   final String doneField;
-
-  /// The boolean field that means "this one counts". A change order that has
-  /// not been approved is real money but it is not committed money, and a
-  /// ledger that folds it into the total breaks its own promise. Empty means
-  /// every row counts.
-  final String commitField;
 
   String one(bool arabic) => arabic ? oneAr : oneEn;
   String many(bool arabic) => arabic ? manyAr : manyEn;

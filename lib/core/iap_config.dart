@@ -2,11 +2,11 @@ import 'package:flutter/foundation.dart';
 
 /// What this app sells. One thing: a one-time lifetime unlock.
 ///
-/// The app has no server and nothing recurring to pay for, and a mileage log
-/// is the user's own record, so a subscription would be rent on their own
-/// data. Free stays what it was promised: unlimited manual logging, every
-/// rate, CSV and PDF reports, no account, offline. The unlock takes the ads
-/// away and lifts the one-vehicle limit.
+/// The app has no server and nothing recurring to pay for, and an emergency
+/// file is the household's own record, so a subscription would be rent on
+/// their own data. Free stays what it was promised: every area, the whole
+/// checklist, search, twelve documents, no account, offline. The unlock takes
+/// the ads away and lifts the twelve-document limit.
 ///
 /// The RevenueCat SDK key comes from the build (RC_ANDROID_KEY / RC_IOS_KEY,
 /// the same defines the rest of the fleet uses). No key in this file: an
@@ -20,7 +20,14 @@ class IapConfig {
   /// Fleet naming: `pro_<period>` on Google Play, and the same id behind the
   /// bundle prefix on the App Store. Billing matches either shape.
   static const String lifetime = 'pro_lifetime';
-  static const List<String> productIds = [lifetime];
+
+  /// The first-day offer: the same unlock, sold at half price, as its own
+  /// product so the discount is a real store price rather than a number the
+  /// app made up. It is offered once, when the paywall is closed the first
+  /// time.
+  static const String launch = 'pro_lifetime_launch';
+
+  static const List<String> productIds = [lifetime, launch];
 
   static const String _androidDefine = String.fromEnvironment('RC_ANDROID_KEY');
   static const String _iosDefine = String.fromEnvironment('RC_IOS_KEY');

@@ -1,8 +1,11 @@
 import 'dart:async';
 
+import 'package:flutter/services.dart' show SystemNavigator;
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'core/ads/ad_gate.dart';
+import 'core/ads/banner_ad_bar.dart';
 import 'core/theme.dart';
 import 'data/store.dart';
 import 'ui/extra_page.dart';
@@ -58,7 +61,12 @@ class _RoidAppState extends State<RoidApp> with WidgetsBindingObserver {
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
     final resumed = state == AppLifecycleState.resumed;
-    if (resumed != _resumed) setState(() => _resumed = resumed);
+    if (resumed != _resumed) {
+      setState(() => _resumed = resumed);
+      // The app-open placement fires on the way back from the background, not
+      // on a cold start: the first thing a person sees is the app.
+      if (resumed) unawaited(AdGate.onReturnFromBackground());
+    }
   }
 
   @override
@@ -127,6 +135,10 @@ class RootShell extends StatefulWidget {
 
 class _RootShellState extends State<RootShell> {
   int _index = 0;
+
+  /// When the last back press landed on the first tab. A second press within
+  /// two seconds leaves the app; anything else only shows the warning.
+  DateTime? _lastBack;
 
   static const Map<String, Widget> _pages = {
     'records': RecordsPage(),
@@ -204,34 +216,74 @@ class _RootShellState extends State<RootShell> {
         ? const ['signature', 'records', 'library', 'tools', 'settings']
         : c.spec.nav;
     if (_index >= nav.length) _index = 0;
-    return Scaffold(
-      body: SafeArea(
-        bottom: false,
-        child: Column(
-          children: [
-            Expanded(
-              child: IndexedStack(
-                index: _index,
-                children: [
-                  for (final id in nav) _pages[id] ?? _pages[nav.first] ?? const SizedBox.shrink(),
-                ],
+    return PopScope(
+      // The shell never pops itself: Android's back button is answered here,
+      // so the rule is the same on every phone and can be tested.
+      canPop: false,
+      onPopInvokedWithResult: (didPop, result) {
+        if (didPop) return;
+        // Back from another tab goes to the first tab first. Only the first
+        // tab can leave the app, and only on the second press.
+        if (_index != 0) {
+          setState(() => _index = 0);
+          return;
+        }
+        final now = DateTime.now();
+        final last = _lastBack;
+        if (last != null && now.difference(last) <= const Duration(seconds: 2)) {
+          SystemNavigator.pop();
+          return;
+        }
+        _lastBack = now;
+        ScaffoldMessenger.of(context)
+          ..hideCurrentSnackBar()
+          ..showSnackBar(
+            SnackBar(
+              content: Text(s.t('exitConfirm')),
+              duration: const Duration(seconds: 2),
+              behavior: SnackBarBehavior.floating,
+            ),
+          );
+      },
+      child: Scaffold(
+        body: SafeArea(
+          bottom: false,
+          child: Column(
+            children: [
+              Expanded(
+                child: IndexedStack(
+                  index: _index,
+                  children: [
+                    for (final id in nav)
+                      _pages[id] ?? _pages[nav.first] ?? const SizedBox.shrink(),
+                  ],
+                ),
               ),
+            ],
+          ),
+        ),
+        bottomNavigationBar: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            // Above the tab bar, and it takes no space at all until an ad has
+            // actually loaded.
+            const BannerAdBar(),
+            NavigationBar(
+              selectedIndex: _index,
+              onDestinationSelected: (i) => setState(() => _index = i),
+              destinations: [
+                for (final id in nav)
+                  NavigationDestination(
+                    icon: Icon(_icon(id, c.spec.signatureIcon, false)),
+                    selectedIcon: Icon(_icon(id, c.spec.signatureIcon, true)),
+                    label: _label(id, s),
+                  ),
+              ],
             ),
           ],
         ),
       ),
-      bottomNavigationBar: NavigationBar(
-        selectedIndex: _index,
-        onDestinationSelected: (i) => setState(() => _index = i),
-        destinations: [
-          for (final id in nav)
-            NavigationDestination(
-              icon: Icon(_icon(id, c.spec.signatureIcon, false)),
-              selectedIcon: Icon(_icon(id, c.spec.signatureIcon, true)),
-              label: _label(id, s),
-            ),
-        ],
-      ),
     );
   }
+
 }

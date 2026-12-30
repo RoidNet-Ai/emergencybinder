@@ -1,12 +1,12 @@
 {
  "id": "emergencybinder",
  "package": "com.roidnet.emergencybinder",
- "nameEn": "Family Binder",
- "nameAr": "ملف العائلة",
- "taglineEn": "Where everything is, so nobody has to guess",
- "taglineAr": "أين كل شيء، حتى لا يضطر أحد للتخمين",
- "descriptionEn": "One place that records where each important document is, who holds it, and when it was last checked: identity, insurance, money, property, medical and digital accounts.",
- "readmeEn": "Not a will and not legal advice: the map to everything else. For each document it records where the original is, who else knows, and when you last confirmed it, so a family in a hard week is not searching a house for a policy number.",
+ "nameEn": "Emergency File",
+ "nameAr": "ملف الطوارئ",
+ "taglineEn": "Every document, where it is, and who to call",
+ "taglineAr": "كل وثيقة: أين هي، ومن تتصل به",
+ "descriptionEn": "One place that records where each important document is, who holds it, when it was last checked and when it expires: identity, insurance, money, property, medical and digital accounts.",
+ "readmeEn": "Not a will and not legal advice: the map to everything else. For each document it records where the original is, who else knows, when you last confirmed it and when it expires, so a family in a hard week is not searching a house for a policy number.",
  "motif": "shield",
  "homeVariant": "counter",
  "defaultCurrency": "USD",
@@ -188,8 +188,8 @@
   {
    "id": "document",
    "type": "text",
-   "labelEn": "Document or item",
-   "labelAr": "الوثيقة أو البند",
+   "labelEn": "What is the document?",
+   "labelAr": "ما هي الوثيقة؟",
    "required": true,
    "hintEn": "Life insurance policy",
    "hintAr": "بوليصة تأمين على الحياة"
@@ -197,8 +197,9 @@
   {
    "id": "area",
    "type": "choice",
-   "labelEn": "Area",
-   "labelAr": "المجال",
+   "labelEn": "Which part of life is it?",
+   "labelAr": "أي جزء من حياتك؟",
+   "required": true,
    "options": [
     {
      "id": "identity",
@@ -226,13 +227,8 @@
      "ar": "الصحة"
     },
     {
-     "id": "contacts",
-     "en": "Contacts",
-     "ar": "جهات الاتصال"
-    },
-    {
      "id": "digital",
-     "en": "Digital",
+     "en": "Digital accounts",
      "ar": "الحسابات الرقمية"
     }
    ]
@@ -240,24 +236,31 @@
   {
    "id": "location",
    "type": "text",
-   "labelEn": "Where it is",
-   "labelAr": "أين هي",
+   "labelEn": "Where is it kept?",
+   "labelAr": "أين تُحفظ؟",
+   "required": true,
    "hintEn": "Blue folder, top shelf",
    "hintAr": "ملف أزرق، الرف الأعلى"
   },
   {
    "id": "holder",
    "type": "text",
-   "labelEn": "Who else knows",
-   "labelAr": "من يعرف أيضاً",
+   "labelEn": "Who else holds it or knows?",
+   "labelAr": "من غيرك يحتفظ بها أو يعرف؟",
    "hintEn": "Name of a person or office",
    "hintAr": "اسم شخص أو مكتب"
   },
   {
    "id": "reviewed",
    "type": "date",
-   "labelEn": "Review by",
-   "labelAr": "المراجعة قبل"
+   "labelEn": "When did you last check it?",
+   "labelAr": "متى راجعتها آخر مرة؟"
+  },
+  {
+   "id": "expires",
+   "type": "date",
+   "labelEn": "When does it expire?",
+   "labelAr": "متى تنتهي؟"
   },
   {
    "id": "done",
@@ -270,12 +273,6 @@
    "type": "note",
    "labelEn": "Reference or notes",
    "labelAr": "المرجع أو ملاحظات"
-  },
-  {
-   "id": "photo",
-   "type": "photo",
-   "labelEn": "Photo",
-   "labelAr": "صورة"
   }
  ],
  "tools": [
@@ -349,7 +346,40 @@
    "gapsUnconfirmed.many": "{n} documents are not confirmed yet.",
    "gapsUnconfirmed.two": "{n} documents are not confirmed yet.",
    "gapsUnconfirmed.few": "{n} documents are not confirmed yet.",
-   "oldestReviewLine": "Oldest review {date}, {state}"
+   "oldestReviewLine": "Oldest review {date}, {state}",
+   "exitConfirm": "Press back again to exit",
+   "adLabel": "Ad",
+   "discountTitle": "One-time offer",
+   "discountBody": "Half price for the first day. One payment, yours for good: no ads, and no limit on how many documents you record.",
+   "discountCta": "Take it for {price}",
+   "discountNo": "No thanks, keep the free version",
+   "discountEnded": "The offer has ended.",
+   "expiringTitle": "Expiring next",
+   "expiringNone": "No expiry date recorded yet.",
+   "expired": "Expired",
+   "expiresIn": "Expires in {n} days",
+   "expiresToday": "Expires today",
+   "expiresOn": "Expires {date}",
+   "noExpiry": "No expiry date",
+   "stepOf": "Step {i} of {n}",
+   "nextStep": "Next",
+   "backStep": "Back",
+   "wizardSave": "Save this document",
+   "summaryTitle": "One last look",
+   "editHint": "Anything you add here you can change or delete later, in one tap.",
+   "quickSearchTitle": "Find a document",
+   "freeLeft": "{n} of 12 free entries used",
+   "rewardTitle": "Watch a short ad to unlock this entry",
+   "rewardBody": "The free version records twelve documents. One short ad opens this one without paying.",
+   "rewardCta": "Watch and add it",
+   "rewardNo": "Not now",
+   "developer": "Developer",
+   "contactWhatsapp": "Message us on WhatsApp",
+   "contactEmail": "Email support",
+   "website": "Website",
+   "privacyPolicy": "Privacy policy",
+   "termsOfUse": "Terms of use",
+   "sourcesTitle": "Where the facts come from"
   },
   "ar": {
    "intro1Title": "قائمة واحدة يعرفها شخصان",
@@ -392,7 +422,40 @@
    "gapsUnconfirmed.two": "وثيقتان غير مؤكَّدتين بعد.",
    "gapsUnconfirmed.few": "{n} وثائق غير مؤكَّدة بعد.",
    "gapsUnconfirmed.many": "{n} وثيقة غير مؤكَّدة بعد.",
-   "oldestReviewLine": "أقدم مراجعة {date}، {state}"
+   "oldestReviewLine": "أقدم مراجعة {date}، {state}",
+   "exitConfirm": "اضغط مرة ثانية للخروج",
+   "adLabel": "إعلان",
+   "discountTitle": "عرض لمرة واحدة",
+   "discountBody": "نصف السعر لليوم الأول. دفعة واحدة وتبقى لك: بلا إعلانات، وبلا حد لعدد الوثائق التي تسجّلها.",
+   "discountCta": "خذه بـ {price}",
+   "discountNo": "لا شكراً، أكمل بالنسخة المجانية",
+   "discountEnded": "انتهى العرض.",
+   "expiringTitle": "ينتهي بعد ذلك",
+   "expiringNone": "لا يوجد تاريخ انتهاء مسجّل بعد.",
+   "expired": "منتهي",
+   "expiresIn": "تنتهي بعد {n} يوماً",
+   "expiresToday": "تنتهي اليوم",
+   "expiresOn": "تنتهي {date}",
+   "noExpiry": "بلا تاريخ انتهاء",
+   "stepOf": "الخطوة {i} من {n}",
+   "nextStep": "التالي",
+   "backStep": "رجوع",
+   "wizardSave": "احفظ هذه الوثيقة",
+   "summaryTitle": "نظرة أخيرة",
+   "editHint": "أي شيء تضيفه هنا تستطيع تعديله أو حذفه لاحقاً، بضغطة واحدة.",
+   "quickSearchTitle": "ابحث عن وثيقة",
+   "freeLeft": "{n} من 12 سجلاً مجانياً مستخدمة",
+   "rewardTitle": "شاهد إعلاناً قصيراً لفتح هذا السجل",
+   "rewardBody": "النسخة المجانية تسجّل اثنتي عشرة وثيقة. إعلان قصير يفتح هذه الوثيقة بلا دفع.",
+   "rewardCta": "شاهد وأضفها",
+   "rewardNo": "ليس الآن",
+   "developer": "المطوّر",
+   "contactWhatsapp": "تواصل معنا على واتساب",
+   "contactEmail": "راسل الدعم بالبريد",
+   "website": "الموقع",
+   "privacyPolicy": "سياسة الخصوصية",
+   "termsOfUse": "شروط الاستخدام",
+   "sourcesTitle": "من أين جاءت المعلومات"
   }
  },
  "nav": [
@@ -408,7 +471,8 @@
    "area": "identity",
    "location": "Study, top drawer",
    "holder": "Both",
-   "reviewed": "2027-06-01",
+   "reviewed": "2026-11-02",
+   "expires": "2027-06-01",
    "done": true,
    "note": "The expiry date is printed on the document."
   },
@@ -417,7 +481,8 @@
    "area": "insurance",
    "location": "Shared online folder",
    "holder": "Both",
-   "reviewed": "2027-03-02",
+   "reviewed": "2026-09-14",
+   "expires": "2027-03-02",
    "done": true,
    "note": "Policy number goes here."
   },
@@ -426,50 +491,48 @@
    "area": "property",
    "location": "Solicitor, Kadıköy",
    "holder": "Both",
-   "reviewed": "2026-10-14",
-   "done": true,
+   "reviewed": "2025-10-14",
+   "expires": "",
+   "done": false,
    "note": "Review due."
   },
   {
-   "document": "Spare keys",
-   "area": "property",
-   "location": "Hall, key box",
-   "holder": "Neighbour",
-   "reviewed": "2027-09-01",
-   "done": false,
-   "note": ""
+   "document": "Email recovery codes",
+   "area": "digital",
+   "location": "Sealed envelope, safe",
+   "holder": "My brother",
+   "reviewed": "2026-08-01",
+   "expires": "2027-08-01",
+   "done": true,
+   "note": "The codes are printed, not on a phone."
   }
  ],
  "listing": {
-  "titleEn": "Family Binder",
-  "titleAr": "ملف العائلة",
-  "subtitleEn": "Where everything is",
-  "subtitleAr": "أين كل وثيقة",
-  "shortEn": "Where each document is, who holds it, and when it was last checked.",
-  "shortAr": "أين كل وثيقة ومن يحتفظ بها ومتى روجعت آخر مرة.",
-  "keywordsEn": "documents,family,emergency,will,insurance,records,estate,digital accounts,offline",
-  "keywordsAr": "وثائق,عائلة,طوارئ,وصية,تأمين,سجلات,حسابات رقمية,بدون إنترنت",
+  "titleEn": "Emergency File",
+  "titleAr": "ملف الطوارئ",
+  "subtitleEn": "Every document, one place",
+  "subtitleAr": "كل وثيقة في مكان واحد",
+  "shortEn": "Where each document is, who holds it, when it was checked and when it expires.",
+  "shortAr": "أين كل وثيقة، ومن يحتفظ بها، ومتى روجعت ومتى تنتهي.",
+  "keywordsEn": "emergency binder,documents,family,insurance,will,records,digital accounts,expiry,offline",
+  "keywordsAr": "ملف الطوارئ,وثائق,عائلة,تأمين,وصية,سجلات,حسابات رقمية,انتهاء,بدون إنترنت",
   "bodyEn": [
-   "One place that records where each important document is, who holds it, and when it was last checked, so nobody has to guess at the worst possible moment.",
-   "The areas are the ones that matter: identity, insurance, money, property, medical, and the digital accounts that hold everything else. Each entry says the location, the holder and the review date, and the app shows what has gone longest without a check.",
-   "The first-48-hours page lists what to do and who to call in order, and the notify page keeps the people and companies that need telling, so the list exists before it is needed.",
-   "A calculator covers the one number families are always short of: what is needed to keep the household running for a month, and for three.",
-   "Offline, no account, English and Arabic. It holds twelve entries as it stands; the one-time Pro unlock removes the ads and lifts that limit."
+   "One place that records where each important document is, who holds it, when you last checked it and when it expires, so nobody has to search a house for a policy number in a hard week.",
+   "Six areas cover a household: identity, insurance, money, property, medical and the digital accounts that hold everything else. Every entry records the place, the holder, the last check and the expiry date.",
+   "The app answers the two questions people actually ask: what expires next, and which document nobody has confirmed. Search finds a document by any word in it.",
+   "A start-here page and a fifty-step checklist walk through the first evening: five entries tonight, then the rest, one at a time.",
+   "Offline, no account, no upload, no document photos. English and Arabic. Twelve entries are free; the one-time Pro unlock removes the ads and lifts the limit."
   ],
   "bodyAr": [
-   "مكان واحد يسجّل أين كل وثيقة مهمة، ومن يحتفظ بها، ومتى روجعت آخر مرة، فلا يضطر أحد إلى التخمين في أسوأ لحظة.",
-   "المجالات هي التي تهم: الهوية والتأمين والمال والعقار والصحة والحسابات الرقمية التي تحمل الباقي. وكل سجل يذكر المكان والحائز وتاريخ المراجعة، ويعرض التطبيق ما طالت مراجعته.",
-   "تعرض صفحة أول 48 ساعة ما يجب فعله ومن يمكن الاتصال به بالترتيب، وتحفظ صفحة الإبلاغ الأشخاص والجهات التي يجب إخبارها، فتكون القائمة موجودة قبل الحاجة إليها.",
-   "حاسبة تغطي الرقم الذي تفتقده الأسر دائماً: ما يلزم لإدارة البيت شهراً، ولثلاثة أشهر.",
-   "يعمل دون إنترنت، بلا حساب، بالعربية والإنجليزية. يحفظ اثني عشر سجلاً كما هو، وفتح Pro لمرة واحدة يزيل الإعلانات ويرفع ذلك الحد."
+   "مكان واحد يسجّل أين كل وثيقة مهمة، ومن يحتفظ بها، ومتى راجعتها آخر مرة ومتى تنتهي، فلا يضطر أحد للبحث في البيت عن رقم بوليصة في أسبوع صعب.",
+   "ستة مجالات تغطي البيت: الهوية والتأمين والمال والعقار والصحة والحسابات الرقمية التي تحمل الباقي. وكل سجل يذكر المكان والحائز وتاريخ آخر مراجعة وتاريخ الانتهاء.",
+   "التطبيق يجيب السؤالين اللذين يُسألان فعلاً: ما الذي ينتهي بعد ذلك، وأي وثيقة لم يؤكدها أحد. والبحث يجد الوثيقة بأي كلمة فيها.",
+   "صفحة «ابدأ من هنا» وقائمة من خمسين خطوة تمشي معك في أول ليلة: خمسة سجلات الليلة، ثم الباقي خطوة خطوة.",
+   "يعمل دون إنترنت، بلا حساب، بلا رفع، وبلا صور للمستندات. بالعربية والإنجليزية. اثنا عشر سجلاً مجاناً، وفتح Pro لمرة واحدة يزيل الإعلانات ويرفع الحد."
   ],
-  "notClaim": [
-   "No legal advice and no will drafting: it records where things are.",
-   "No password storage and no password manager.",
-   "No sharing with family members; the record stays on this phone."
-  ]
+  "notClaim": "Not a will and not legal advice."
  },
- "descriptionAr": "مكان واحد يسجّل أين كل وثيقة مهمة ومن يحتفظ بها ومتى روجعت، فلا يضطر أحد إلى التخمين في أسوأ لحظة.",
+ "descriptionAr": "مكان واحد يسجّل أين كل وثيقة مهمة، ومن يحتفظ بها، ومتى روجعت آخر مرة ومتى تنتهي: الهوية والتأمين والمال والعقار والصحة والحسابات الرقمية.",
  "exampleI18n": {
   "en": [
    {
@@ -477,7 +540,8 @@
     "area": "identity",
     "location": "Study, top drawer",
     "holder": "Both",
-    "reviewed": "2027-06-01",
+    "reviewed": "2026-11-02",
+    "expires": "2027-06-01",
     "done": true,
     "note": "The expiry date is printed on the document."
    },
@@ -486,7 +550,8 @@
     "area": "insurance",
     "location": "Shared online folder",
     "holder": "Both",
-    "reviewed": "2027-03-02",
+    "reviewed": "2026-09-14",
+    "expires": "2027-03-02",
     "done": true,
     "note": "Policy number goes here."
    },
@@ -495,56 +560,62 @@
     "area": "property",
     "location": "Solicitor, Kadıköy",
     "holder": "Both",
-    "reviewed": "2026-10-14",
-    "done": true,
+    "reviewed": "2025-10-14",
+    "expires": "",
+    "done": false,
     "note": "Review due."
    },
    {
-    "document": "Spare keys",
-    "area": "property",
-    "location": "Hall, key box",
-    "holder": "Neighbour",
-    "reviewed": "2027-09-01",
-    "done": false,
-    "note": ""
+    "document": "Email recovery codes",
+    "area": "digital",
+    "location": "Sealed envelope, safe",
+    "holder": "My brother",
+    "reviewed": "2026-08-01",
+    "expires": "2027-08-01",
+    "done": true,
+    "note": "The codes are printed, not on a phone."
    }
   ],
   "ar": [
    {
     "document": "جواز السفر",
     "area": "identity",
-    "location": "المكتب، الدرج الأعلى",
-    "holder": "الطرفان",
-    "reviewed": "2027-06-01",
+    "location": "درج المكتب، فوق",
+    "holder": "أنا وزوجتي",
+    "reviewed": "2026-11-02",
+    "expires": "2027-06-01",
     "done": true,
-    "note": "تاريخ الانتهاء مكتوب في الوثيقة نفسها."
+    "note": "تاريخ الانتهاء مطبوع على الوثيقة."
    },
    {
-    "document": "وثيقة التأمين",
+    "document": "بوليصة التأمين",
     "area": "insurance",
-    "location": "مجلد مشترك على الإنترنت",
-    "holder": "الطرفان",
-    "reviewed": "2027-03-02",
+    "location": "المجلد المشترك على الإنترنت",
+    "holder": "أنا وزوجتي",
+    "reviewed": "2026-09-14",
+    "expires": "2027-03-02",
     "done": true,
-    "note": "رقم الوثيقة يُكتب هنا."
+    "note": "رقم البوليصة في الصفحة الأولى."
    },
    {
     "document": "الوصية",
     "area": "property",
-    "location": "عند المحامي، قاضي كوي",
-    "holder": "الطرفان",
-    "reviewed": "2026-10-14",
-    "done": true,
-    "note": "المراجعة مطلوبة."
+    "location": "مكتب المحامي، قاضي كوي",
+    "holder": "أنا وزوجتي",
+    "reviewed": "2025-10-14",
+    "expires": "",
+    "done": false,
+    "note": "تحتاج مراجعة."
    },
    {
-    "document": "مفاتيح احتياطية",
-    "area": "property",
-    "location": "المدخل، صندوق المفاتيح",
-    "holder": "الجار",
-    "reviewed": "2027-09-01",
-    "done": false,
-    "note": ""
+    "document": "رموز استعادة البريد",
+    "area": "digital",
+    "location": "ظرف مغلق، الخزنة",
+    "holder": "أخي",
+    "reviewed": "2026-08-01",
+    "expires": "2027-08-01",
+    "done": true,
+    "note": "الرموز مطبوعة، ليست على هاتف."
    }
   ]
  }
