@@ -205,7 +205,6 @@ Future<void> _loadFonts() async {
   }
 }
 
-String? _skipReason;
 const _captureMode = bool.fromEnvironment('CAPTURE_MODE');
 
 Future<AppController> _boot({required bool arabic}) async {
@@ -223,11 +222,8 @@ Future<AppController> _boot({required bool arabic}) async {
 
 void main() {
   setUpAll(() async {
-    if (!_captureMode) {
-      // A plain `flutter test` must never write into tracked store art.
-      _skipReason = 'capture run only: --dart-define=CAPTURE_MODE=true';
-      return;
-    }
+    // A plain `flutter test` must never write into tracked store art.
+    if (!_captureMode) return;
     Directory(captureDir()).createSync(recursive: true);
     await _loadFonts();
   });
@@ -235,10 +231,6 @@ void main() {
   for (final arabic in [false, true]) {
     final lang = arabic ? 'ar' : 'en';
     testWidgets('capture $lang', (tester) async {
-      if (_skipReason != null) {
-        markTestSkipped(_skipReason!);
-        return;
-      }
       // flutter_test paints every shadow as a solid black shape, which turns a
       // raised card into a black ring. The flag is read at paint time.
       debugDisableShadows = false;
@@ -380,6 +372,10 @@ void main() {
       await shot('signature_b');
 
       await tester.pumpWidget(const SizedBox.shrink());
-    }, timeout: const Timeout(Duration(seconds: 90)));
+    },
+        // Declared, not returned from: the run reports a skipped capture rather
+        // than a green test that drew nothing.
+        skip: !_captureMode,
+        timeout: const Timeout(Duration(seconds: 90)));
   }
 }
