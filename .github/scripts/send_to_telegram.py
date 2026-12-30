@@ -68,6 +68,31 @@ async def resolve_chat(client, chat_id: str):
             ) from exc
 
 
+async def delete_previous(client, target, tag: str, keep_limit: int = 200) -> int:
+    """Delete earlier files this same account sent that carry `tag`.
+
+    The owner wants one build in the group at a time. Only messages sent by this
+    account are considered, and only ones that are a document whose file name or
+    caption contains the tag, so nothing else in the group can be touched.
+    """
+    if not tag:
+        return 0
+    doomed = []
+    async for msg in client.iter_messages(target, limit=keep_limit):
+        if not getattr(msg, "out", False) or not msg.document:
+            continue
+        name = getattr(getattr(msg, "file", None), "name", "") or ""
+        caption = msg.message or ""
+        if tag.lower() in name.lower() or tag.lower() in caption.lower():
+            doomed.append(msg.id)
+    if not doomed:
+        print(f"\U0001F5D1  No earlier build carrying '{tag}' to remove.")
+        return 0
+    await client.delete_messages(target, doomed)
+    print(f"\U0001F5D1  Removed {len(doomed)} earlier build(s) carrying '{tag}': {doomed}")
+    return len(doomed)
+
+
 async def send_to_telegram(
     api_id: int,
     api_hash: str,
@@ -91,6 +116,8 @@ async def send_to_telegram(
         # Name the destination in the log so each run says where the file went.
         chat_title = getattr(target, "title", None) or getattr(target, "first_name", None) or "unknown"
         print(f"\U0001F4E8 Destination chat: {chat_title} (id {getattr(target, 'id', chat_id)})")
+
+        await delete_previous(client, target, os.environ.get("TELEGRAM_REPLACE_TAG", ""))
 
         progress_last = {"p": -1}
 
