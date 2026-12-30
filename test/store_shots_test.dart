@@ -32,7 +32,8 @@ import 'package:emergencybinder/ui/record_editor.dart';
 import 'package:emergencybinder/ui/signature_page.dart';
 
 Map<String, Object?> _rec(String id, String document, String area,
-        String location, String holder, String reviewed, bool done, String note) =>
+        String location, String holder, String reviewed, String expires,
+        bool done, String note) =>
     {
       'id': id,
       'document': document,
@@ -40,46 +41,47 @@ Map<String, Object?> _rec(String id, String document, String area,
       'location': location,
       'holder': holder,
       'reviewed': reviewed,
+      'expires': expires,
       'done': done,
       'note': note,
     };
 
 final _recordsEn = [
   _rec('r1', 'Passport', 'identity', 'Study, top drawer', 'Both of us',
-      '2027-06-01', true, 'Renewed at the post office; old one cancelled.'),
+      '2026-11-02', '2027-06-01', true, 'Renewed at the post office.'),
   _rec('r2', 'Insurance policy', 'insurance', 'Shared online folder',
-      'Both of us', '2027-03-02', true, 'Policy number is on the first page.'),
+      'Both of us', '2026-09-14', '2027-03-02', true, 'Policy number is on page one.'),
   _rec('r3', 'Will', 'property', "Solicitor's office", 'Our solicitor',
-      '2026-10-14', true, 'Signed copy, witnessed last October.'),
+      '2025-10-14', '', true, 'Signed copy, witnessed last October.'),
   _rec('r4', 'Spare keys', 'property', 'Hall cupboard', 'Both of us',
-      '2027-09-01', false, 'Two sets, one for the neighbour.'),
+      '2026-12-20', '', false, 'Two sets, one for the neighbour.'),
   _rec('r5', 'Bank accounts', 'money', 'Online, see the note', 'Both of us',
-      '2026-11-15', true, 'Two current accounts, one savings.'),
+      '2026-11-15', '2027-01-15', true, 'Two current accounts, one savings.'),
   _rec('r6', 'Prescriptions', 'medical', 'Bathroom cabinet', 'Both of us',
-      '2026-12-05', true, 'Repeat prescriptions at the corner pharmacy.'),
-  _rec('r7', 'Emergency contacts', 'contacts', 'Fridge door', 'Everyone',
-      '2027-04-11', true, 'Two numbers, written large.'),
+      '2026-12-05', '2027-03-30', true, 'Repeat prescriptions at the pharmacy.'),
+  _rec('r7', 'Email recovery codes', 'digital', 'Sealed envelope, safe', 'My brother',
+      '2026-08-01', '2027-08-01', true, 'Printed, not on a phone.'),
   _rec('r8', 'Photo backup', 'digital', 'Cloud account', 'Both of us',
-      '2027-02-08', false, 'Recovery code is in the safe.'),
+      '2026-10-08', '2027-02-08', false, 'Recovery code is in the safe.'),
 ];
 
 final _recordsAr = [
   _rec('r1', 'جواز السفر', 'identity', 'درج المكتب، فوق', 'أنا وزوجتي',
-      '2027-06-01', true, 'جُدّد في مكتب البريد، والقديم أُلغي.'),
+      '2026-11-02', '2027-06-01', true, 'جُدّد في مكتب البريد.'),
   _rec('r2', 'بوليصة التأمين', 'insurance', 'المجلد المشترك على الإنترنت',
-      'أنا وزوجتي', '2027-03-02', true, 'رقم البوليصة في الصفحة الأولى.'),
-  _rec('r3', 'الوصية', 'property', 'مكتب المحامي', 'محامينا', '2026-10-14',
-      true, 'نسخة موقّعة ومشهود عليها في أكتوبر.'),
+      'أنا وزوجتي', '2026-09-14', '2027-03-02', true, 'رقم البوليصة في الصفحة الأولى.'),
+  _rec('r3', 'الوصية', 'property', 'مكتب المحامي', 'محامينا', '2025-10-14',
+      '', true, 'نسخة موقّعة ومشهود عليها.'),
   _rec('r4', 'مفاتيح احتياطية', 'property', 'خزانة المدخل', 'أنا وزوجتي',
-      '2027-09-01', false, 'مجموعتان، واحدة للجار.'),
+      '2026-12-20', '', false, 'مجموعتان، واحدة للجار.'),
   _rec('r5', 'الحسابات البنكية', 'money', 'عبر الإنترنت، انظر الملاحظة',
-      'أنا وزوجتي', '2026-11-15', true, 'حسابان جاريان وحساب توفير.'),
+      'أنا وزوجتي', '2026-11-15', '2027-01-15', true, 'حسابان جاريان وحساب توفير.'),
   _rec('r6', 'الوصفات الطبية', 'medical', 'خزانة الحمام', 'أنا وزوجتي',
-      '2026-12-05', true, 'الوصفات المتكررة في صيدلية الزاوية.'),
-  _rec('r7', 'جهات الاتصال للطوارئ', 'contacts', 'على باب الثلاجة', 'الجميع',
-      '2027-04-11', true, 'رقمان مكتوبان بخط كبير.'),
+      '2026-12-05', '2027-03-30', true, 'الوصفات المتكررة في الصيدلية.'),
+  _rec('r7', 'رموز استعادة البريد', 'digital', 'ظرف مغلق، الخزنة', 'أخي',
+      '2026-08-01', '2027-08-01', true, 'مطبوعة، ليست على هاتف.'),
   _rec('r8', 'نسخة الصور الاحتياطية', 'digital', 'حساب سحابي', 'أنا وزوجتي',
-      '2027-02-08', false, 'رمز الاستعادة في الخزنة.'),
+      '2026-10-08', '2027-02-08', false, 'رمز الاستعادة في الخزنة.'),
 ];
 
 /// Six of the eleven steps in "Start with five things" and two in "Money and
