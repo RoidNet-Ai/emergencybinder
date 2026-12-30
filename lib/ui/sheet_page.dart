@@ -336,12 +336,23 @@ class _SheetViewState extends State<SheetView> {
   Sheet get sheet => widget.sheet;
   SheetCopy get copy => widget.copy;
 
+
+  /// Numbers in an Arabic line come out group-swapped: each space-separated run
+  /// of digits is its own run in a right-to-left paragraph, so "0532 418 26 40"
+  /// was drawn with the groups in the wrong order. Wrapping each number in a
+  /// left-to-right isolate keeps the line right-to-left and the number readable,
+  /// which is the whole point of a sheet someone dials from.
+  static String _isolateNumbers(String line) {
+    final digits = RegExp(r'[0-9\u0660-\u0669][0-9\u0660-\u0669 \-\u00a0+()]{3,}');
+    return line.replaceAllMapped(digits, (m) => '\u2066${m[0]!.trimRight()}\u2069');
+  }
+
   List<MapEntry<String, String>> get _sections {
     final out = <MapEntry<String, String>>[];
     void add(String titleKey, List<String> keys) {
       final values = keys.map((k) => sheet[k]).whereType<String>().toList();
       if (values.isEmpty) return;
-      out.add(MapEntry(copy.t(titleKey), values.join('\n')));
+      out.add(MapEntry(copy.t(titleKey), _isolateNumbers(values.join('\n'))));
     }
 
     add('sectionWho', <String>['household']);
