@@ -6,6 +6,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'core/ads/ad_gate.dart';
 import 'core/ads/banner_ad_bar.dart';
+import 'core/l10n.dart';
 import 'core/theme.dart';
 import 'data/store.dart';
 import 'ui/extra_page.dart';
