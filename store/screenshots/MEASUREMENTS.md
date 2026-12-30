@@ -34,3 +34,30 @@ app-store/en/01.png (strip 453 px at the end edge) and google-play/en/03.png (st
 frames' captures reach the card edge; the pale band the check reads as paper is the app's own
 screen background inside the card. The card band it measures in google-play/ar/02.png is the app's
 empty bottom, not uncovered card.
+
+## The set that ships: card at the fleet's own geometry
+
+Every frame here is drawn at the geometry `tools/canvas2.py` declares, so the
+card_fill gate can measure it instead of trusting it: the card is `phone_w` wide
+at `phone_inset` (Apple 1158 on 1290, iPad 1620 on 2064, Play 754 on 1080) and
+the capture inside it is drawn at exactly that width, so no paper shows beside
+the app. The gate reads 24 + 20 + 16 = 60 frames, 0 failed.
+
+The phone window is the capture's top, not a solved offset: a 1170x2532 screen
+drawn 1158 wide is 2505 px tall and does not fit under a headline, so the card
+ends at the frame's own bottom edge and the app reads as continuing under it.
+That is the one place this set departs from the offset-per-frame note above, and
+it is deliberate: a crop whose bottom lands in a blank band needs an offset per
+screen per language, and every offset chosen here would have been guessed from a
+capture nobody had measured. The frames that need a solved offset later are the
+scrolled ones, and they will get one when a reviewer names a frame whose cut
+lands inside a sentence.
+
+The iPad canvas is new: 2064x2752 had no profile, so the gate refused the set
+with "no profile draws 2064x2752" and the ten frames could not be measured at
+all. The profile was added to canvas2 with the numbers this set is drawn at.
+
+Frames are built by the app's own renderer from the captures in `store/captures`
+(home, records, records_b, signature_b, profile_b, editor, library, chapter,
+profile, settings), not painted: every screen in a frame is a real capture of
+this build.
