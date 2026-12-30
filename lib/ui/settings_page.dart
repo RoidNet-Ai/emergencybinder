@@ -8,7 +8,6 @@ import '../core/app_config.dart';
 import '../core/billing.dart';
 import '../core/theme.dart';
 import '../data/store.dart';
-import 'paywall.dart';
 import 'widgets.dart';
 
 class SettingsPage extends StatelessWidget {
@@ -86,30 +85,6 @@ class SettingsPage extends StatelessWidget {
                 onPressed: () => _restore(context, c),
                 icon: const Icon(Icons.restore, size: 20),
                 label: Text(s.t('restore')),
-              ),
-            ],
-          ),
-        ),
-        const SizedBox(height: 12),
-        SectionCard(
-          title: s.t('proTitle'),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                Billing.isPro.value ? s.t('proActive') : s.t('proBody'),
-                style: theme.textTheme.bodyMedium,
-              ),
-              const SizedBox(height: 12),
-              FilledButton(
-                onPressed: Billing.isPro.value ? null : () => showPaywall(context),
-                child: Text(Billing.isPro.value ? s.t('proActive') : s.t('unlockPro')),
-              ),
-              TextButton(
-                onPressed: () async {
-                  await Billing.restore();
-                },
-                child: Text(s.t('restorePurchases')),
               ),
             ],
           ),

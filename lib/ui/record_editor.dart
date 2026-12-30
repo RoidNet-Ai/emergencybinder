@@ -118,10 +118,6 @@ class _RecordEditorPageState extends State<RecordEditorPage> {
   Future<void> _save() async {
     final c = AppScope.of(context);
     final s = c.strings;
-    if (_isNew && c.atFreeLimit) {
-      final allowed = await mayAddRecord(context);
-      if (!allowed || !mounted) return;
-    }
     setState(() => _saving = true);
     // Editing the worked example is not editing it in place: the example stays
     // as it was, and what the person typed becomes their own record with its own
