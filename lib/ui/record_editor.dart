@@ -5,7 +5,6 @@ import '../core/ads/ad_gate.dart';
 import '../core/theme.dart';
 import '../data/spec.dart';
 import '../data/store.dart';
-import 'free_limit.dart';
 
 /// Adding a document, one question at a time.
 ///
