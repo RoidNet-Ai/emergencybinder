@@ -28,6 +28,8 @@ import 'package:emergencybinder/data/store.dart';
 import 'package:emergencybinder/ui/library_page.dart';
 import 'package:emergencybinder/ui/records_page.dart';
 import 'package:emergencybinder/ui/profile_page.dart';
+import 'package:emergencybinder/ui/record_editor.dart';
+import 'package:emergencybinder/ui/signature_page.dart';
 
 Map<String, Object?> _rec(String id, String document, String area,
         String location, String holder, String reviewed, bool done, String note) =>
@@ -354,6 +356,19 @@ void main() {
       await tester.pump(const Duration(milliseconds: 500));
       drain();
       await shot('profile_b');
+
+      // The first question of the editor: the one screen that shows the app
+      // asking rather than listing.
+      await pumpPage(const RecordEditorPage());
+      await shot('editor');
+
+      // The start-here page scrolled to its expiry card: the question this app
+      // exists to answer, and a different screen from the same page's top.
+      await pumpPage(const SignaturePage());
+      await tester.drag(find.byType(ListView).first, const Offset(0, -760));
+      await tester.pump(const Duration(milliseconds: 500));
+      drain();
+      await shot('signature_b');
 
       await tester.pumpWidget(const SizedBox.shrink());
     }, timeout: const Timeout(Duration(seconds: 90)));
