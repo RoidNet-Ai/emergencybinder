@@ -13,6 +13,7 @@ import 'ui/intro.dart';
 import 'ui/library_page.dart';
 import 'ui/records_page.dart';
 import 'ui/settings_page.dart';
+import 'ui/sheet_page.dart';
 import 'ui/signature_page.dart';
 import 'ui/tools_page.dart';
 import 'ui/widgets.dart';
@@ -140,14 +141,17 @@ class _RootShellState extends State<RootShell> {
   /// two seconds leaves the app; anything else only shows the warning.
   DateTime? _lastBack;
 
-  static const Map<String, Widget> _pages = {
-    'records': RecordsPage(),
-    'library': LibraryPage(),
-    'tools': ToolsPage(),
-    'settings': SettingsPage(),
-    'signature': SignaturePage(),
-    'extra': ExtraPage(),
-  };
+  /// The first tab is the sheet: one sentence, five questions, and the page
+  /// that leaves the phone. The other tabs stay until the rebuild replaces them
+  /// one by one, so nothing that already worked stops working on the way.
+  static Map<String, Widget> _pagesFor(L s) => <String, Widget>{
+        'records': const RecordsPage(),
+        'library': const LibraryPage(),
+        'tools': const ToolsPage(),
+        'settings': const SettingsPage(),
+        'signature': SheetTab(l10n: s),
+        'extra': const ExtraPage(),
+      };
 
   static IconData _icon(String id, String signatureIcon, bool selected) {
     switch (id) {
@@ -216,6 +220,7 @@ class _RootShellState extends State<RootShell> {
         ? const ['signature', 'records', 'library', 'tools', 'settings']
         : c.spec.nav;
     if (_index >= nav.length) _index = 0;
+    final pages = _pagesFor(s);
     return PopScope(
       // The shell never pops itself: Android's back button is answered here,
       // so the rule is the same on every phone and can be tested.
@@ -255,7 +260,7 @@ class _RootShellState extends State<RootShell> {
                   index: _index,
                   children: [
                     for (final id in nav)
-                      _pages[id] ?? _pages[nav.first] ?? const SizedBox.shrink(),
+                      pages[id] ?? pages[nav.first] ?? const SizedBox.shrink(),
                   ],
                 ),
               ),
