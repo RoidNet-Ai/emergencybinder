@@ -66,3 +66,32 @@ jobs:
           name: emergencybinder-proof-release-arm64
           path: build/app/outputs/flutter-apk/*arm64*.apk
           if-no-files-found: error
+
+      # The delivery route the owner uses for every build: a file in his Telegram.
+      # It is attempted, not assumed: the step prints which of the four secrets it
+      # can see (names only, never values) and says plainly whether the file was
+      # sent. Org secrets have to be granted to a repository, and a repo created
+      # after the secret often is not.
+      - name: Send to Telegram
+        if: ${{ always() }}
+        env:
+          TELEGRAM_API_ID: ${{ secrets.TELEGRAM_API_ID }}
+          TELEGRAM_API_HASH: ${{ secrets.TELEGRAM_API_HASH }}
+          TELEGRAM_SESSION: ${{ secrets.TELEGRAM_SESSION }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          set -u
+          have=""
+          for n in TELEGRAM_API_ID TELEGRAM_API_HASH TELEGRAM_SESSION TELEGRAM_CHAT_ID; do
+            if [ -n "$(printenv "$n" || true)" ]; then have="$have $n"; fi
+          done
+          echo "Telegram secrets visible to this repo:${have:- none}"
+          if ! echo "$have" | grep -q TELEGRAM_SESSION; then
+            echo "::warning::Telegram secrets are not granted to this repository; no file was sent."
+            exit 0
+          fi
+          APK=$(find build/app/outputs/flutter-apk -name '*arm64*.apk' | head -1)
+          if [ -z "$APK" ]; then echo "::warning::no APK to send"; exit 0; fi
+          python3 -m pip install --quiet telethon
+          python3 .github/scripts/send_to_telegram.py "$APK" \
+            "Emergency File proof build (ملف الطوارئ) - release mode, arm64, test ad units and configured prices. Not a store build."
