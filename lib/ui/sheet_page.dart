@@ -187,13 +187,18 @@ class _SheetWizardState extends State<SheetWizard> {
   Widget build(BuildContext context) {
     final copy = widget.copy;
     final theme = Theme.of(context);
+    // A question with one box gives that box the room under it, so the screen
+    // is a place to write rather than a box at the top of a blank page. The two
+    // phone boxes keep scrolling, because two of them plus their labels can run
+    // past a short screen.
+    final grows = _step == 0 || _step >= 2;
     final steps = <Widget>[
-      _question(copy.t('qHousehold'), copy.t('hHousehold'), <String>['household']),
+      _question(copy.t('qHousehold'), copy.t('hHousehold'), <String>['household'], grow: grows),
       _question(copy.t('qCall1'), copy.t('hCall'), <String>['call1', 'call2'],
           secondHint: copy.t('qCall2')),
-      _question(copy.t('qMeds'), copy.t('hMeds'), <String>['meds']),
-      _question(copy.t('qPapers'), copy.t('hPapers'), <String>['papers']),
-      _question(copy.t('qCopy'), copy.t('hCopy'), <String>['copy']),
+      _question(copy.t('qMeds'), copy.t('hMeds'), <String>['meds'], grow: grows),
+      _question(copy.t('qPapers'), copy.t('hPapers'), <String>['papers'], grow: grows),
+      _question(copy.t('qCopy'), copy.t('hCopy'), <String>['copy'], grow: grows),
     ];
     return Scaffold(
       appBar: AppBar(
@@ -211,9 +216,23 @@ class _SheetWizardState extends State<SheetWizard> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: <Widget>[
-              Text('${_step + 1} / 5', style: theme.textTheme.labelMedium),
+              // In a right-to-left line the neutral slash reorders the two
+              // numbers, so "1 / 5" was drawn as "5 / 1". The counter is a
+              // Latin-numeral fragment and is laid out left to right, then
+              // aligned to the start of the line.
+              Align(
+                alignment: AlignmentDirectional.centerStart,
+                child: Directionality(
+                  textDirection: TextDirection.ltr,
+                  child: Text('${_step + 1} / 5', style: theme.textTheme.labelMedium),
+                ),
+              ),
               const SizedBox(height: 12),
-              Expanded(child: SingleChildScrollView(child: steps[_step])),
+              Expanded(
+                child: grows
+                    ? steps[_step]
+                    : SingleChildScrollView(child: steps[_step]),
+              ),
               const SizedBox(height: 12),
               SizedBox(
                 width: double.infinity,
@@ -240,8 +259,24 @@ class _SheetWizardState extends State<SheetWizard> {
     );
   }
 
-  Widget _question(String title, String hint, List<String> keys, {String? secondHint}) {
+  Widget _question(
+    String title,
+    String hint,
+    List<String> keys, {
+    String? secondHint,
+    bool grow = false,
+  }) {
     final theme = Theme.of(context);
+    Widget field(String key) => TextField(
+          controller: _fields[key],
+          minLines: grow ? null : 1,
+          maxLines: grow ? null : 4,
+          expands: grow,
+          textAlignVertical: grow ? TextAlignVertical.top : TextAlignVertical.center,
+          textInputAction: grow ? TextInputAction.newline : TextInputAction.next,
+          keyboardType: grow ? TextInputType.multiline : TextInputType.text,
+          decoration: const InputDecoration(border: OutlineInputBorder()),
+        );
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: <Widget>[
@@ -254,13 +289,7 @@ class _SheetWizardState extends State<SheetWizard> {
             const SizedBox(height: 24),
             Text(secondHint, style: theme.textTheme.titleMedium),
           ],
-          TextField(
-            controller: _fields[key],
-            minLines: 1,
-            maxLines: 4,
-            textInputAction: TextInputAction.next,
-            decoration: const InputDecoration(border: OutlineInputBorder()),
-          ),
+          if (grow) Expanded(child: field(key)) else field(key),
           const SizedBox(height: 12),
         ],
       ],
