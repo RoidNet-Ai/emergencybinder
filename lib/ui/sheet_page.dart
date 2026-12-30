@@ -318,24 +318,31 @@ class _SheetViewState extends State<SheetView> {
       pw.Page(
         pageFormat: PdfPageFormat.a4,
         theme: pw.ThemeData.withFont(base: font, bold: font),
-        build: (pw.Context context) => pw.Directionality(
-          textDirection: copy.arabic ? pw.TextDirection.rtl : pw.TextDirection.ltr,
-          child: pw.Column(
-            crossAxisAlignment: pw.CrossAxisAlignment.start,
-            children: <pw.Widget>[
-              pw.Text(copy.t('sheetTitle'),
-                  style: pw.TextStyle(font: font, fontSize: 26, fontWeight: pw.FontWeight.bold)),
-              pw.SizedBox(height: 16),
-              for (final section in _sections) ...<pw.Widget>[
-                pw.Text(section.key,
-                    style: pw.TextStyle(font: font, fontSize: 15, fontWeight: pw.FontWeight.bold)),
-                pw.SizedBox(height: 4),
-                pw.Text(section.value, style: pw.TextStyle(font: font, fontSize: 13)),
-                pw.SizedBox(height: 14),
-              ],
-            ],
-          ),
-        ),
+        build: (pw.Context context) {
+          // The style comes from the page theme, which already carries the font,
+          // and is narrowed with copyWith. A style built by hand falls back to the
+          // platform default, and in Arabic that draws empty boxes.
+          final base = pw.Theme.of(context).defaultTextStyle;
+          final rows = <pw.Widget>[
+            pw.Text(copy.t('sheetTitle'),
+                style: base.copyWith(fontSize: 26, fontWeight: pw.FontWeight.bold)),
+            pw.SizedBox(height: 16),
+          ];
+          for (final section in _sections) {
+            rows.add(pw.Text(section.key,
+                style: base.copyWith(fontSize: 15, fontWeight: pw.FontWeight.bold)));
+            rows.add(pw.SizedBox(height: 4));
+            rows.add(pw.Text(section.value, style: base.copyWith(fontSize: 13)));
+            rows.add(pw.SizedBox(height: 14));
+          }
+          return pw.Directionality(
+            textDirection: copy.arabic ? pw.TextDirection.rtl : pw.TextDirection.ltr,
+            child: pw.Column(
+              crossAxisAlignment: pw.CrossAxisAlignment.start,
+              children: rows,
+            ),
+          );
+        },
       ),
     );
     return doc.save();
