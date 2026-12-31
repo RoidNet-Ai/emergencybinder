@@ -54,7 +54,7 @@ FRAMES_ALL = [
         # The sheet's own page, whole: sections, both actions, the privacy line and
         # the tab bar. Cutting at the canvas default put the crop through the share
         # button, so this frame draws the card narrower and keeps all of it.
-        bottom={"apple": (2532, 2532), "play": (2532, 2532), "ipad": (3582, 3582)},
+        bottom={"apple": (2532, 2532), "play": (2532, 2532), "ipad": (2280, 2285)},
         phone_w={"apple": 990, "play": 754},
         # On iPad this screen's content ends at row 2259 of 3582: the card would
         # either be half empty or end through the tab bar. It is not in that set.
@@ -93,6 +93,11 @@ FRAMES_ALL = [
     ),
     dict(
         capture="library",
+        # The chapter list is the densest screen the app has, so this frame fills a
+        # card. The cut ends at the far side of the gap under a whole chapter card,
+        # not at its near side: 1856 in English and 2084 in Arabic leave 35 rows of
+        # panel under the last card instead of putting its border on the frame edge.
+        # Play's canvas is shorter, so it stops earlier: 1352 English, 1649 Arabic.
         offset=0,
         skip={"ipad"},
         bottom={"apple": (1856, 2084), "play": (1856, 2084), "ipad": (0, 0)},
@@ -160,13 +165,13 @@ FEATURE = {
 # app's own design - a centred block, one tile, an empty writing area - and a frame
 # of them shows a card that is a third or half empty, which reads as unfinished.
 # They are held until the design gives them something to fill the card with.
-_ORDER = ["sheet", "chapter"]
+_ORDER = ["sheet", "chapter", "library"]
 # The checklists screen is held too, and not for its design: this head's harness
 # does not capture it at all, so the ar_library.png in store/captures is a file
 # left from an earlier run - it shows two categories at "0 of 7" because it was
 # shot before the seed ticked them. A frame built on it would be a photograph of
 # an app state nobody can regenerate, which is the one thing a set must not carry.
-HELD = {"question", "extra", "home", "library"}
+HELD = {"question", "extra", "home"}
 FRAMES = [f for f in sorted(FRAMES_ALL, key=lambda f: _ORDER.index(f["capture"])
                             if f["capture"] in _ORDER else len(_ORDER))
           if f["capture"] in _ORDER]
