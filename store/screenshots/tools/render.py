@@ -176,9 +176,11 @@ def frame(shot_cfg, lang, out, profile="apple"):
                 run = 0
         if off is None:
             raise SystemExit("open_on_card: no blank band near the top of " + src)
-        # Open a little above the next card, so its rounded top is inside the
-        # frame instead of flush against the edge.
-        offset = max(0, off - 20)
+        # Open in the middle of that gap. Its top rows carry the bottom edge of the
+        # card above, and a sliver of it across the frame's top reads as a fragment
+        # someone cut off; its last row puts the next card's rounded top flush
+        # against the edge. Halfway up leaves paper above a whole card.
+        offset = max(0, off - max(2, run // 2))
     if profile == "ipad":
         # The iPad card holds the whole screen, cut where the app's own page ends
         # rather than at a row picked to make the canvas fit. A card cropped to
