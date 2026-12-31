@@ -143,8 +143,13 @@ FEATURE = {
 # app's own design - a centred block, one tile, an empty writing area - and a frame
 # of them shows a card that is a third or half empty, which reads as unfinished.
 # They are held until the design gives them something to fill the card with.
-_ORDER = ["sheet", "library", "chapter"]
-HELD = {"question", "extra", "home"}
+_ORDER = ["sheet", "chapter"]
+# The checklists screen is held too, and not for its design: this head's harness
+# does not capture it at all, so the ar_library.png in store/captures is a file
+# left from an earlier run - it shows two categories at "0 of 7" because it was
+# shot before the seed ticked them. A frame built on it would be a photograph of
+# an app state nobody can regenerate, which is the one thing a set must not carry.
+HELD = {"question", "extra", "home", "library"}
 FRAMES = [f for f in sorted(FRAMES_ALL, key=lambda f: _ORDER.index(f["capture"])
                             if f["capture"] in _ORDER else len(_ORDER))
           if f["capture"] in _ORDER]
