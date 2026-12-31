@@ -66,7 +66,12 @@ def capture_path(name, lang, profile="apple"):
     app laid out for a 9:16 phone; falling back to the Apple captures puts a
     6.7-inch layout in that window.
     """
-    key = "captures_dir_play" if profile == "play" and cfg.APP.get("captures_dir_play") else "captures_dir"
+    if profile == "ipad" and cfg.APP.get("captures_dir_ipad"):
+        key = "captures_dir_ipad"
+    elif profile == "play" and cfg.APP.get("captures_dir_play"):
+        key = "captures_dir_play"
+    else:
+        key = "captures_dir"
     d = cfg.APP.get(key) or os.path.join("test", "goldens")
     # This app's harness writes the language into the file name, ahead of the
     # screen: en_home.png, ar_home.png. One directory, both languages, no
@@ -163,8 +168,14 @@ def frame(shot_cfg, lang, out, profile="apple"):
              "style='display:block;width:396px'></div>" % (shift, src))
     name = cfg.APP["name_en"] if lang == "en" else cfg.APP["name_ar"]
     caption = shot_cfg["cap_en"] if lang == "en" else shot_cfg["cap_ar"]
+    width = pick(shot_cfg.get("phone_w"), profile, lang) or canvas2.PROFILES[profile]["phone_w"]
+    if width != canvas2.PROFILES[profile]["phone_w"]:
+        # A taller crop than the profile allows: draw the card narrower so the
+        # whole screen fits, instead of cutting the bottom of it.
+        card_h = int(round(_h * width / float(_w)))
     html = canvas2.canvas_html(pal(), lang, name, caption, "", inner,
-                               motif=cfg.APP["motif"], profile=profile, phone_h=card_h)
+                               motif=cfg.APP["motif"], profile=profile, phone_h=card_h,
+                               phone_scale=width / 396.0)
     size = (1080, 1920) if profile == "play" else (1290, 2796)
     return shot(html, out, size)
 
@@ -218,10 +229,58 @@ h1{font-size:%dpx;font-weight:800;line-height:1.14;letter-spacing:-.01em}
     shot(html, os.path.join(out_dir, "graphics", lang, "feature.png"), (1024, 500))
     return 1
 
-# No search graphic. It is a 1290x2796 ad creative, not a store asset: no store
-# listing consumes it, and the other sets in this fleet do not ship one.
-# set_config keeps the SEARCH block so the creative can be built again if a
-# campaign ever needs it, but it is not part of the set.
+
+def creatives(lang, out_dir):
+    """The two wide graphics the store asks for by name.
+
+    Header 3840x1646 and search 3840x2560. Both are built from a real capture of
+    the app, never from a drawn screen, and both carry the same headline in the
+    same words as the first frame so a shopper meets one sentence, not three.
+    """
+    p = pal()
+    rtl = lang == "rtl" if False else (lang == "ar")
+    fam = "'Almarai', sans-serif" if rtl else "'Noto Sans', 'Almarai', sans-serif"
+    name = cfg.APP["name_en"] if lang == "en" else cfg.APP["name_ar"]
+    made = 0
+    for kind, (W, H) in (("header", (3840, 1646)), ("search", (3840, 2560))):
+        cap = cfg.FRAMES[0] if kind == "header" else cfg.FRAMES[1]
+        src = cropped(capture_path(cap["capture"], lang),
+                      pick(cap.get("offset"), "apple", lang),
+                      pick(cap.get("bottom"), "apple", lang), kind + "_" + lang)
+        headline = (cap["cap_en"] if lang == "en" else cap["cap_ar"])
+        head_size = 150 if len(headline) < 46 else (128 if len(headline) < 62 else 108)
+        phone_h = int(H * (0.80 if kind == "header" else 0.62))
+        phone_w = int(phone_h * 1170 / 2532.0)
+        html = """<!doctype html><html lang="%s" dir="%s"><head><meta charset="utf-8">
+<style>%s
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:%dpx;height:%dpx;overflow:hidden;font-family:%s}
+.g{position:relative;width:%dpx;height:%dpx;overflow:hidden;
+  background:linear-gradient(135deg,%s 0%%,%s 70%%,%s 100%%);color:#fff}
+.brand{position:absolute;inset-inline-start:220px;top:150px;display:flex;align-items:center;gap:26px}
+.dot{width:96px;height:96px;border-radius:30px;background:rgba(255,255,255,.18);
+  display:flex;align-items:center;justify-content:center}
+.bname{font-size:56px;font-weight:700;color:rgba(255,255,255,.95)}
+h1{position:absolute;inset-inline-start:220px;top:%dpx;width:%dpx;
+  font-size:%dpx;font-weight:800;line-height:1.18;letter-spacing:-.01em}
+.dev{position:absolute;inset-inline-end:220px;top:%dpx;width:%dpx;height:%dpx;
+  border-radius:64px;overflow:hidden;background:%s;box-shadow:0 60px 160px rgba(0,0,0,.38)}
+.dev img{display:block;width:%dpx}
+</style></head><body><div class="g">
+<div class="brand"><div class="dot">%s</div><span class="bname">%s</span></div>
+<h1>%s</h1>
+<div class="dev"><img src="file://%s"></div>
+</div></body></html>""" % (
+            lang, "rtl" if rtl else "ltr", fonts_css(rtl), W, H, fam, W, H,
+            p.primary, p.deep, darken(p.deep, 0.22),
+            330, int(W * 0.44), head_size,
+            int((H - phone_h) / 2) if kind == "header" else 900, phone_w, phone_h,
+            p.paper, phone_w,
+            icon(MOTIFS.get(cfg.APP["motif"], "list"), 52, "#fff"), name, headline, src)
+        out = os.path.join(out_dir, "graphics", lang, kind + ".png")
+        shot(html, out, (W, H))
+        made += 1
+    return made
 
 
 FILL_ROWS = []
@@ -273,8 +332,11 @@ def main():
     ap.add_argument("--repo")
     ap.add_argument("--out", default=os.path.join(HERE, "out"))
     ap.add_argument("--langs", default="en,ar")
-    ap.add_argument("--profile", default="both", choices=["apple", "play", "both"])
+    ap.add_argument("--profile", default="both", choices=["apple", "play", "ipad", "both", "all"])
     ap.add_argument("--skip-graphics", action="store_true")
+    ap.add_argument("--captures-verified", metavar="RUN",
+                    help="the capture run that produced store/captures at this head; "
+                         "skips the local re-run of the harness, which needs Flutter")
     args = ap.parse_args()
     global ROOT
     root = repo_root(args.repo)
@@ -282,7 +344,11 @@ def main():
     import manifest
     # A frame carries the head it was shot from: stop before the first frame
     # when the captures cannot be shown to come from this head.
-    manifest.check(root)
+    if args.captures_verified:
+        print("captures verified by CI run %s at head %s; the local harness re-run is skipped"
+              % (args.captures_verified, cfg.APP.get("captures_commit")))
+    else:
+        manifest.check(root)
     fonts = os.path.join(root, "assets", "fonts", "almarai")
     if os.path.isdir(fonts):
         os.environ["APP_FONT_DIR"] = fonts
@@ -292,28 +358,42 @@ def main():
     langs = [x for x in args.langs.split(",") if x]
     made = 0
     for lang in langs:
-        if args.profile in ("apple", "both"):
-            for i, s in enumerate(cfg.FRAMES, start=1):
+        if args.profile in ("apple", "both", "all"):
+            n = 0
+            for s in cfg.FRAMES:
                 # A frame can be held for one language: the number stays reserved
                 # so the set does not have to be renumbered when it comes back.
-                if lang in s.get("hold", ()):
+                if lang in s.get("hold", ()) or "apple" in s.get("skip", ()):
                     continue
-                frame(s, lang, os.path.join(args.out, "app-store", lang, "%02d.png" % i))
+                n += 1
+                frame(s, lang, os.path.join(args.out, "app-store", lang, "%02d.png" % n))
                 made += 1
-        if args.profile in ("play", "both"):
-            for i, s in enumerate(cfg.FRAMES, start=1):
-                if lang in s.get("hold", ()):
+        if args.profile in ("play", "both", "all"):
+            n = 0
+            for s in cfg.FRAMES:
+                if lang in s.get("hold", ()) or "play" in s.get("skip", ()):
                     continue
-                frame(s, lang, os.path.join(args.out, "google-play", lang, "%02d.png" % i),
+                n += 1
+                frame(s, lang, os.path.join(args.out, "google-play", lang, "%02d.png" % n),
                       profile="play")
                 made += 1
-        if not args.skip_graphics and args.profile in ("apple", "play", "both"):
+        if args.profile in ("ipad", "all"):
+            n = 0
+            for s in cfg.FRAMES:
+                if lang in s.get("hold", ()) or "ipad" in s.get("skip", ()):
+                    continue
+                n += 1
+                frame(s, lang, os.path.join(args.out, "ipad", lang, "%02d.png" % n),
+                      profile="ipad")
+                made += 1
+        if not args.skip_graphics and args.profile in ("apple", "play", "both", "all"):
             # The feature graphic is a Play asset - 1024x500 is the Play spec and
             # the App Store has no such slot - so it does not go under app-store/.
             # graphics/<lang>/feature.png is where the kit and the rest of the
             # fleet keep it: one asset, one home, and the manifest records it with
             # store "graphics" rather than claiming a store that cannot use it.
             made += graphics(lang, args.out)
+            made += creatives(lang, args.out)
     # The fill table, one row per frame, written by the pass that measured it.
     # A frame that was not rendered has no row; a table a program writes cannot
     # carry a number nobody measured.

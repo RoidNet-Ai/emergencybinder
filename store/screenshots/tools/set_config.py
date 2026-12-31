@@ -35,68 +35,76 @@ APP = {
     "palette": dict(primary="#3A4B3F", paper="#F4F2EE", accent="#A2603C", ink="#17181A"),
     "motif": "shield",
     "captures_dir": "store/captures",
-    "captures_dir_play": "store/captures_play",
-    "captures_commit": "bbe1385",
+    "captures_dir_play": "store/captures",
+    "captures_dir_ipad": "store/captures_ipad",
+    "captures_commit": "fb18dd2",
 }
 
 # One entry per frame. capture/offset/bottom take either one value or a dict
 # keyed by store, and any of them can be a (en, ar) pair for the two languages.
 FRAMES = [
-    # The documents list, scrolled so its closing border is inside the frame and
-    # the cut lands on the paper below it. The count card says how many, the
-    # rows say where each one is and when it was last checked; two rows carry no
-    # tick because those two are not confirmed yet.
+    # The sheet is the product, so the first frame is the sheet's own page: the
+    # one thing a person can hand to someone else.
     dict(
-        capture="records_b",
-        offset={"apple": (425, 425), "play": (0, 0)},
-        bottom={"apple": (2230, 2230), "play": (1920, 1920)},
-        cap_en="Each document, where it lives, and when the review is due",
-        cap_ar="كل وثيقة، وأين توجد، ومتى موعد مراجعتها",
+        capture="sheet",
+        # Play's canvas is shorter, so this frame starts below the app's own title
+        # bar: the sections and the two actions still fit, and the cut lands in the
+        # blank band above the first heading rather than through a button.
+        offset={"apple": 0, "play": 440},
+        # The sheet's own page, whole: sections, both actions, the privacy line and
+        # the tab bar. Cutting at the canvas default put the crop through the share
+        # button, so this frame draws the card narrower and keeps all of it.
+        bottom={"apple": (2532, 2532), "play": (2532, 2532)},
+        phone_w={"apple": 990, "play": 754},
+        # No iPad capture of this screen can fit the iPad canvas whole, and a frame
+        # that ends through the share button is worse than one that is not there.
+        skip={"ipad"},
+        cap_en="Everything someone needs if you cannot tell them",
+        cap_ar="كل ما يحتاجه من يقف مكانك، في ورقة واحدة",
     ),
-    # The binder index: eleven chapters, three of them already part-answered.
-    dict(
-        capture="library",
-        offset={"apple": (395, 330), "play": (0, 0)},
-        bottom={"apple": (2340, 2065), "play": (1920, 1920)},
-        cap_en="The whole binder in eleven short chapters, and how far you have got",
-        cap_ar="الملف كله في أحد عشر فصلاً قصيراً، وإلى أين وصلت",
-    ),
-    # One chapter open, its first item expanded, three steps ticked: the frame
-    # is here to show that an answer stays answered.
-    dict(
-        capture="chapter",
-        offset={"apple": (355, 290), "play": (0, 0)},
-        bottom={"apple": (2295, 2150), "play": (1920, 1920)},
-        cap_en="Each step is one thing to do, and a tick stays ticked",
-        cap_ar="كل خطوة عمل واحد، والعلامة تبقى محفوظة",
-    ),
-    # The household page. On App Store the frame opens at the top, title and
-    # intro included; on Play it opens inside the papers card, because the first
-    # card alone is taller than a Play card can show.
-    dict(
-        capture={"apple": "profile", "play": "profile_b"},
-        offset={"apple": (0, 0), "play": (228, 297)},
-        # Play stops at 1890 in both languages, in the paper between the last
-        # item card and the line below it. The English capture carries the top
-        # of that next line on its own last rows (ink 1902-1919), so at 1920 the
-        # frame ended with "Where the passwords live" sliced through the glyphs
-        # by the card's bottom edge. The Arabic capture has no ink after 1748,
-        # so it is cut at the same row and the pair keeps one phone height.
-        bottom={"apple": (2030, 1890), "play": (1890, 1890)},
-        cap_en="Where every paper lives, and who else could find it",
-        cap_ar="أين يوجد كل مستند، ومن غيرك يعرف مكانه",
-    ),
-    # The start page, which is where a store listing should begin: it says what
-    # the app is for and then shows the app doing its job - two review dates
-    # past, two documents still unconfirmed. The crop opens below the app's own
-    # name line, because the frame's eyebrow already carries the name and a
-    # frame does not say it twice, and it stops in the paper below the last card.
     dict(
         capture="home",
-        offset={"apple": (100, 100), "play": (0, 0)},
-        bottom={"apple": (1940, 1710), "play": (1920, 1920)},
-        cap_en="What is missing, and what to fix first",
-        cap_ar="ما ينقص في الملف، وما يجب إصلاحه أولاً قبل غيره",
+        # The first screen centres its block, so the capture carries empty paper
+        # above and below it: 562 rows above (561 for English) and 13 below are
+        # uniform background, checked row by row before the cut, so the crop goes
+        # through nothing. What is left is the content band, scaled to fill the
+        # card instead of a card that is half empty.
+        offset={"apple": (562, 625), "play": (562, 625), "ipad": (0, 0)},
+        # Below the privacy line the screen is empty paper until the tab bar at
+        # row 2340. The card ends where the content ends, so nothing inside it is
+        # blank: 735 rows are dropped below (815 in Arabic), all of them uniform.
+        bottom={"apple": (1811, 1731), "play": (1811, 1731), "ipad": (2900, 2900)},
+        cap_en="Five questions, two minutes, and not now on every one",
+        cap_ar="خمسة أسئلة، دقيقتان، و«ليس الآن» على كل سؤال",
+    ),
+    dict(
+        capture="question",
+        offset=0,
+        bottom={"apple": (2100, 2100), "play": (2100, 2100), "ipad": (2900, 2900)},
+        cap_en="One question at a time, in the words you use at home",
+        cap_ar="سؤال واحد في المرة، بالكلمات التي تقولها في البيت",
+    ),
+    dict(
+        capture="extra",
+        offset=0,
+        bottom={"apple": (2100, 2100), "play": (2100, 2100), "ipad": (2900, 2900)},
+        cap_en="More cards, each one only when it has something in it",
+        cap_ar="كروت أخرى، ولا يظهر كرت إلا إذا كان فيه شيء",
+    ),
+    dict(
+        capture="library",
+        offset=0,
+        skip={"ipad"},
+        bottom={"apple": (1856, 2084), "play": (1856, 2084), "ipad": (0, 0)},
+        cap_en="Step-by-step lists that work with no internet",
+        cap_ar="قوائم خطوات تعمل دون إنترنت",
+    ),
+    dict(
+        capture="chapter",
+        offset=0,
+        bottom={"apple": (2063, 2100), "play": (2063, 2100), "ipad": (2900, 2900)},
+        cap_en="One step is one thing to do, and a tick stays ticked",
+        cap_ar="كل خطوة عمل واحد، والعلامة تبقى محفوظة",
     ),
 ]
 
