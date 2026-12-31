@@ -150,7 +150,7 @@ class SettingsPage extends StatelessWidget {
                 label: Text(s.t('termsOfUse')),
               ),
               const SizedBox(height: 10),
-              FactRow(label: s.t('version'), value: '1.0.0'),
+              FactRow(label: s.t('version'), value: '1.0.1'),
               FactRow(label: 'Package', value: c.spec.package),
             ],
           ),
