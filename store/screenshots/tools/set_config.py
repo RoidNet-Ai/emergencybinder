@@ -195,3 +195,55 @@ FRAMES = [f for f in sorted(FRAMES_ALL, key=lambda f: _ORDER.index(f["capture"])
 # Kept in the file, not in the set: a frame comes back when the screen behind it
 # has something to fill a card with.
 HELD_FRAMES = [f for f in FRAMES_ALL if f["capture"] in HELD]
+
+
+# --- the copy behind every frame, in the shape the price gate reads ---------
+#
+# price_gate.py (RoidNet-Ai/roidnet-workflows, store-sheet/checks) refuses a set
+# whose copy claims a price, a discount, or that part of the app is free: Apple
+# rejected an app under 2.3.7 for a screenshot that said "Free", and the same
+# wording sat in a dozen other apps. It reads CONFIG out of this file, and until
+# this dict existed it could not read this repo at all - it answered
+# "UNCHECKED: 120 committed frame(s) and no readable config", which is a check
+# that reports nothing while looking green.
+#
+# CONFIG is DERIVED from the tables above, never written out by hand. A second
+# copy of the captions would drift the first time somebody rewords a frame, and
+# the gate would then be judging text no pixel carries. A frame that ships with
+# no caption in one language stops the render here rather than reaching the
+# gate as an empty string, which reads as clean.
+#
+# The copy a frame carries is its caption; the app's own screens are pictures of
+# the app and are held to a different rule (no price on a screen the set shows),
+# which is why the paywall and the unlock block are not in the set at all.
+def _copy_block(lang):
+    """One entry per shipping frame, in the order it ships, for the price gate."""
+    out = []
+    for f in FRAMES:
+        cap = f.get("cap_en") if lang == "en" else f.get("cap_ar")
+        if not cap:
+            raise SystemExit(
+                "set_config: the %s frame built from %r has no caption in %s, so "
+                "the price gate would read an empty string as clean copy"
+                % (lang, f.get("capture"), lang))
+        out.append({"capture": f["capture"], "lines": [[(cap, False)]]})
+    return out
+
+
+CONFIG = {
+    "frames": {"en": _copy_block("en"), "ar": _copy_block("ar")},
+    "brand": {"en": (APP["name_en"], "", []), "ar": (APP["name_ar"], "", [])},
+    "feature": {"en": FEATURE["promise_en"], "ar": FEATURE["promise_ar"]},
+    "search": {"en": SEARCH["claim_en"], "ar": SEARCH["claim_ar"]},
+}
+
+# The gate is only reading every frame if this list and the shipping set are the
+# same set of screens. A frame added above without its caption, or a caption left
+# behind by a frame that was dropped, fails here instead of passing quietly.
+_checked = {f["capture"] for lang in ("en", "ar") for f in CONFIG["frames"][lang]}
+_shipped = {f["capture"] for f in FRAMES}
+if _checked != _shipped:
+    raise SystemExit(
+        "set_config: the price gate's copy does not cover the shipping set: "
+        "no copy for %s, copy for nothing that ships %s"
+        % (sorted(_shipped - _checked), sorted(_checked - _shipped)))
