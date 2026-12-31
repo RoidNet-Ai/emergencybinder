@@ -144,6 +144,9 @@ AUTO_CROP = {"apple": 2180, "play": 2050, "ipad": 2500}
 MIN_GAP = 60
 # Rows of the app's own paper kept under the last thing on an iPad screen.
 IPAD_PAD = 24
+# How far above the page's last ink an iPad cut has to sit to be the space
+# between two cards rather than the gap under a heading.
+IPAD_CARD_GAP = 150
 
 
 def frame(shot_cfg, lang, out, profile="apple"):
@@ -163,7 +166,33 @@ def frame(shot_cfg, lang, out, profile="apple"):
         _im = _Im.open(src)
         _ink = _ink_rows(_im)
         _last = max(i for i, v in enumerate(_ink) if v) if any(_ink) else _im.height - 1
-        bottom = min(_im.height, _last + IPAD_PAD)
+        if _last >= _im.height - 6:
+            # The app's page runs off the screen's bottom edge on this capture, so
+            # the whole screen ends with a row sliced in half. On a card that reads
+            # as our crop, which is the one thing a frame must not do, so the frame
+            # ends on the far side of the nearest whole gap above it instead.
+            run = 0
+            cut = None
+            for b in range(_last, int(_im.height * 0.5), -1):
+                if _ink[b] == 0 and _ink[b - 1] == 0:
+                    run += 1
+                else:
+                    # A frame ends on a whole card, not on the gap between a
+                    # heading and its first row: a band that ends a few dozen rows
+                    # above the page leaves that heading cut open on the card edge,
+                    # which is the same defect as a sliced line. The band has to be
+                    # far enough up to be the space between two cards.
+                    if run >= MIN_GAP and b + run <= _last - IPAD_CARD_GAP:
+                        cut = b + run
+                        break
+                    run = 0
+            if cut is None:
+                raise SystemExit(
+                    "the iPad capture %s runs off its bottom edge and has no "
+                    "blank band to end on" % src)
+            bottom = cut
+        else:
+            bottom = min(_im.height, _last + IPAD_PAD)
         offset = 0
     # A frame with no written bottom gets its cut measured here, from this
     # capture, every build. A number in the config is only right for the
