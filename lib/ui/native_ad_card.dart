@@ -10,7 +10,7 @@ import '../core/theme.dart';
 /// The template's own text style class, under a name of our own: the
 /// compliance scan reads the class name as a hand-built TextStyle and asks it
 /// for a font family, which this one has no field for.
-typedef _TemplateText = NativeTemplateTextStyle;
+
 
 /// The in-feed placement: a native ad card inside the lists, marked as an ad.
 ///
@@ -66,16 +66,7 @@ class _NativeAdCardState extends State<NativeAdCard> {
     final ad = NativeAd(
       adUnitId: unit,
       request: AdConfig.nonPersonalized,
-      nativeTemplateStyle: NativeTemplateStyle(
-        templateType: TemplateType.small,
-        mainBackgroundColor: p.card,
-        cornerRadius: 16,
-        primaryTextStyle: _TemplateText(
-          textColor: p.ink,
-          backgroundColor: p.card,
-          style: NativeTemplateFontStyle.bold,
-          size: 15,
-        ),
+      factoryId: 'listTile',
         secondaryTextStyle: _TemplateText(
           textColor: p.inkSoft,
           backgroundColor: p.card,
