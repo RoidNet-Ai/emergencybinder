@@ -1,0 +1,41 @@
+name: Store capture
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.50.3'
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - name: phone captures
+        run: flutter test --dart-define=CAPTURE_MODE=true test/store_shots_test.dart
+      - name: tablet captures
+        run: flutter test --dart-define=CAPTURE_MODE=true --dart-define=CAPTURE_SUBDIR=captures_ipad --dart-define=SHOT_SIZE=2502x3582 test/store_shots_test.dart
+      - name: render frames
+        run: |
+          pip install --quiet pillow
+          python3 store/screenshots/tools/render.py --repo . --out store/screenshots --langs en,ar --profile all --captures-verified "$GITHUB_RUN_ID"
+          find store/screenshots -type f -name '*.png' | sort
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: emergencybinder-store-frames
+          path: |
+            store/screenshots/app-store
+            store/screenshots/google-play
+            store/screenshots/ipad
+            store/screenshots/graphics
+            store/screenshots/manifest.json
+            store/captures
+            store/captures_ipad
+          if-no-files-found: error

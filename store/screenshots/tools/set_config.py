@@ -89,7 +89,7 @@ FRAMES_ALL = [
     dict(
         capture="records_b",
         cap_en="Sorted by money, property and health, not by folder",
-        cap_ar="مرتبة حسب المال والملك والصحة، لا حسب المجلدات",
+        cap_ar="مرتبة حسب المال والممتلكات والصحة، لا حسب المجلدات",
     ),
     dict(
         capture="settings",
@@ -109,7 +109,43 @@ FRAMES_ALL = [
         # top cut is measured from the capture at build time, not written here.
         open_on_card={"ipad": True},
         cap_en="What expires next, before it expires",
-        cap_ar="ما ينتهي قريبًا، قبل أن ينتهي",
+        cap_ar="تنبيه قبل انتهاء أي مستند",
+    ),
+    dict(
+        capture="library",
+        skip={"ipad"},
+        cap_en="Checklists for the first evening and after",
+        cap_ar="قوائم خطوات لليلة الأولى وما بعدها",
+    ),
+    dict(
+        capture="home",
+        skip={"play"},
+        cap_en="Start with five things tonight",
+        cap_ar="ابدأ بخمسة أشياء الليلة",
+    ),
+    dict(
+        capture="editor",
+        skip={"play"},
+        cap_en="Add a document in simple steps",
+        cap_ar="إضافة مستند بخطوات بسيطة",
+    ),
+    dict(
+        capture="extra",
+        skip={"apple", "play"},
+        cap_en="More cards when you need them",
+        cap_ar="بطاقات إضافية عند الحاجة",
+    ),
+    dict(
+        capture="question2",
+        skip={"apple", "play"},
+        cap_en="Answer one question at a time",
+        cap_ar="أجب عن سؤال واحد في كل مرة",
+    ),
+    dict(
+        capture="profile_b",
+        skip={"apple", "play"},
+        cap_en="Where the papers are, on one page",
+        cap_ar="مكان الأوراق في صفحة واحدة",
     ),
 ]
 
@@ -144,8 +180,9 @@ FEATURE = {
 # app's own design - a centred block, one tile, an empty writing area - and a frame
 # of them shows a card that is a third or half empty, which reads as unfinished.
 # They are held until the design gives them something to fill the card with.
-_ORDER = ["sheet", "chapter", "records", "records_b", "settings",
-          "profile", "signature_b"]
+_ORDER = ["sheet", "chapter", "records", "records_b", "library",
+          "profile", "signature_b", "home", "editor", "extra",
+          "question2", "profile_b", "settings"]
 # The checklists screen is held too, and not for its design: this head's harness
 # does not capture it at all, so the ar_library.png in store/captures is a file
 # left from an earlier run - it shows two categories at "0 of 7" because it was
