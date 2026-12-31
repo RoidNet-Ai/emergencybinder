@@ -61,25 +61,10 @@ class _NativeAdCardState extends State<NativeAdCard> {
     if (_ad != null || !AdGate.enabled) return;
     final unit = AdConfig.nativeUnitId;
     if (!AdConfig.isUsable(unit)) return;
-    final theme = Theme.of(context);
-    final p = Palette.of(AppScope.of(context).spec, theme.brightness);
     final ad = NativeAd(
       adUnitId: unit,
       request: AdConfig.nonPersonalized,
       factoryId: 'listTile',
-        secondaryTextStyle: _TemplateText(
-          textColor: p.inkSoft,
-          backgroundColor: p.card,
-          style: NativeTemplateFontStyle.normal,
-          size: 12,
-        ),
-        callToActionTextStyle: _TemplateText(
-          textColor: p.paper,
-          backgroundColor: p.primary,
-          style: NativeTemplateFontStyle.bold,
-          size: 12,
-        ),
-      ),
       listener: NativeAdListener(
         onAdLoaded: (ad) {
           if (!mounted) return;

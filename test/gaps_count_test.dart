@@ -27,9 +27,9 @@ void main() {
     expect(s.tn('gapsOverdue', 3), 'فاتت 3 تواريخ مراجعة.');
     expect(s.tn('gapsOverdue', 11), 'فات 11 تاريخ مراجعة.');
 
-    expect(s.tn('gapsUnconfirmed', 1), 'وثيقة واحدة غير مؤكَّدة بعد.');
-    expect(s.tn('gapsUnconfirmed', 2), 'وثيقتان غير مؤكَّدتين بعد.');
-    expect(s.tn('gapsUnconfirmed', 3), '3 وثائق غير مؤكَّدة بعد.');
-    expect(s.tn('gapsUnconfirmed', 11), '11 وثيقة غير مؤكَّدة بعد.');
+    expect(s.tn('gapsUnconfirmed', 1), 'ورقة واحدة غير مؤكَّدة بعد.');
+    expect(s.tn('gapsUnconfirmed', 2), 'ورقتان غير مؤكَّدتين بعد.');
+    expect(s.tn('gapsUnconfirmed', 3), '3 أوراق غير مؤكَّدة بعد.');
+    expect(s.tn('gapsUnconfirmed', 11), '11 ورقة غير مؤكَّدة بعد.');
   });
 }
