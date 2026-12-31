@@ -59,39 +59,10 @@ jobs:
           path: build/app/outputs/flutter-apk/*arm64*.apk
           if-no-files-found: error
 
-      # The delivery route the owner uses for every build: a file in his Telegram.
-      # It is attempted, not assumed: the step prints which of the four secrets it
-      # can see (names only, never values) and says plainly whether the file was
-      # sent. Org secrets have to be granted to a repository, and a repo created
-      # after the secret often is not.
-      - name: Send to Telegram
-        if: ${{ always() }}
-        env:
-          TELEGRAM_API_ID: ${{ secrets.TELEGRAM_API_ID }}
-          TELEGRAM_API_HASH: ${{ secrets.TELEGRAM_API_HASH }}
-          TELEGRAM_SESSION: ${{ secrets.TELEGRAM_SESSION }}
-          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-        run: |
-          set -u
-          have=""
-          for n in TELEGRAM_API_ID TELEGRAM_API_HASH TELEGRAM_SESSION TELEGRAM_CHAT_ID; do
-            if [ -n "$(printenv "$n" || true)" ]; then have="$have $n"; fi
-          done
-          echo "Telegram secrets visible to this repo:${have:- none}"
-          if ! echo "$have" | grep -q TELEGRAM_SESSION; then
-            echo "::warning::Telegram secrets are not granted to this repository; no file was sent."
-            exit 0
-          fi
-          APK=$(find build/app/outputs/flutter-apk -name '*arm64*.apk' | head -1)
-          if [ -z "$APK" ]; then echo "::warning::no APK to send"; exit 0; fi
-          VERSION=$(sed -n 's/^version: *//p' pubspec.yaml | head -1)
-          CAPTION=$(printf '%s\n%s\n%s' \
-            "ملف الطوارئ (Emergency File) — الإصدار $VERSION" \
-            "نسخة تجربة للهاتف: release، arm64، إعلانات حقيقية. ليست نسخة متجر." \
-            "أرسلها RoidNet build agent — GitHub Actions، تشغيل $GITHUB_RUN_ID")
-          echo "caption:"; echo "$CAPTION"
-          python3 -m pip install --quiet telethon
-          # One build in the group at a time: earlier files carrying this app's
-          # name are removed before the new one goes up.
-          TELEGRAM_REPLACE_TAG="ملف الطوارئ" \
-          python3 .github/scripts/send_to_telegram.py "$APK" "$CAPTION"
+      # The file is delivered by hand, from the artifact this job uploads.
+      #
+      # It used to send itself to Telegram here, and that cost the fleet its
+      # session: the shared TELEGRAM_SESSION cannot be used from two runners at
+      # once, and Telegram answers AuthKeyDuplicatedError and kills the key for
+      # every lane, not only the second one. Two builds finishing together was
+      # enough. Delivery is one place now, outside CI.
