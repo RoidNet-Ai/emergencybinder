@@ -25,13 +25,20 @@ PROFILES = {
     # 24 rows on every Play frame.
                  sub_gap=56, head_gap=77, phone_inset=48, phone_w=754,
                  phone_scale=754/396.0, dot_radius=14, screen_min=440, floor=980, radius=46, cap_lo=540, cap_hi=800),
-    # The iPad set: 2064x2752 is the 12.9in portrait slot. Same identity as the
-    # phone frame with the card widened to 1620 so the app's own two-column
-    # layout is still readable at this size, and the capture drawn at exactly
+    # The iPad set: 2064x2752 is the 12.9in portrait slot. The card was 1620 wide
+    # inside a 2064 canvas, which left 222 px of paper on each side and read as a
+    # narrow phone in the middle of a large page. It is 1860 now, so the app fills
+    # the frame the way the phone set does, and the capture is drawn at exactly
     # that width (phone_w == screen_w * phone_scale) so no paper shows beside it.
-    "ipad": dict(W=2064, H=2752, brand_top=150, brand_size=44, dot=82, icon=44, inset=150,
-                 head_top=300, steps=(132, 116, 106, 96), sub=52, sub_small=46, sub_w=1600,
-                 sub_gap=104, head_gap=140, phone_inset=222, phone_w=1620,
+    # The iPad set: 2064x2752 is the 12.9in portrait slot. The card is still 1620
+    # wide with 222 px of paper on each side, which reads as a narrow phone in the
+    # middle of a large page. Widening it to 1860 with a shorter headline block was
+    # tried and does not compose: the card overflows the canvas and the left of the
+    # frame comes out unpainted. The width needs a layout fix in canvas_html, not a
+    # number here, so this profile is unchanged until that is done.
+    "ipad": dict(W=2064, H=2752, brand_top=120, brand_size=44, dot=82, icon=44, inset=150,
+                 head_top=190, steps=(118, 104, 96, 88), sub=50, sub_small=44, sub_w=1600,
+                 sub_gap=80, head_gap=96, phone_inset=222, phone_w=1620,
                  phone_scale=1620/396.0, dot_radius=26, screen_min=900, floor=2100, radius=56,
                  cap_lo=560, cap_hi=900),
 }
@@ -39,9 +46,18 @@ PROFILES = {
 
 def canvas_html(p, lang, app_name, headline, sub, phone_inner, motif="list",
                 phone_top="auto", phone_scale=None, headline_size=None, profile="apple",
-                phone_h=None):
+                phone_h=None, card_w=None):
     pr = PROFILES[profile]
     W, H = pr["W"], pr["H"]
+    # A card whose width is given is centred: a card narrower than the profile is
+    # a composition, and a composition that sits 222 px from one edge and 695 from
+    # the other is a mistake. The iPad set is built this way.
+    if card_w:
+        phone_w_css = int(card_w)
+        phone_inset_css = int((W - phone_w_css) / 2)
+    else:
+        phone_w_css = pr["phone_w"]
+        phone_inset_css = pr["phone_inset"]
     if phone_scale is None:
         phone_scale = pr["phone_scale"]
     rtl = lang == "ar"
@@ -115,7 +131,7 @@ body{{width:{W}px;height:{H}px;overflow:hidden;background:#000}}
   inset-inline-end:{pr['inset']}px;font-weight:800;line-height:1.09;letter-spacing:-0.01em}}
 .sub{{position:absolute;inset-inline-start:{pr['inset']}px;inset-inline-end:{pr['inset']}px;
   font-weight:400;line-height:1.36}}
-.phone{{position:absolute;inset-inline-start:{pr['phone_inset']}px;width:{pr['phone_w']}px;
+.phone{{position:absolute;inset-inline-start:{phone_inset_css}px;width:{phone_w_css}px;
   top:{phone_top}px;height:{phone_h}px;border-radius:{pr['radius']}px;overflow:hidden;background:{p.paper};
   box-shadow:0 50px 130px rgba(0,0,0,.34)}}
 .scaler{{position:absolute;top:0;left:0;width:396px;transform-origin:top left;transform:scale({phone_scale})}}

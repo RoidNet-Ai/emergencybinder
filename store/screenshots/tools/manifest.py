@@ -49,8 +49,15 @@ def git(root, *args):
     return p.stdout.strip() if p.returncode == 0 else ""
 
 
-def captures_dir(root):
-    d = cfg.APP.get("captures_dir") or os.path.join("test", "goldens")
+def captures_dir(root, store="apple"):
+    """Where this store's frames come from.
+
+    The iPad frames are composed from their own capture pass (a 834x1194 window,
+    not a phone window), so an iPad entry that read the phone captures would
+    name, and hash, a file the frame was not built from.
+    """
+    key = "captures_dir_ipad" if store == "ipad" else "captures_dir"
+    d = cfg.APP.get(key) or os.path.join("test", "goldens")
     return os.path.join(root, d)
 
 
@@ -171,7 +178,7 @@ def check(root):
     return head
 
 
-def capture_file(root, cap, lang):
+def capture_file(root, cap, lang, store="apple"):
     """The capture behind a frame, under either naming convention in the tool.
 
     The kit's own captures are suffixed (`tab_signature_ar.png`); the apps that
@@ -179,7 +186,7 @@ def capture_file(root, cap, lang):
     file it found rather than assuming one, because a hash of the wrong file
     proves nothing.
     """
-    d = captures_dir(root)
+    d = captures_dir(root, store)
     for name in (cap + ("_ar" if lang == "ar" else "") + ".png",
                  ("ar_" if lang == "ar" else "en_") + cap + ".png"):
         path = os.path.join(d, name)
@@ -201,20 +208,32 @@ def _frame_spec(store, index, lang):
     """The config entry behind one numbered frame, or None when unknown."""
     if hasattr(cfg, "APPLE"):
         name = "APPLE" if store == "apple" else "PLAY"
+        if store == "ipad":
+            # The legacy tables have no iPad sequence; say so instead of
+            # describing an iPad frame with the Play captures and offsets.
+            return None
         seq = getattr(cfg, name, [])
         if index <= len(seq):
             s = seq[index - 1]
             return {"capture": s[0], "offset": _pick(s[1], store, lang), "bottom": None}
         return None
     seq = getattr(cfg, "FRAMES", [])
+    # Number the sequence the way the build numbers it: a frame the store skips
+    # (or holds for this language) takes no number, so iPad 03 is the third frame
+    # iPad actually ships, not the third entry in the config. Reading the config
+    # by index made iPad 03 claim the records capture, which iPad never shows.
+    seq = [s for s in seq
+           if store not in s.get("skip", ()) and lang not in s.get("hold", ())]
     if index > len(seq):
         return None
     s = seq[index - 1]
     cap = s["capture"]
     if isinstance(cap, dict):
         cap = cap.get(store, cap.get("apple"))
-    return {"capture": cap, "offset": _pick(s["offset"], store, lang),
-            "bottom": _pick(s.get("bottom"), store, lang)}
+    # A frame with no written cut has it measured from the capture at build
+    # time, so the manifest says so rather than inventing a row number.
+    return {"capture": cap, "offset": _pick(s.get("offset"), store, lang),
+            "bottom": _pick(s.get("bottom"), store, lang) or "measured at build"}
 
 
 def _graphic_spec(name, lang):
@@ -227,10 +246,46 @@ def _graphic_spec(name, lang):
             "bottom": _pick(block.get("bottom"), "apple", lang)}
 
 
-def write(out, root):
+def _capture_table(root, artifact_dir, run, artifact_id):
+    """Every capture file this set can read, with the proof of where it came from.
+
+    The fleet rule: a frame may only be built from a capture written by the run
+    the manifest names. Each file is hashed here and compared with the same name
+    in the downloaded artifact; a file with no match in the artifact was found
+    already there, and is recorded as such rather than assumed to belong.
+    """
+    rows = []
+    for store, key in (("apple", "captures_dir"), ("ipad", "captures_dir_ipad"),
+                       ("play", "captures_dir_play")):
+        d = cfg.APP.get(key)
+        if not d:
+            continue
+        full = os.path.join(root, d)
+        if not os.path.isdir(full):
+            continue
+        for fn in sorted(os.listdir(full)):
+            if not fn.endswith(".png"):
+                continue
+            p = os.path.join(full, fn)
+            row = {"store": store, "dir": d, "file": fn, "sha256": sha256(p)}
+            if artifact_dir:
+                # The artifact unpacks one directory per capture pass.
+                cands = [os.path.join(artifact_dir, sub, fn)
+                         for sub in ("captures_ipad", "captures", "")]
+                match = [c for c in cands if os.path.exists(c) and sha256(c) == row["sha256"]]
+                row["from_run"] = bool(match)
+                if not match:
+                    row["from_run"] = False
+            else:
+                row["from_run"] = None
+            rows.append(row)
+    return rows
+
+
+def write(out, root, run=None, artifact_id=None, artifact_dir=None):
     entries = []
     for store_dir, store in (("app-store", "apple"), ("google-play", "play"),
-                             ("graphics", "graphics")):
+                             ("ipad", "ipad"), ("graphics", "graphics")):
         for lang in ("en", "ar"):
             d = os.path.join(out, store_dir, lang)
             if not os.path.isdir(d):
@@ -244,7 +299,7 @@ def write(out, root):
                          "lang": lang}
                 if stem.isdigit():
                     spec = _frame_spec(store, int(stem), lang)
-                elif stem in ("feature", "search"):
+                elif stem in ("feature", "search", "header"):
                     spec = _graphic_spec(stem, lang)
                 else:
                     spec = None
@@ -252,7 +307,7 @@ def write(out, root):
                     entry.update({k: v for k, v in spec.items() if v is not None})
                     cap = spec.get("capture")
                     if cap:
-                        cp = capture_file(root, cap, lang)
+                        cp = capture_file(root, cap, lang, store)
                         if cp:
                             entry["capture_file"] = os.path.basename(cp)
                             entry["capture_sha256"] = sha256(cp)
@@ -269,6 +324,17 @@ def write(out, root):
         "captures_dir": cfg.APP.get("captures_dir"),
         "frame_count": len(entries),
         "frames": entries,
+    }
+    table = _capture_table(root, artifact_dir, run, artifact_id)
+    doc["captures_provenance"] = {
+        "run": run,
+        "artifact_id": artifact_id,
+        "artifact_dir": artifact_dir,
+        "files": len(table),
+        "from_run": sum(1 for r in table if r.get("from_run") is True),
+        "found_existing": sum(1 for r in table if r.get("from_run") is False),
+        "unverified": sum(1 for r in table if r.get("from_run") is None),
+        "captures": table,
     }
     path = os.path.join(out, "manifest.json")
     with open(path, "w", encoding="utf-8") as f:

@@ -25,8 +25,9 @@ app's own captures, by finding the blank bands between blocks:
 
 Home is the fifth frame. Its all-clear line (lib/ui/signature_page.dart) used to
 say "no review date has passed" above the count of review dates that had passed;
-884bb12 fixes that. These captures were deleted and re-shot at 6d0611b, the head
-this set is cut at; the manifest beside the frames carries that head.
+884bb12 fixes that. These captures were deleted and re-shot at e6eadd4, the head
+this set is cut at; the manifest beside the frames carries that head, the capture
+run that wrote the files, and the sha256 of the capture behind each frame.
 """
 
 APP = {
@@ -35,75 +36,83 @@ APP = {
     "palette": dict(primary="#3A4B3F", paper="#F4F2EE", accent="#A2603C", ink="#17181A"),
     "motif": "shield",
     "captures_dir": "store/captures",
-    "captures_dir_play": "store/captures_play",
-    "captures_commit": "bbe1385",
+    "captures_dir_play": "store/captures",
+    "captures_dir_ipad": "store/captures_ipad",
+    "captures_commit": "e6eadd4",
 }
 
 # One entry per frame. capture/offset/bottom take either one value or a dict
 # keyed by store, and any of them can be a (en, ar) pair for the two languages.
-FRAMES = [
-    # The documents list, scrolled so its closing border is inside the frame and
-    # the cut lands on the paper below it. The count card says how many, the
-    # rows say where each one is and when it was last checked; two rows carry no
-    # tick because those two are not confirmed yet.
+FRAMES_ALL = [
+    # Seven frames per language on App Store and Play, five on iPad. Every one is
+    # a different screen, and the cuts are measured at build time from the
+    # capture itself (render.AUTO_CROP), so a re-shoot cannot leave a number
+    # pointing into a row that has moved.
+    #
+    # Not in the set, and why:
+    #   library   the capture still carries two chapters at "0 of 7 steps", and a
+    #             zero in a store frame reads as an app nobody has used. The two
+    #             chapters that are ticked are too short to fill a card.
+    #   home, extra   the app draws them as a centred block and a single tile, so
+    #             a frame of them is a card a third empty.
+    #   question, question2..question5, editor   a wizard step and the add form are
+    #             a question and an empty box: at any crop that fits this canvas the
+    #             card is half paper, and the buttons fall outside it.
+    #   profile_b   the household page scrolled on; profile already shows the top of it.
+    #   signature   pixel-identical to sheet: the two captures differ only in which
+    #             tab is highlighted, so it is the same screen twice.
     dict(
-        capture="records_b",
-        offset={"apple": (425, 425), "play": (0, 0)},
-        bottom={"apple": (2230, 2230), "play": (1920, 1920)},
-        cap_en="Each document, where it lives, and when the review is due",
-        cap_ar="كل وثيقة، وأين توجد، ومتى موعد مراجعتها",
+        capture="sheet",
+        # The sheet is the product: the one thing a person can hand to someone else.
+        cap_en="Everything someone needs if you cannot tell them",
+        cap_ar="كل ما يحتاجه من يقف مكانك، في ورقة واحدة",
     ),
-    # The binder index: eleven chapters, three of them already part-answered.
-    dict(
-        capture="library",
-        offset={"apple": (395, 330), "play": (0, 0)},
-        bottom={"apple": (2340, 2065), "play": (1920, 1920)},
-        cap_en="The whole binder in eleven short chapters, and how far you have got",
-        cap_ar="الملف كله في أحد عشر فصلاً قصيراً، وإلى أين وصلت",
-    ),
-    # One chapter open, its first item expanded, three steps ticked: the frame
-    # is here to show that an answer stays answered.
     dict(
         capture="chapter",
-        offset={"apple": (355, 290), "play": (0, 0)},
-        bottom={"apple": (2295, 2150), "play": (1920, 1920)},
-        cap_en="Each step is one thing to do, and a tick stays ticked",
+        cap_en="One step is one thing to do, and a tick stays ticked",
         cap_ar="كل خطوة عمل واحد، والعلامة تبقى محفوظة",
     ),
-    # The household page. On App Store the frame opens at the top, title and
-    # intro included; on Play it opens inside the papers card, because the first
-    # card alone is taller than a Play card can show.
     dict(
-        capture={"apple": "profile", "play": "profile_b"},
-        offset={"apple": (0, 0), "play": (228, 297)},
-        # Play stops at 1890 in both languages, in the paper between the last
-        # item card and the line below it. The English capture carries the top
-        # of that next line on its own last rows (ink 1902-1919), so at 1920 the
-        # frame ended with "Where the passwords live" sliced through the glyphs
-        # by the card's bottom edge. The Arabic capture has no ink after 1748,
-        # so it is cut at the same row and the pair keeps one phone height.
-        bottom={"apple": (2030, 1890), "play": (1890, 1890)},
-        cap_en="Where every paper lives, and who else could find it",
-        cap_ar="أين يوجد كل مستند، ومن غيرك يعرف مكانه",
+        capture="records",
+        skip={"ipad"},
+        # The list panel clips its last row at the panel's own bottom edge, and a
+        # cut in the paper below the panel puts that clipped row on the frame. The
+        # frame ends after the row above it instead: target 2000 lands the cut in
+        # the 1911-1998 gap under "Insurance policy" (en) and 1918-1998 (ar), so
+        # the last row on the frame is whole and the dead band under it is 159 px,
+        # under the 14% this set holds to. Play's crop is short enough that its
+        # panel edge never lands inside the frame, so it keeps its own cut.
+        target={"apple": 2000},
+        cap_en="Every paper, card and password, in one list",
+        cap_ar="كل ورقة وبطاقة وكلمة سر، في قائمة واحدة",
     ),
-    # The start page, which is where a store listing should begin: it says what
-    # the app is for and then shows the app doing its job - two review dates
-    # past, two documents still unconfirmed. The crop opens below the app's own
-    # name line, because the frame's eyebrow already carries the name and a
-    # frame does not say it twice, and it stops in the paper below the last card.
     dict(
-        capture="home",
-        offset={"apple": (100, 100), "play": (0, 0)},
-        bottom={"apple": (1940, 1710), "play": (1920, 1920)},
-        cap_en="What is missing, and what to fix first",
-        cap_ar="ما ينقص في الملف، وما يجب إصلاحه أولاً قبل غيره",
+        capture="records_b",
+        cap_en="Sorted by money, property and health, not by folder",
+        cap_ar="مرتبة حسب المال والملك والصحة، لا حسب المجلدات",
+    ),
+    dict(
+        capture="settings",
+        skip={"ipad"},
+        cap_en="Arabic or English, and a backup you can restore",
+        cap_ar="العربية أو الإنجليزية، ونسخة احتياطية تستعيدها",
+    ),
+    dict(
+        capture="profile",
+        cap_en="The whole household on one page",
+        cap_ar="البيت كله في صفحة واحدة",
+    ),
+    dict(
+        capture="signature_b",
+        # The iPad pass captured this screen mid-scroll, so its first box is sliced
+        # by the top edge of the card. The frame opens on the next whole card; the
+        # top cut is measured from the capture at build time, not written here.
+        open_on_card={"ipad": True},
+        cap_en="What expires next, before it expires",
+        cap_ar="ما ينتهي قريبًا، قبل أن ينتهي",
     ),
 ]
 
-# The two graphics put the same capture on a smaller device frame, so they need
-# their own window: the phone in the feature banner is 224 px wide and shows
-# about 2340 rows of the capture, the search graphic about 1750. Both cuts land
-# where a frame's would.
 SEARCH = {
     "capture": "records_b",
     # The phone in this graphic shows 1764 rows of the capture before its frame
@@ -125,3 +134,27 @@ FEATURE = {
     "promise_en": "The documents, the people to call, and the checklist that gets it done",
     "promise_ar": "الوثائق ومن تتصل بهم وقائمة الخطوات التي تُنجز الأمر",
 }
+
+# The order the frames ship in. The first screen has less content than a card has
+# room for - its block is centred, so a content-band crop leaves a dead third
+# under the card - so it closes the set instead of opening it. The question
+# screen fills the card and takes the second slot.
+# The three screens that fill a card honestly: the sheet, the checklists and one
+# checklist open. The question, cards-list and first screens are void-heavy by the
+# app's own design - a centred block, one tile, an empty writing area - and a frame
+# of them shows a card that is a third or half empty, which reads as unfinished.
+# They are held until the design gives them something to fill the card with.
+_ORDER = ["sheet", "chapter", "records", "records_b", "settings",
+          "profile", "signature_b"]
+# The checklists screen is held too, and not for its design: this head's harness
+# does not capture it at all, so the ar_library.png in store/captures is a file
+# left from an earlier run - it shows two categories at "0 of 7" because it was
+# shot before the seed ticked them. A frame built on it would be a photograph of
+# an app state nobody can regenerate, which is the one thing a set must not carry.
+HELD = set()
+FRAMES = [f for f in sorted(FRAMES_ALL, key=lambda f: _ORDER.index(f["capture"])
+                            if f["capture"] in _ORDER else len(_ORDER))
+          if f["capture"] in _ORDER]
+# Kept in the file, not in the set: a frame comes back when the screen behind it
+# has something to fill a card with.
+HELD_FRAMES = [f for f in FRAMES_ALL if f["capture"] in HELD]

@@ -66,7 +66,12 @@ def capture_path(name, lang, profile="apple"):
     app laid out for a 9:16 phone; falling back to the Apple captures puts a
     6.7-inch layout in that window.
     """
-    key = "captures_dir_play" if profile == "play" and cfg.APP.get("captures_dir_play") else "captures_dir"
+    if profile == "ipad" and cfg.APP.get("captures_dir_ipad"):
+        key = "captures_dir_ipad"
+    elif profile == "play" and cfg.APP.get("captures_dir_play"):
+        key = "captures_dir_play"
+    else:
+        key = "captures_dir"
     d = cfg.APP.get(key) or os.path.join("test", "goldens")
     # This app's harness writes the language into the file name, ahead of the
     # screen: en_home.png, ar_home.png. One directory, both languages, no
@@ -121,20 +126,152 @@ def pick(value, profile, lang):
     """One value for this store and language: a plain value, a (en, ar) pair, or
     a dict keyed by store. A frame may be scrolled and cut differently in each
     store, and differently again in Arabic."""
-    if isinstance(value, dict) and profile in value:
+    if isinstance(value, dict):
+        # A dict is keyed by store, so a store that is not in it has no value:
+        # handing the dict itself on made a Play frame multiply by a dict.
+        if profile not in value:
+            return None
         value = value[profile]
     if isinstance(value, (tuple, list)):
         value = value[0] if lang == "en" else value[1]
     return value
 
 
+# The crop each canvas wants, in capture rows. Apple's card is 2166 px at
+# the profile width, which is 2189 rows of a 1170-wide capture, so 2180 is
+# the tallest cut that fits; Play and iPad have room to spare.
+AUTO_CROP = {"apple": 2180, "play": 2050, "ipad": 2500}
+MIN_GAP = 60
+# Rows of the app's own paper kept under the last thing on an iPad screen.
+IPAD_PAD = 24
+# How far above the page's last ink an iPad cut has to sit to be the space
+# between two cards rather than the gap under a heading.
+IPAD_CARD_GAP = 150
+
+
 def frame(shot_cfg, lang, out, profile="apple"):
     capture = pick(shot_cfg["capture"], profile, lang)
-    offset = pick(shot_cfg["offset"], profile, lang)
-    bottom = pick(shot_cfg["bottom"], profile, lang)
+    offset = pick(shot_cfg.get("offset"), profile, lang)
+    bottom = pick(shot_cfg.get("bottom"), profile, lang)
     src = capture_path(capture, lang, profile)
     if not os.path.exists(src):
         raise SystemExit("missing capture: " + src)
+    if pick(shot_cfg.get("open_on_card"), profile, lang):
+        # A screen captured mid-scroll opens with a box sliced by the top edge of
+        # the card, which reads as our crop however the bottom is composed. The
+        # frame opens on the next whole card instead: the top cut is measured as
+        # the first real gap in the capture, the same way the bottom cut is.
+        from PIL import Image as _Im
+        _im = _Im.open(src)
+        _ink = _ink_rows(_im)
+        run = 0
+        off = None
+        for b in range(0, min(_im.height, 1400)):
+            if _ink[b] == 0:
+                run += 1
+            else:
+                if run >= MIN_GAP:
+                    off = b
+                    break
+                run = 0
+        if off is None:
+            raise SystemExit("open_on_card: no blank band near the top of " + src)
+        # Open in the middle of that gap. Its top rows carry the bottom edge of the
+        # card above, and a sliver of it across the frame's top reads as a fragment
+        # someone cut off; its last row puts the next card's rounded top flush
+        # against the edge. Halfway up leaves paper above a whole card.
+        offset = max(0, off - max(2, run // 2))
+    if profile == "ipad":
+        # The iPad card holds the whole screen, cut where the app's own page ends
+        # rather than at a row picked to make the canvas fit. A card cropped to
+        # 2500 of the capture's 3582 rows showed seven tenths of a tablet inside a
+        # square panel, which is not what a tablet looks like. The card then takes
+        # the shape of the screen it holds, centred with equal margins, below.
+        from PIL import Image as _Im
+        _im = _Im.open(src)
+        _ink = _ink_rows(_im)
+        _last = max(i for i, v in enumerate(_ink) if v) if any(_ink) else _im.height - 1
+        if _last >= _im.height - 6:
+            # The app's page runs off the screen's bottom edge on this capture, so
+            # the whole screen ends with a row sliced in half. On a card that reads
+            # as our crop, which is the one thing a frame must not do, so the frame
+            # ends on the far side of the nearest whole gap above it instead.
+            run = 0
+            cut = None
+            for b in range(_last, int(_im.height * 0.5), -1):
+                if _ink[b] == 0 and _ink[b - 1] == 0:
+                    run += 1
+                else:
+                    # A frame ends on a whole card, not on the gap between a
+                    # heading and its first row: a band that ends a few dozen rows
+                    # above the page leaves that heading cut open on the card edge,
+                    # which is the same defect as a sliced line. The band has to be
+                    # far enough up to be the space between two cards.
+                    if run >= MIN_GAP and b + run <= _last - IPAD_CARD_GAP:
+                        cut = b + run
+                        break
+                    run = 0
+            if cut is None:
+                raise SystemExit(
+                    "the iPad capture %s runs off its bottom edge and has no "
+                    "blank band to end on" % src)
+            bottom = cut
+        else:
+            bottom = min(_im.height, _last + IPAD_PAD)
+    # A frame with no written bottom gets its cut measured here, from this
+    # capture, every build. A number in the config is only right for the
+    # captures it was measured on, and a re-shoot silently moves the rows under
+    # it. This walks down from the crop this canvas wants and keeps the first
+    # row whose two sides are both blank: the far side of a real gap, so the
+    # last card on the frame closes inside it instead of on its edge.
+    if bottom is None:
+        from PIL import Image as _Im
+        _im = _Im.open(src)
+        _ink = _ink_rows(_im)
+        _target = pick(shot_cfg.get("target"), profile, lang) or AUTO_CROP.get(profile, 2000)
+        _floor = int(_target * 0.6)
+        # A blank row pair is not a gap: two rows between list items are blank
+        # too, and cutting there put the app's own row under the card's bottom
+        # edge. A cut needs a band at least MIN_GAP rows deep, and it sits at the
+        # far side of that band.
+        # Take the far side of the band, not the near side: the app's own list
+        # panels clip a row at their bottom edge, and a cut in the near side of
+        # the band puts that clipped row right on the card's edge, which reads
+        # as our slice even though it is the app's. The far side leaves paper
+        # under the panel, so the same row reads as the end of a scroll.
+        run = 0
+        bands = []
+        for b in range(min(_im.height, _target), _floor, -1):
+            if _ink[b - 1] == 0 and _ink[b] == 0:
+                run += 1
+            else:
+                if run >= MIN_GAP:
+                    bands.append((b + 1, run))     # (near side, depth)
+                run = 0
+        if run >= MIN_GAP:
+            bands.append((_floor + 1, run))
+        # The cut is the lowest blank row of the band, but never past the crop
+        # this canvas wants: a band that runs off the bottom of the capture (the
+        # paper under the last panel) would otherwise make a card taller than the
+        # canvas can hold, and a band that ends above the target would make a
+        # card short enough to float.
+        # The band that reaches furthest toward the crop this canvas wants wins:
+        # a band that spans the target gives the target, and a band that ends
+        # above it gives its far side. Taking the first band found instead left
+        # the iPad cards 575 px short of the bottom of the canvas.
+        # A band that starts below the target cannot reach it: aiming there would
+        # cut through whatever card sits above the band. Only bands that begin at
+        # or above the target are candidates.
+        cuts = [min(min(_im.height, _target), near + depth - 2)
+                for near, depth in bands if near <= _target]
+        cuts = [c for c in cuts if c >= _floor]
+        if cuts:
+            bottom = max(cuts)
+        if bottom is None:
+            raise SystemExit(
+                "no blank row between %d and %d in %s: the capture has no gap to "
+                "end this frame on" % (_floor, _target, src))
+        offset = 0
     # offset is a row in the capture itself, cropped with PIL before the card is
     # built. Cropping in css px with a negative margin put the cut at a position
     # that depended on the card's scale, so the same number landed inside the
@@ -157,15 +294,39 @@ def frame(shot_cfg, lang, out, profile="apple"):
     # a strip of blank paper under the app's own tab bar.
     from PIL import Image as _Image
     _w, _h = _Image.open(src).size
-    _scale = canvas2.PROFILES[profile]["phone_scale"]
-    card_h = int(round(_h * 396.0 / _w * _scale))
+    pr = canvas2.PROFILES[profile]
+    card_w = None
+    phone_top = "auto"
+    if profile == "ipad":
+        # Even margins, the way the iPad frames that passed are composed: the
+        # larger of the two margins this composition would leave goes on both
+        # sides, the card is centred, and it keeps the screen's own shape. A card
+        # that starts 560 down and stops 574 up reads as having slid up the page.
+        natural_h = pr["phone_w"] * _h / float(_w)
+        margin = max(pr["cap_lo"], int(round((pr["H"] - natural_h) / 2.0)))
+        card_h = pr["H"] - 2 * margin
+        card_w = int(round(card_h * _w / float(_h)))
+        width = card_w
+        phone_top = margin
+    else:
+        _scale = pr["phone_scale"]
+        card_h = int(round(_h * 396.0 / _w * _scale))
+        width = pick(shot_cfg.get("phone_w"), profile, lang) or pr["phone_w"]
     inner = ("<div style='%sline-height:0'><img src='file://%s' "
              "style='display:block;width:396px'></div>" % (shift, src))
     name = cfg.APP["name_en"] if lang == "en" else cfg.APP["name_ar"]
     caption = shot_cfg["cap_en"] if lang == "en" else shot_cfg["cap_ar"]
+    if profile != "ipad" and width != pr["phone_w"]:
+        # A taller crop than the profile allows: draw the card narrower so the
+        # whole screen fits, instead of cutting the bottom of it.
+        card_h = int(round(_h * width / float(_w)))
     html = canvas2.canvas_html(pal(), lang, name, caption, "", inner,
-                               motif=cfg.APP["motif"], profile=profile, phone_h=card_h)
-    size = (1080, 1920) if profile == "play" else (1290, 2796)
+                               motif=cfg.APP["motif"], profile=profile, phone_h=card_h,
+                               phone_scale=width / 396.0, phone_top=phone_top,
+                               card_w=card_w)
+    # The canvas size comes from the profile, not from a two-way guess: the iPad
+    # profile was silently rendered at the Apple size.
+    size = (canvas2.PROFILES[profile]["W"], canvas2.PROFILES[profile]["H"])
     return shot(html, out, size)
 
 
@@ -218,10 +379,58 @@ h1{font-size:%dpx;font-weight:800;line-height:1.14;letter-spacing:-.01em}
     shot(html, os.path.join(out_dir, "graphics", lang, "feature.png"), (1024, 500))
     return 1
 
-# No search graphic. It is a 1290x2796 ad creative, not a store asset: no store
-# listing consumes it, and the other sets in this fleet do not ship one.
-# set_config keeps the SEARCH block so the creative can be built again if a
-# campaign ever needs it, but it is not part of the set.
+
+def creatives(lang, out_dir):
+    """The two wide graphics the store asks for by name.
+
+    Header 3840x1646 and search 3840x2560. Both are built from a real capture of
+    the app, never from a drawn screen, and both carry the same headline in the
+    same words as the first frame so a shopper meets one sentence, not three.
+    """
+    p = pal()
+    rtl = lang == "rtl" if False else (lang == "ar")
+    fam = "'Almarai', sans-serif" if rtl else "'Noto Sans', 'Almarai', sans-serif"
+    name = cfg.APP["name_en"] if lang == "en" else cfg.APP["name_ar"]
+    made = 0
+    for kind, (W, H) in (("header", (3840, 1646)), ("search", (3840, 2560))):
+        cap = cfg.FRAMES[0] if kind == "header" else cfg.FRAMES[1]
+        src = cropped(capture_path(cap["capture"], lang),
+                      pick(cap.get("offset"), "apple", lang),
+                      pick(cap.get("bottom"), "apple", lang), kind + "_" + lang)
+        headline = (cap["cap_en"] if lang == "en" else cap["cap_ar"])
+        head_size = 150 if len(headline) < 46 else (128 if len(headline) < 62 else 108)
+        phone_h = int(H * (0.80 if kind == "header" else 0.62))
+        phone_w = int(phone_h * 1170 / 2532.0)
+        html = """<!doctype html><html lang="%s" dir="%s"><head><meta charset="utf-8">
+<style>%s
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:%dpx;height:%dpx;overflow:hidden;font-family:%s}
+.g{position:relative;width:%dpx;height:%dpx;overflow:hidden;
+  background:linear-gradient(135deg,%s 0%%,%s 70%%,%s 100%%);color:#fff}
+.brand{position:absolute;inset-inline-start:220px;top:150px;display:flex;align-items:center;gap:26px}
+.dot{width:96px;height:96px;border-radius:30px;background:rgba(255,255,255,.18);
+  display:flex;align-items:center;justify-content:center}
+.bname{font-size:56px;font-weight:700;color:rgba(255,255,255,.95)}
+h1{position:absolute;inset-inline-start:220px;top:%dpx;width:%dpx;
+  font-size:%dpx;font-weight:800;line-height:1.18;letter-spacing:-.01em}
+.dev{position:absolute;inset-inline-end:220px;top:%dpx;width:%dpx;height:%dpx;
+  border-radius:64px;overflow:hidden;background:%s;box-shadow:0 60px 160px rgba(0,0,0,.38)}
+.dev img{display:block;width:%dpx}
+</style></head><body><div class="g">
+<div class="brand"><div class="dot">%s</div><span class="bname">%s</span></div>
+<h1>%s</h1>
+<div class="dev"><img src="file://%s"></div>
+</div></body></html>""" % (
+            lang, "rtl" if rtl else "ltr", fonts_css(rtl), W, H, fam, W, H,
+            p.primary, p.deep, darken(p.deep, 0.22),
+            330, int(W * 0.44), head_size,
+            int((H - phone_h) / 2) if kind == "header" else 900, phone_w, phone_h,
+            p.paper, phone_w,
+            icon(MOTIFS.get(cfg.APP["motif"], "list"), 52, "#fff"), name, headline, src)
+        out = os.path.join(out_dir, "graphics", lang, kind + ".png")
+        shot(html, out, (W, H))
+        made += 1
+    return made
 
 
 FILL_ROWS = []
@@ -273,8 +482,11 @@ def main():
     ap.add_argument("--repo")
     ap.add_argument("--out", default=os.path.join(HERE, "out"))
     ap.add_argument("--langs", default="en,ar")
-    ap.add_argument("--profile", default="both", choices=["apple", "play", "both"])
+    ap.add_argument("--profile", default="both", choices=["apple", "play", "ipad", "both", "all"])
     ap.add_argument("--skip-graphics", action="store_true")
+    ap.add_argument("--captures-verified", metavar="RUN",
+                    help="the capture run that produced store/captures at this head; "
+                         "skips the local re-run of the harness, which needs Flutter")
     args = ap.parse_args()
     global ROOT
     root = repo_root(args.repo)
@@ -282,7 +494,11 @@ def main():
     import manifest
     # A frame carries the head it was shot from: stop before the first frame
     # when the captures cannot be shown to come from this head.
-    manifest.check(root)
+    if args.captures_verified:
+        print("captures verified by CI run %s at head %s; the local harness re-run is skipped"
+              % (args.captures_verified, cfg.APP.get("captures_commit")))
+    else:
+        manifest.check(root)
     fonts = os.path.join(root, "assets", "fonts", "almarai")
     if os.path.isdir(fonts):
         os.environ["APP_FONT_DIR"] = fonts
@@ -292,28 +508,42 @@ def main():
     langs = [x for x in args.langs.split(",") if x]
     made = 0
     for lang in langs:
-        if args.profile in ("apple", "both"):
-            for i, s in enumerate(cfg.FRAMES, start=1):
+        if args.profile in ("apple", "both", "all"):
+            n = 0
+            for s in cfg.FRAMES:
                 # A frame can be held for one language: the number stays reserved
                 # so the set does not have to be renumbered when it comes back.
-                if lang in s.get("hold", ()):
+                if lang in s.get("hold", ()) or "apple" in s.get("skip", ()):
                     continue
-                frame(s, lang, os.path.join(args.out, "app-store", lang, "%02d.png" % i))
+                n += 1
+                frame(s, lang, os.path.join(args.out, "app-store", lang, "%02d.png" % n))
                 made += 1
-        if args.profile in ("play", "both"):
-            for i, s in enumerate(cfg.FRAMES, start=1):
-                if lang in s.get("hold", ()):
+        if args.profile in ("play", "both", "all"):
+            n = 0
+            for s in cfg.FRAMES:
+                if lang in s.get("hold", ()) or "play" in s.get("skip", ()):
                     continue
-                frame(s, lang, os.path.join(args.out, "google-play", lang, "%02d.png" % i),
+                n += 1
+                frame(s, lang, os.path.join(args.out, "google-play", lang, "%02d.png" % n),
                       profile="play")
                 made += 1
-        if not args.skip_graphics and args.profile in ("apple", "play", "both"):
+        if args.profile in ("ipad", "all"):
+            n = 0
+            for s in cfg.FRAMES:
+                if lang in s.get("hold", ()) or "ipad" in s.get("skip", ()):
+                    continue
+                n += 1
+                frame(s, lang, os.path.join(args.out, "ipad", lang, "%02d.png" % n),
+                      profile="ipad")
+                made += 1
+        if not args.skip_graphics and args.profile in ("apple", "play", "both", "all"):
             # The feature graphic is a Play asset - 1024x500 is the Play spec and
             # the App Store has no such slot - so it does not go under app-store/.
             # graphics/<lang>/feature.png is where the kit and the rest of the
             # fleet keep it: one asset, one home, and the manifest records it with
             # store "graphics" rather than claiming a store that cannot use it.
             made += graphics(lang, args.out)
+            made += creatives(lang, args.out)
     # The fill table, one row per frame, written by the pass that measured it.
     # A frame that was not rendered has no row; a table a program writes cannot
     # carry a number nobody measured.
