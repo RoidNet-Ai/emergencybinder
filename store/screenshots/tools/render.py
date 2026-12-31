@@ -229,6 +229,11 @@ def frame(shot_cfg, lang, out, profile="apple"):
         _im = _Im.open(src)
         _ink = _ink_rows(_im)
         _target = pick(shot_cfg.get("target"), profile, lang) or AUTO_CROP.get(profile, 2000)
+        # The band depth is a proxy for "the card closes with enough paper that
+        # it does not read as cramped". A screen whose cards sit 30 rows apart
+        # has no 60-row band at all, so the frame declares the gap it measured
+        # and the full-size read decides whether it is enough.
+        _min_gap = pick(shot_cfg.get("min_gap"), profile, lang) or MIN_GAP
         _floor = int(_target * 0.6)
         # A blank row pair is not a gap: two rows between list items are blank
         # too, and cutting there put the app's own row under the card's bottom
@@ -245,10 +250,10 @@ def frame(shot_cfg, lang, out, profile="apple"):
             if _ink[b - 1] == 0 and _ink[b] == 0:
                 run += 1
             else:
-                if run >= MIN_GAP:
+                if run >= _min_gap:
                     bands.append((b + 1, run))     # (near side, depth)
                 run = 0
-        if run >= MIN_GAP:
+        if run >= _min_gap:
             bands.append((_floor + 1, run))
         # The cut is the lowest blank row of the band, but never past the crop
         # this canvas wants: a band that runs off the bottom of the capture (the
