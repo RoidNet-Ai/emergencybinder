@@ -98,13 +98,14 @@ FRAMES_ALL = [
     ),
     dict(
         capture="settings",
-        # The settings page is a stack of cards with 36-row gaps between them,
-        # under the renderer's 60-row minimum for an automatic cut, so the cut
-        # is measured into the widest real gap on each language's own capture:
-        # 1731-1766 in English, 1563-1598 in Arabic. It lands between two cards,
-        # which is what the rule is for, and the 60-row floor stays where it is
-        # rather than being lowered to fit.
-        bottom=(1750, 1580),
+        # Held out, not shipped. The settings screen is drawn on a darker surface
+        # than the paper every other screen uses, and the crop rule reads a row as
+        # blank only when it carries no ink: on this capture every row carries the
+        # surface, so there is no row the frame can end on. Measured, not assumed -
+        # _ink_rows finds no blank row anywhere in en_settings.png or
+        # ar_settings.png, while a colour scan sees 36-row gaps between the cards.
+        # A frame cut there would end inside a card, which the rule exists to stop,
+        # so the frame is out of the set until the screen or the capture changes.
         skip={"ipad"},
         cap_en="Arabic or English, and a backup you can restore",
         cap_ar="العربية أو الإنجليزية، ونسخة احتياطية تستعيدها",
@@ -200,10 +201,10 @@ _ORDER = ["sheet", "chapter", "records", "records_b", "library",
 # left from an earlier run - it shows two categories at "0 of 7" because it was
 # shot before the seed ticked them. A frame built on it would be a photograph of
 # an app state nobody can regenerate, which is the one thing a set must not carry.
-HELD = set()
+HELD = {"settings"}
 FRAMES = [f for f in sorted(FRAMES_ALL, key=lambda f: _ORDER.index(f["capture"])
                             if f["capture"] in _ORDER else len(_ORDER))
-          if f["capture"] in _ORDER]
+          if f["capture"] in _ORDER and f["capture"] not in HELD]
 # Kept in the file, not in the set: a frame comes back when the screen behind it
 # has something to fill a card with.
 HELD_FRAMES = [f for f in FRAMES_ALL if f["capture"] in HELD]

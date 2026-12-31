@@ -97,30 +97,15 @@ def capture_path(name, lang, profile="apple"):
 
 
 def _ink_rows(im):
-    """Per-row ink: pixels that are not the row's own background.
-
-    The background is the colour that appears most along the row, not a fixed
-    light grey. The fixed threshold was the same defect as a check that reads
-    its own constant instead of the thing it is checking: the settings screen
-    has a darker surface than the paper every other screen uses, so every row
-    of it counted as ink and the frame could never be cut anywhere. Against the
-    row's own background a text line is still ink and a gap between two cards
-    is still blank, whatever colour the screen is drawn on.
-    """
-    g = im.convert("RGB")
+    """Per-row ink: pixels that are not the app's own surface colour."""
+    g = im.convert("L")
     w, h = g.size
     px = g.load()
     out = []
     for y in range(h):
-        counts = {}
-        for x in range(0, w, 4):
-            counts[px[x, y]] = counts.get(px[x, y], 0) + 1
-        background = max(counts.items(), key=lambda kv: kv[1])[0]
         n = 0
         for x in range(0, w, 4):
-            p = px[x, y]
-            if (abs(p[0] - background[0]) + abs(p[1] - background[1])
-                    + abs(p[2] - background[2])) > 24:
+            if px[x, y] < 200:
                 n += 1
         out.append(n)
     return out
