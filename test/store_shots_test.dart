@@ -107,6 +107,16 @@ const _tasks = <String, bool>{
   'c2t1': true,
   'd1t1': true,
   'd1t2': true,
+  // Every later chapter too, one step each: the library frame lists them all,
+  // and a chapter nobody has started reads "0 of 7" beside the ones in
+  // progress. One ticked step per chapter is the smallest honest seed.
+  'e1t1': true,
+  'mp1-1': true,
+  'f1-1': true,
+  'nt1-1': true,
+  'oth1s1': true,
+  'aft1s1': true,
+  'dr1s1': true,
 };
 
 const _profileEn = <String, String>{
@@ -301,6 +311,38 @@ void main() {
               reason: 'the frame ${file.path} is empty');
           image.dispose();
         });
+        // Tree evidence beside the frame, written only after the PNG above
+        // was rewritten by this same run. The PNG is always overwritten -
+        // never skipped because a file already exists - so a stale capture
+        // can never sit beside fresh evidence claiming it is current.
+        final texts = <String>{};
+        var root = '';
+        var errorWidget = false;
+        void walk(Element element) {
+          final type = element.widget.runtimeType.toString();
+          if (root.isEmpty &&
+              (type == 'RoidApp' || type == 'AppScope' || type == 'MaterialApp')) {
+            root = type;
+          }
+          if (type == 'ErrorWidget') errorWidget = true;
+          final widget = element.widget;
+          String? text;
+          if (widget is Text) text = widget.data;
+          if (widget is RichText) text = widget.text.toPlainText();
+          final clean = text?.replaceAll(RegExp(r'\s+'), ' ').trim();
+          if (clean != null && clean.isNotEmpty) texts.add(clean);
+          element.visitChildren(walk);
+        }
+
+        key.currentContext!.visitChildElements(walk);
+        File('${captureDir()}/tree-${lang}_$name.txt').writeAsStringSync([
+          'frame: ${lang}_$name.png',
+          'root: $root',
+          'route: /$name',
+          'error-widget: ${errorWidget ? 'present' : 'absent'}',
+          for (final text in texts.take(80)) 'text: $text',
+          '',
+        ].join('\n'));
       }
 
       Future<void> pumpPage(Widget page) async {
@@ -345,6 +387,37 @@ void main() {
       await tester.pump(const Duration(milliseconds: 400));
       drain();
       await shot('question');
+
+      // Steps two to five as their own frames: ten different real screens per
+      // language cannot come from the first question alone. Each step is
+      // filled before it is shot, so no frame is a blank form; the two call
+      // boxes carry names only, never a phone number as text on a store
+      // frame.
+      final wizardAnswers = arabic
+          ? const <List<String>>[
+              ['زوجتي', 'أخي'],
+              ['ضغط، حبة صباحًا. حساسية من البنسلين.'],
+              ['ملف أزرق في المكتب، الدور الثاني.'],
+              ['أخي عنده نسخة من المفاتيح والأوراق.'],
+            ]
+          : const <List<String>>[
+              ['My wife', 'My brother'],
+              ['Blood pressure, one tablet in the morning. Allergy to penicillin.'],
+              ['Blue folder in the study, second shelf.'],
+              ['My brother has a copy of the keys and the papers.'],
+            ];
+      for (var step = 2; step <= 5; step++) {
+        await tester.tap(find.byType(FilledButton).first);
+        await tester.pump(const Duration(milliseconds: 400));
+        drain();
+        final fields = find.byType(TextField);
+        for (var i = 0; i < wizardAnswers[step - 2].length; i++) {
+          await tester.enterText(fields.at(i), wizardAnswers[step - 2][i]);
+        }
+        await tester.pump(const Duration(milliseconds: 300));
+        drain();
+        await shot('question$step');
+      }
       await tester.pumpWidget(const SizedBox.shrink());
       await tester.pump();
       await tester.pumpWidget(
