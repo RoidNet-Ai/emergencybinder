@@ -3,8 +3,8 @@
 # The script lives in the kit, not in this repo: an app has no scripts/art_manifest.py.
 # A line that no longer matches is a graphic that changed without the manifest,
 # which is how a stale count or a stale screenshot reaches a store page.
-.github/store-icons/icon-1024.png	042a316b7f8db56699d547b52f1edcb4f8d83529e30d571eb9704fd2120fa452
-.github/store-icons/icon-512.png	41aae04e847ec0740369b9ad79045df9b61c8cb7fa74fb456c12a438f3be855b
+.github/store-icons/icon-1024.png	bfe40ca99e2f26008627314ba439eceb061b69324189c0d3bab7b9520efc9618
+.github/store-icons/icon-512.png	048118e3baeced3326f0cd202d0417696996705fb7b05a813415df3d015eb97d
 store/captures/ar_chapter.png	b76bab97c610a14d5026b1521493a2e4b5382a5d483814f7ea51faaaef0cd24a
 store/captures/ar_home.png	50a044e0747db3c38c542bd1f3cc593074b5277074a73405cb589fc8cddcd47d
 store/captures/ar_library.png	56973bb84381baddacd434570bf2aef22c02b3276e0842038c58bdae9ec757c2
@@ -41,6 +41,8 @@ store/captures_play/en_records.png	73634746256e89806d361f0015f013cde325d0f3d8d42
 store/captures_play/en_records_b.png	4aa5db4ad53b35a85b7d99b2955d94377a4af5ca2d9012fbb3dcc8105cb17135
 store/captures_play/en_settings.png	480a0824efb65dbdd8508a0c102ccfa1be92d93ae83e4d9c00767e5392759143
 store/captures_play/en_signature.png	df196e8b7048f529eb76119efc113bd522c979e2c11ae828bddf7dc128167914
+store/icon-1024.png	bfe40ca99e2f26008627314ba439eceb061b69324189c0d3bab7b9520efc9618
+store/icon-512.png	048118e3baeced3326f0cd202d0417696996705fb7b05a813415df3d015eb97d
 store/screenshots/app-store/ar/01.png	c7b415def27c6607ad519471cd5a527dc9bfb7478bf52ebfce1978f281c1a1b5
 store/screenshots/app-store/ar/02.png	812ff2e0c9d672d93abcf222dd5e23807860f2abfebe3f31e39ebe2ac1795f3d
 store/screenshots/app-store/ar/03.png	3588827690cb9b3f30016395dc5fd3b5ea6910e32f8975912b25b71df2767dab
