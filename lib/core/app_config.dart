@@ -17,7 +17,7 @@ class AppConfig {
 
   /// Support is a published address, not an invented one: it is the address on
   /// roidnet.com (read 2026-12-30).
-  static const String supportEmail = 'Info@roidnet.com';
+  static const String supportEmail = 'info@roidnet.com';
 
   /// In-app contact: a WhatsApp button only, and the number is never printed
   /// as text in the UI.
