@@ -101,8 +101,25 @@ FRAMES_ALL = [
     ),
     dict(
         capture="chapter",
-        offset=0,
-        bottom={"apple": (2063, 2100), "play": (2063, 2100), "ipad": (2900, 2900)},
+        # Play's canvas is shorter, so this frame starts lower: the same bottom
+        # still ends in the gap under the last card, and nothing is sliced.
+        offset={"apple": 0, "play": (335, 300), "ipad": 0},
+        # The card ends in the gap above the next row rather than through it: the
+        # cut lands on a blank band (2034-2063 in English, 2094-2153 in Arabic) so
+        # the last row on the card is complete and its border closes inside it.
+        # The card ends in the gap between two cards, below the whole row: the
+        # band under the row's text is inside the card, so cutting there left the
+        # row's own border outside the frame. 2238 in English, 2304 in Arabic, and
+        # the card is drawn a little narrower so the taller crop fits the canvas.
+        # The band under the row's text is inside its card, and the band under
+        # that is inside the next card: both cuts left a sliced card at the bottom.
+        # The crop ends in the gap under the last card on the screen, 2448 in
+        # English and 2437 in Arabic, with the card drawn narrower to fit.
+        # Play ends above the "clear progress" row: the ink runs there are 2298-2447
+        # in English and 2388-2436 in Arabic, so the cut is the blank row just
+        # before the last run and the last card on the frame is complete.
+        bottom={"apple": (2280, 2304), "play": (2297, 2387), "ipad": (2900, 2900)},
+        phone_w={"apple": 1000, "play": 754, "ipad": 1620},
         cap_en="One step is one thing to do, and a tick stays ticked",
         cap_ar="كل خطوة عمل واحد، والعلامة تبقى محفوظة",
     ),
