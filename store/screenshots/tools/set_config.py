@@ -94,12 +94,6 @@ FRAMES_ALL = [
     dict(
         capture="settings",
         skip={"ipad"},
-        # This screen's cards sit 30 to 35 rows apart - tighter than any other
-        # screen here - so the 60-row band the phone lists use does not exist on
-        # it. 30 is the measured gap, not a loosened rule: the frame is cut in the
-        # only gap it has, and it ships only if the full-size read shows the card
-        # closing on paper with a margin that reads as deliberate.
-        min_gap=30,
         cap_en="Arabic or English, and a backup you can restore",
         cap_ar="العربية أو الإنجليزية، ونسخة احتياطية تستعيدها",
     ),

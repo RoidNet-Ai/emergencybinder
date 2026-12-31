@@ -89,14 +89,23 @@ def capture_path(name, lang, profile="apple"):
 
 
 def _ink_rows(im):
-    """Per-row ink: pixels that are not the app's own surface colour."""
+    """Per-row ink, measured across the card's own width.
+
+    Not the full width: every card is drawn with a soft shadow, and the shadow
+    runs down the page between the cards, so a full-width count sees ink on every
+    row of a page whose cards are plainly separated by paper. The settings screen
+    has no fully blank row by that measure at all, which is how a working gap came
+    to look like a missing one. Sampling the middle of the card leaves the
+    shadowed edges out and measures the gap where the gap is.
+    """
     g = im.convert("L")
     w, h = g.size
     px = g.load()
+    x0, x1 = int(w * 0.20), int(w * 0.80)
     out = []
     for y in range(h):
         n = 0
-        for x in range(0, w, 4):
+        for x in range(x0, x1, 4):
             if px[x, y] < 200:
                 n += 1
         out.append(n)
