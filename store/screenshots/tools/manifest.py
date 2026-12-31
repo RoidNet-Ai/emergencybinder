@@ -49,8 +49,15 @@ def git(root, *args):
     return p.stdout.strip() if p.returncode == 0 else ""
 
 
-def captures_dir(root):
-    d = cfg.APP.get("captures_dir") or os.path.join("test", "goldens")
+def captures_dir(root, store="apple"):
+    """Where this store's frames come from.
+
+    The iPad frames are composed from their own capture pass (a 834x1194 window,
+    not a phone window), so an iPad entry that read the phone captures would
+    name, and hash, a file the frame was not built from.
+    """
+    key = "captures_dir_ipad" if store == "ipad" else "captures_dir"
+    d = cfg.APP.get(key) or os.path.join("test", "goldens")
     return os.path.join(root, d)
 
 
@@ -171,7 +178,7 @@ def check(root):
     return head
 
 
-def capture_file(root, cap, lang):
+def capture_file(root, cap, lang, store="apple"):
     """The capture behind a frame, under either naming convention in the tool.
 
     The kit's own captures are suffixed (`tab_signature_ar.png`); the apps that
@@ -179,7 +186,7 @@ def capture_file(root, cap, lang):
     file it found rather than assuming one, because a hash of the wrong file
     proves nothing.
     """
-    d = captures_dir(root)
+    d = captures_dir(root, store)
     for name in (cap + ("_ar" if lang == "ar" else "") + ".png",
                  ("ar_" if lang == "ar" else "en_") + cap + ".png"):
         path = os.path.join(d, name)
@@ -201,6 +208,10 @@ def _frame_spec(store, index, lang):
     """The config entry behind one numbered frame, or None when unknown."""
     if hasattr(cfg, "APPLE"):
         name = "APPLE" if store == "apple" else "PLAY"
+        if store == "ipad":
+            # The legacy tables have no iPad sequence; say so instead of
+            # describing an iPad frame with the Play captures and offsets.
+            return None
         seq = getattr(cfg, name, [])
         if index <= len(seq):
             s = seq[index - 1]
@@ -232,7 +243,7 @@ def _graphic_spec(name, lang):
 def write(out, root):
     entries = []
     for store_dir, store in (("app-store", "apple"), ("google-play", "play"),
-                             ("graphics", "graphics")):
+                             ("ipad", "ipad"), ("graphics", "graphics")):
         for lang in ("en", "ar"):
             d = os.path.join(out, store_dir, lang)
             if not os.path.isdir(d):
@@ -254,7 +265,7 @@ def write(out, root):
                     entry.update({k: v for k, v in spec.items() if v is not None})
                     cap = spec.get("capture")
                     if cap:
-                        cp = capture_file(root, cap, lang)
+                        cp = capture_file(root, cap, lang, store)
                         if cp:
                             entry["capture_file"] = os.path.basename(cp)
                             entry["capture_sha256"] = sha256(cp)
