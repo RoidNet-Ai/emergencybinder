@@ -213,8 +213,10 @@ def _frame_spec(store, index, lang):
     cap = s["capture"]
     if isinstance(cap, dict):
         cap = cap.get(store, cap.get("apple"))
-    return {"capture": cap, "offset": _pick(s["offset"], store, lang),
-            "bottom": _pick(s.get("bottom"), store, lang)}
+    # A frame with no written cut has it measured from the capture at build
+    # time, so the manifest says so rather than inventing a row number.
+    return {"capture": cap, "offset": _pick(s.get("offset"), store, lang),
+            "bottom": _pick(s.get("bottom"), store, lang) or "measured at build"}
 
 
 def _graphic_spec(name, lang):

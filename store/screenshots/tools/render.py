@@ -133,13 +133,50 @@ def pick(value, profile, lang):
     return value
 
 
+# The crop each canvas wants, in capture rows. Apple's card is 2166 px at
+# the profile width, which is 2189 rows of a 1170-wide capture, so 2180 is
+# the tallest cut that fits; Play and iPad have room to spare.
+AUTO_CROP = {"apple": 2180, "play": 2050, "ipad": 2500}
+MIN_GAP = 60
+
+
 def frame(shot_cfg, lang, out, profile="apple"):
     capture = pick(shot_cfg["capture"], profile, lang)
-    offset = pick(shot_cfg["offset"], profile, lang)
-    bottom = pick(shot_cfg["bottom"], profile, lang)
+    offset = pick(shot_cfg.get("offset"), profile, lang)
+    bottom = pick(shot_cfg.get("bottom"), profile, lang)
     src = capture_path(capture, lang, profile)
     if not os.path.exists(src):
         raise SystemExit("missing capture: " + src)
+    # A frame with no written bottom gets its cut measured here, from this
+    # capture, every build. A number in the config is only right for the
+    # captures it was measured on, and a re-shoot silently moves the rows under
+    # it. This walks down from the crop this canvas wants and keeps the first
+    # row whose two sides are both blank: the far side of a real gap, so the
+    # last card on the frame closes inside it instead of on its edge.
+    if bottom is None:
+        from PIL import Image as _Im
+        _im = _Im.open(src)
+        _ink = _ink_rows(_im)
+        _target = AUTO_CROP.get(profile, 2000)
+        _floor = int(_target * 0.6)
+        # A blank row pair is not a gap: two rows between list items are blank
+        # too, and cutting there put the app's own row under the card's bottom
+        # edge. A cut needs a band at least MIN_GAP rows deep, and it sits at the
+        # far side of that band.
+        run = 0
+        for b in range(min(_im.height, _target), _floor, -1):
+            if _ink[b - 1] == 0 and _ink[b] == 0:
+                run += 1
+            else:
+                if run >= MIN_GAP:
+                    bottom = b + 1
+                    break
+                run = 0
+        if bottom is None:
+            raise SystemExit(
+                "no blank row between %d and %d in %s: the capture has no gap to "
+                "end this frame on" % (_floor, _target, src))
+        offset = 0
     # offset is a row in the capture itself, cropped with PIL before the card is
     # built. Cropping in css px with a negative margin put the cut at a position
     # that depended on the card's scale, so the same number landed inside the
