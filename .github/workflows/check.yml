@@ -83,4 +83,5 @@ jobs:
       - name: Every capture it wrote came from this run
         run: |
           python3 store/screenshots/tools/capture_provenance.py --repo . \
-            --assert-fresh --started "$RUN_STARTED_AT"
+            --assert-fresh --started "$RUN_STARTED_AT" \
+            --dirs store/captures --prefix en_

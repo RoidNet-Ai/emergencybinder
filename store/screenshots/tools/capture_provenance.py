@@ -166,7 +166,7 @@ def stale_files(root, prov):
     return out
 
 
-def assert_fresh(root, started):
+def assert_fresh(root, started, dirs=None, prefix=None):
     """Every capture in the tree was written by the run that started at [started].
 
     A capture job that uploads an artifact can carry a file it did not write:
@@ -178,8 +178,15 @@ def assert_fresh(root, started):
     """
     since = datetime.datetime.fromisoformat(started)
     bad = []
-    for rel in captures_dirs(root):
+    scope = [d for d in (dirs or captures_dirs(root)) if d]
+    for rel in scope:
         for fn in _pngs(root, rel):
+            # A job that runs one pass writes one pass's files: the English
+            # phone captures and nothing else. Holding it to every capture in
+            # the tree would fail on files it was never meant to shoot, and a
+            # check that always fails is a check nobody reads.
+            if prefix and not fn.startswith(prefix):
+                continue
             p = os.path.join(root, rel, fn)
             mtime = datetime.datetime.fromtimestamp(
                 os.path.getmtime(p)).astimezone()
@@ -195,7 +202,8 @@ def assert_fresh(root, started):
         print("capture freshness: %d file(s) in the tree were not written by the "
               "run that started at %s" % (len(bad), started))
         return 1
-    total = sum(len(_pngs(root, rel)) for rel in captures_dirs(root))
+    total = sum(len([f for f in _pngs(root, rel) if not prefix or f.startswith(prefix)])
+                for rel in scope)
     if prov:
         print("capture freshness: %d capture(s), every one written after %s and "
               "matching the hashes run %s recorded" % (total, started, prov.get("run")))
@@ -239,6 +247,12 @@ def main(argv=None):
     ap.add_argument("--attempt", default="")
     ap.add_argument("--started", default="")
     ap.add_argument("--assert-fresh", action="store_true")
+    ap.add_argument("--dirs", default="",
+                    help="capture directories to hold to the clock, comma separated; "
+                         "default is every directory the set reads")
+    ap.add_argument("--prefix", default="",
+                    help="only capture files starting with this, for a job that runs "
+                         "one pass of the harness")
     ap.add_argument("--print", action="store_true")
     args = ap.parse_args(argv)
     root = os.path.abspath(args.repo)
@@ -253,7 +267,9 @@ def main(argv=None):
         if not args.started:
             sys.exit("--assert-fresh needs --started: the run's own start time is "
                      "the only clock a stale capture can be measured against")
-        return assert_fresh(root, args.started)
+        dirs = [d.strip() for d in args.dirs.split(",") if d.strip()]
+        return assert_fresh(root, args.started, dirs=dirs or None,
+                            prefix=args.prefix or None)
     if args.print or not (args.write or args.assert_fresh):
         commit, line = summary(root)
         print(line)
