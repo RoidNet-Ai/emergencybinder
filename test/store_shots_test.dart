@@ -27,6 +27,7 @@ import 'package:emergencybinder/core/theme.dart';
 import 'package:emergencybinder/data/store.dart';
 import 'package:emergencybinder/ui/library_page.dart';
 import 'package:emergencybinder/ui/records_page.dart';
+import 'package:emergencybinder/ui/settings_page.dart';
 import 'package:emergencybinder/ui/profile_page.dart';
 import 'package:emergencybinder/ui/record_editor.dart';
 import 'package:emergencybinder/ui/signature_page.dart';
@@ -493,6 +494,20 @@ void main() {
       await tester.pump(const Duration(milliseconds: 500));
       drain();
       await shot('records_b');
+
+      // The documents list as it opens, and the two pages that had a frame in
+      // the set but no shot here: the library, where the chapter counts are,
+      // and the settings page. Their captures in store/ were files from an
+      // older harness that nothing rewrote, and a frame whose capture has no
+      // producer cannot be shown to come from this head.
+      await pumpPage(const RecordsPage());
+      await shot('records');
+
+      await pumpPage(const LibraryPage());
+      await shot('library');
+
+      await pumpPage(const SettingsPage());
+      await shot('settings');
 
       await pumpPage(const ProfilePage());
       await tester.drag(find.byType(ListView).first, const Offset(0, -520));
