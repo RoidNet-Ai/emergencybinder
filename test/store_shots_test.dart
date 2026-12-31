@@ -28,6 +28,7 @@ import 'package:emergencybinder/data/store.dart';
 import 'package:emergencybinder/ui/library_page.dart';
 import 'package:emergencybinder/ui/records_page.dart';
 import 'package:emergencybinder/ui/profile_page.dart';
+import 'package:emergencybinder/ui/settings_page.dart';
 import 'package:emergencybinder/ui/record_editor.dart';
 import 'package:emergencybinder/ui/signature_page.dart';
 
@@ -488,6 +489,21 @@ void main() {
       // the screen. A frame of either needs a window that ends under a card, so
       // the page is scrolled and the whole page is kept: the card's closing
       // border and the paper below it are what the crop lands on.
+      // The three screens the set builds frames from that the nav no longer
+      // reaches: the shell's own bar has two tabs, so library, records and
+      // settings stopped being shot when it changed, and the six captures in the
+      // tree were left from the run before that. A frame built from a capture
+      // the harness cannot write is the defect the freshness check exists for,
+      // so each page is pumped and shot here, top first.
+      await pumpPage(const LibraryPage());
+      await shot('library');
+
+      await pumpPage(const SettingsPage());
+      await shot('settings');
+
+      await pumpPage(const RecordsPage());
+      await shot('records');
+
       await pumpPage(const RecordsPage());
       await tester.drag(find.byType(ListView).first, const Offset(0, -800));
       await tester.pump(const Duration(milliseconds: 500));
