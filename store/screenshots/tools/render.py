@@ -152,6 +152,10 @@ AUTO_CROP = {"apple": 2180, "play": 2050, "ipad": 2500}
 MIN_GAP = 60
 # Rows of the app's own paper kept under the last thing on an iPad screen.
 IPAD_PAD = 24
+# The gap between the bottom of an iPad card and the canvas edge, and the least
+# space between the caption's last line and the top of the card.
+IPAD_BOTTOM = 50
+IPAD_GAP = 40
 # How far above the page's last ink an iPad cut has to sit to be the space
 # between two cards rather than the gap under a heading.
 IPAD_CARD_GAP = 150
@@ -306,16 +310,31 @@ def frame(shot_cfg, lang, out, profile="apple"):
     card_w = None
     phone_top = "auto"
     if profile == "ipad":
-        # Even margins, the way the iPad frames that passed are composed: the
-        # larger of the two margins this composition would leave goes on both
-        # sides, the card is centred, and it keeps the screen's own shape. A card
-        # that starts 560 down and stops 574 up reads as having slid up the page.
-        natural_h = pr["phone_w"] * _h / float(_w)
-        margin = max(pr["cap_lo"], int(round((pr["H"] - natural_h) / 2.0)))
-        card_h = pr["H"] - 2 * margin
-        card_w = int(round(card_h * _w / float(_h)))
+        # Compose from the bottom, the way the iPad frames that pass are built:
+        # the card's width comes from the profile, its height from the shape of
+        # the screen it holds, and it ends a fixed margin above the canvas edge.
+        # Centring it by margins instead made the card as tall as the canvas and
+        # then as narrow as that height implied - 1140 px on a 2064 canvas - a
+        # phone-shaped sliver in the middle of a tablet page. card_fill could not
+        # find the 1620 px card edge and failed 18 of the 20 iPad frames here.
+        card_w = pr["phone_w"]
+        card_h = int(round(card_w * _h / float(_w)))
+        top = pr["H"] - IPAD_BOTTOM - card_h
+        # The card may not cover the caption. The space above it is what the
+        # caption's own wrapped line count leaves, measured from the same sizes
+        # canvas_html draws with. If the full width does not fit under that, the
+        # card narrows until it does: a card 100 px narrower is a smaller
+        # composition error than a card across the headline.
+        floor = canvas2.caption_bottom(
+            shot_cfg["cap_en"] if lang == "en" else shot_cfg["cap_ar"],
+            "ipad", lang) + IPAD_GAP
+        if top < floor:
+            room = pr["H"] - IPAD_BOTTOM - floor
+            card_w = int(room * _w / float(_h))
+            card_h = int(round(card_w * _h / float(_w)))
+            top = pr["H"] - IPAD_BOTTOM - card_h
         width = card_w
-        phone_top = margin
+        phone_top = top
     else:
         _scale = pr["phone_scale"]
         card_h = int(round(_h * 396.0 / _w * _scale))

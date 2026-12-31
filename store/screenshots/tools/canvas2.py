@@ -43,6 +43,45 @@ PROFILES = {
                  cap_lo=560, cap_hi=900),
 }
 
+def headline_size_for(headline, pr, rtl=False):
+    """The size the headline is drawn at, from its length. One definition, so a
+    caller measuring the caption and the canvas drawing it cannot disagree."""
+    hlen = max(len(headline) * (0.95 if rtl else 1.0), 12)
+    steps = pr["steps"]
+    if hlen > 56:
+        return steps[3]
+    if hlen > 44:
+        return steps[2]
+    if hlen > 34:
+        return steps[1]
+    return steps[0]
+
+
+def headline_lines(headline, size, width, rtl=False):
+    """How many lines the headline wraps to at this size.
+
+    An estimate from the average advance, not a measurement: the browser is the
+    one that really lays it out, and asking it would mean rendering the canvas
+    before its geometry is decided. The count decides one thing - whether the
+    card's top edge clears the caption - and it is deliberately pessimistic, so
+    a caption that is one line shorter than this thinks reads as one line too
+    tall and the card is placed lower.
+    """
+    per_line = max(8, int(width / (size * (0.50 if rtl else 0.52))))
+    lines = 0
+    for para in headline.split("\n"):
+        lines += max(1, -(-len(para) // per_line))
+    return lines
+
+
+def caption_bottom(headline, profile="apple", lang="en", headline_size=None):
+    """The y the caption's last line ends at, for composing a card under it."""
+    pr = PROFILES[profile]
+    size = headline_size if headline_size is not None else headline_size_for(
+        headline, pr, lang == "ar")
+    return pr["head_top"] + int(size * 1.09) * headline_lines(
+        headline, size, pr["sub_w"], lang == "ar")
+
 
 def canvas_html(p, lang, app_name, headline, sub, phone_inner, motif="list",
                 phone_top="auto", phone_scale=None, headline_size=None, profile="apple",
@@ -62,19 +101,7 @@ def canvas_html(p, lang, app_name, headline, sub, phone_inner, motif="list",
         phone_scale = pr["phone_scale"]
     rtl = lang == "ar"
     fam = "'Almarai', sans-serif" if rtl else "'Noto Sans', 'Almarai', sans-serif"
-    hlen = len(headline) * (0.95 if rtl else 1.0)
-    hlen = max(hlen, 12)
-    steps = pr["steps"]
-    if headline_size is not None:
-        size = headline_size
-    elif hlen > 56:
-        size = steps[3]
-    elif hlen > 44:
-        size = steps[2]
-    elif hlen > 34:
-        size = steps[1]
-    else:
-        size = steps[0]
+    size = headline_size if headline_size is not None else headline_size_for(headline, pr, rtl)
     sub_size = pr["sub"] if len(sub or "") < 78 else pr["sub_small"]
     nlines = headline.count("\n") + 1
     sub_top = pr["head_top"] + int(size * 1.09) * nlines + int(pr["inset"] * 0.42)

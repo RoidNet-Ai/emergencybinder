@@ -87,6 +87,16 @@ const List<String> notShipping = <String>[
   'store/captures/',
   'store/captures_play/',
   'store/captures_tablet/',
+  // This repo's tablet pass writes captures_ipad/, not captures_tablet/, and the
+  // canonical copy in RoidNet-Ai/roidnet-workflows lists only the latter. So
+  // every capture the iPad pass writes counted as a graphic a store uploads and
+  // had no line in store/art_manifest.txt: 30 files, which is the red the whole
+  // suite reported on the merged head, and it is the same race the note above
+  // describes - the harness rewrites every capture it takes, so a manifest that
+  // lists them is stale the moment it is written. The canonical file needs this
+  // line too; until it lands there, gate-38 reports this copy as drifted, which
+  // is a warning and not a red.
+  'store/captures_ipad/',
 ];
 
 /// Markers that mean a generator draws with fonts from the machine rather than
