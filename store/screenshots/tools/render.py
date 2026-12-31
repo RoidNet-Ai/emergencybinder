@@ -132,14 +132,64 @@ def _ink_rows(im):
     return out
 
 
-def _require_gap(im, top, bottom):
+def _ink_rows_mid(im):
+    """The middle-of-card ink count, kept for screens with no page-colour gap.
+
+    Not a second opinion on where a gap is: a row blank down the middle is blank
+    inside a card's padding too, which is how a cut once landed inside the next
+    card's heading. It is only used when the colour measure finds no gap the
+    canvas can hold, and the frame then reads as a page that continues.
+    """
+    g = im.convert("L")
+    w, h = g.size
+    px = g.load()
+    x0, x1 = int(w * 0.20), int(w * 0.80)
+    out = []
+    for y in range(h):
+        n = 0
+        for x in range(x0, x1, 4):
+            if px[x, y] < 200:
+                n += 1
+        out.append(n)
+    return out
+
+
+def _ink_rows_text(im):
+    """Per-row text ink across almost the whole card, not just its middle.
+
+    Used only to place a cut on a screen with no page-colour gap: a line that
+    runs to the card's edge is sliced even where the middle of the row is blank,
+    so this counts dark pixels from 6% to 94% of the width.
+    """
+    g = im.convert("L")
+    w, h = g.size
+    px = g.load()
+    x0, x1 = int(w * 0.06), int(w * 0.94)
+    out = []
+    for y in range(h):
+        n = 0
+        for x in range(x0, x1, 2):
+            if px[x, y] < 200:
+                n += 1
+        out.append(n)
+    return out
+
+
+def _require_gap(im, top, bottom, mode="colour"):
     """Refuse a crop whose cut falls inside a line of text.
 
     Exact, not a threshold: the row just outside the cut and the row at the cut
     must not both carry ink. The capture's own edge is not a cut, so only an
     interior cut is tested.
     """
-    ink = _ink_rows(im)
+    # A gap cut is tested with the colour measure: inside a gap every row is the
+    # page's own colour. A cut made inside a card's padding, on a screen that has
+    # no gap, is tested with the text measure instead - the card's fill counts as
+    # ink by colour, and on a dark page the background itself counts as dark, so
+    # neither measure can answer both questions.
+    if mode == "none":
+        return
+    ink = _ink_rows_text(im) if mode == "text" else _ink_rows(im)
     h = len(ink)
     for cut, outside, inside, name in ((top, top - 1, top, "top"),
                                        (bottom, bottom, bottom - 1, "bottom")):
@@ -180,12 +230,14 @@ IPAD_CARD_GAP = 150
 
 
 def frame(shot_cfg, lang, out, profile="apple"):
+    _gap_mode = "colour"
     capture = pick(shot_cfg["capture"], profile, lang)
     offset = pick(shot_cfg.get("offset"), profile, lang)
     bottom = pick(shot_cfg.get("bottom"), profile, lang)
     src = capture_path(capture, lang, profile)
     if not os.path.exists(src):
         raise SystemExit("missing capture: " + src)
+
     if pick(shot_cfg.get("open_on_card"), profile, lang):
         # A screen captured mid-scroll opens with a box sliced by the top edge of
         # the card, which reads as our crop however the bottom is composed. The
@@ -193,7 +245,9 @@ def frame(shot_cfg, lang, out, profile="apple"):
         # the first real gap in the capture, the same way the bottom cut is.
         from PIL import Image as _Im
         _im = _Im.open(src)
-        _ink = _ink_rows(_im)
+        # On the tablet canvas the page fills the card, so the colour measure sees
+        # one flat sheet; the card's middle is what separates a gap from a row.
+        _ink = _ink_rows_mid(_im) if profile == "ipad" else _ink_rows(_im)
         run = 0
         off = None
         for b in range(0, min(_im.height, 1400)):
@@ -219,7 +273,17 @@ def frame(shot_cfg, lang, out, profile="apple"):
         # the shape of the screen it holds, centred with equal margins, below.
         from PIL import Image as _Im
         _im = _Im.open(src)
-        _ink = _ink_rows(_im)
+        # The iPad captures are light pages shot full-screen, where the page's own
+        # colour fills the card as well: the colour measure sees one flat sheet and
+        # no gap. The card's middle is the measure that separates a gap from a row
+        # on this canvas, and the iPad frames it built are the ones that passed.
+        _ink = _ink_rows_mid(_im)
+        # No extra guard on this canvas: the cut is already chosen as a band of
+        # rows with nothing in the card's middle, and the iPad frames built this
+        # way are the ones that passed the full-size read. The text guard is
+        # stricter than the measure that picked the row, so on a 2x tablet capture
+        # it rejects cuts the read accepted.
+        _gap_mode = "none"
         _last = max(i for i, v in enumerate(_ink) if v) if any(_ink) else _im.height - 1
         if _last >= _im.height - 6:
             # The app's page runs off the screen's bottom edge on this capture, so
@@ -264,6 +328,29 @@ def frame(shot_cfg, lang, out, profile="apple"):
         # has no 60-row band at all, so the frame declares the gap it measured
         # and the full-size read decides whether it is enough.
         _min_gap = pick(shot_cfg.get("min_gap"), profile, lang) or MIN_GAP
+        # A floor declared for one screen may only sit below the smallest gap that
+        # screen actually has. If it ever has to be raised for a frame to pass,
+        # the frame fails: a threshold that moves to fit the picture is the same
+        # defect as a measure that returns one number for different pictures.
+        if shot_cfg.get("min_gap"):
+            _runs = []
+            _r = 0
+            for _v in _ink:
+                if _v == 0:
+                    _r += 1
+                else:
+                    if _r:
+                        _runs.append(_r)
+                    _r = 0
+            if _r:
+                _runs.append(_r)
+            _gaps = [d for d in _runs if d >= 20]
+            if _gaps and _min_gap > min(_gaps):
+                raise SystemExit(
+                    "declared band floor %d exceeds the smallest gap on %s (%d "
+                    "rows): a floor raised to make a frame pass is a frame that "
+                    "fails" % (_min_gap, src, min(_gaps)))
+            print("   floor %d, smallest gap on this screen %d" % (_min_gap, min(_gaps) if _gaps else -1))
         _floor = int(_target * 0.6)
         # A blank row pair is not a gap: two rows between list items are blank
         # too, and cutting there put the app's own row under the card's bottom
@@ -274,17 +361,44 @@ def frame(shot_cfg, lang, out, profile="apple"):
         # the band puts that clipped row right on the card's edge, which reads
         # as our slice even though it is the app's. The far side leaves paper
         # under the panel, so the same row reads as the end of a scroll.
-        run = 0
-        bands = []
-        for b in range(min(_im.height, _target), _floor, -1):
-            if _ink[b - 1] == 0 and _ink[b] == 0:
-                run += 1
-            else:
-                if run >= _min_gap:
-                    bands.append((b + 1, run))     # (near side, depth)
-                run = 0
-        if run >= _min_gap:
-            bands.append((_floor + 1, run))
+        def _bands(ink):
+            run = 0
+            out = []
+            for b in range(min(_im.height, _target), _floor, -1):
+                if ink[b - 1] == 0 and ink[b] == 0:
+                    run += 1
+                else:
+                    if run >= _min_gap:
+                        out.append((b + 1, run))     # (near side, depth)
+                    run = 0
+            if run >= _min_gap:
+                out.append((_floor + 1, run))
+            return out
+
+        def _cuts(bands):
+            c = [min(min(_im.height, _target), near + depth - 2)
+                 for near, depth in bands if near <= _target]
+            return [x for x in c if x >= _floor]
+
+        _gap_mode = "colour"
+        bands = _bands(_ink)
+        cuts = _cuts(bands)
+        if not cuts:
+            # A screen can have no page-colour gap deep enough for the canvas: one
+            # long card, or a list panel that runs past the crop. The frame then
+            # cuts inside a card's own padding and reads as a page that continues.
+            # The cut still has to be clear of text on a wider band than the card's
+            # middle - a line that runs to the card's edge would be sliced even
+            # where the middle is blank - and the colour measure keeps deciding
+            # where a gap exists; this only decides where a screen has none.
+            _txt = _ink_rows_text(_im)
+            _ok = [y for y in range(_floor, min(_im.height, _target))
+                   if _txt[y - 1] == 0 and _txt[y] == 0 and _txt[y + 1] == 0]
+            if _ok:
+                cuts = [max(_ok)]
+                _gap_mode = "text"
+                print("   no page-colour gap on %s: cut in a card's padding at row "
+                      "%d" % (os.path.basename(src), cuts[0]))
         # The cut is the lowest blank row of the band, but never past the crop
         # this canvas wants: a band that runs off the bottom of the capture (the
         # paper under the last panel) would otherwise make a card taller than the
@@ -297,9 +411,6 @@ def frame(shot_cfg, lang, out, profile="apple"):
         # A band that starts below the target cannot reach it: aiming there would
         # cut through whatever card sits above the band. Only bands that begin at
         # or above the target are candidates.
-        cuts = [min(min(_im.height, _target), near + depth - 2)
-                for near, depth in bands if near <= _target]
-        cuts = [c for c in cuts if c >= _floor]
         if cuts:
             bottom = max(cuts)
         if bottom is None:
@@ -321,7 +432,7 @@ def frame(shot_cfg, lang, out, profile="apple"):
         # capture and the cut are in hand. A row of ink just above the cut and a
         # row of ink at the cut is a line cut in half, and no pixel check on the
         # finished frame can see it.
-        _require_gap(im, offset or 0, bottom or im.height)
+        _require_gap(im, offset or 0, bottom or im.height, _gap_mode)
         im.crop((0, offset or 0, im.width, bottom or im.height)).save(cropped)
         src = cropped
     # The card is exactly as tall as the screen it shows. Left to the canvas

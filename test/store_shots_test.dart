@@ -516,6 +516,14 @@ void main() {
       await pumpPage(const SignaturePage());
       await tester.drag(find.byType(ListView).first, const Offset(0, -430));
       await tester.pump(const Duration(milliseconds: 500));
+      // A drag lands wherever the pixels fall, and in English it left the lower
+      // half of a line sitting on the card's top edge. The expiry card is aligned
+      // to the top of the viewport instead, so the frame opens on a whole card
+      // rather than on a slice of one, in both languages.
+      await Scrollable.ensureVisible(
+          tester.element(find.text('Expiring next')),
+          alignment: 0.0, duration: Duration.zero);
+      await tester.pump(const Duration(milliseconds: 300));
       drain();
       await shot('signature_b');
 

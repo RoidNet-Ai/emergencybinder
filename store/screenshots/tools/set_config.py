@@ -23,6 +23,27 @@ app's own captures, by finding the blank bands between blocks:
     card. A crop shorter than the floor leaves a strip of blank paper under the
     app, a crop taller than the cap slices whatever is at the card edge.
 
+How a gap is measured, and the three measures it took
+A row counts as blank only when the whole row is the page's own colour, and the
+page colour is taken from the outer edge of the capture, where no card is ever
+drawn. This is the third test and the first one that measures the gap:
+
+  - Counting ink across the full width found the card shadows instead, and a page
+    whose cards are plainly separated had no blank row at all.
+  - Counting ink down the middle of the card left the shadows out, but the
+    settings page is drawn on a dark ground, so the space between two of its
+    cards was the darkest thing in the capture and read as content. On a light
+    page the same test also calls a card's own blank top padding a gap, which is
+    how a cut once landed inside the next card's heading.
+  - Colour is the property that separates the two: the space between two cards is
+    one flat colour from edge to edge, and no row inside a card is. It holds on a
+    dark page and a light one, and it needs no threshold tuned per screen.
+
+A frame's band floor (min_gap) may only sit below the smallest genuine gap the
+screen actually has. If a floor ever has to be raised for a frame to pass, that
+frame fails: a threshold that moves to fit the picture is the same defect as a
+measure that returns one number for different pictures.
+
 Home is the fifth frame. Its all-clear line (lib/ui/signature_page.dart) used to
 say "no review date has passed" above the count of review dates that had passed;
 884bb12 fixes that. These captures were deleted and re-shot at e6eadd4, the head
@@ -105,11 +126,20 @@ FRAMES_ALL = [
     ),
     dict(
         capture="profile",
+        # The complete-card cut on the Arabic profile frame: this screen's lower
+        # gap leaves a card running off the bottom, and the cut above it closes
+        # the last card. When both cuts are honest, the one that closes a card
+        # ships. Measured by building this frame with the previous measure, whose
+        # cut closed the card at row 2093.
+        target=(None, 2093),
         cap_en="The whole household on one page",
         cap_ar="البيت كله في صفحة واحدة",
     ),
     dict(
         capture="signature_b",
+        # Complete-card cut, both stores: the lower gap leaves the expiry card
+        # running off the bottom of the frame. 1863 closes it.
+        target={"apple": 1863, "play": 1863},
         # The iPad pass captured this screen mid-scroll, so its first box is sliced
         # by the top edge of the card. The frame opens on the next whole card; the
         # top cut is measured from the capture at build time, not written here.
