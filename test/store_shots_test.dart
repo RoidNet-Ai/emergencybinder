@@ -121,8 +121,8 @@ const _tasks = <String, bool>{
 
 const _profileEn = <String, String>{
   'household': 'Me, my wife, two children (9 and 6).',
-  'firstCall': 'Wife, +90 532 000 00 00',
-  'secondCall': 'My brother, +90 533 000 00 00',
+  'firstCall': 'Wife',
+  'secondCall': 'My brother',
   'doctor': 'Dr Aydin, family practice, Kadikoy',
   'conditions': 'Blood pressure tablets, morning and night.',
   'school': 'Primary school, 8:30 to 15:00',
@@ -144,8 +144,8 @@ const _profileAr = <String, String>{
   // The number as one unbroken run, the way the app prints its own dates in
   // Arabic. Groups split by spaces are laid out in the paragraph direction, so
   // '+90 532 000 00 00' came out with its groups in the wrong order.
-  'firstCall': 'زوجتي 05320000000',
-  'secondCall': 'أخي 05330000000',
+  'firstCall': 'زوجتي',
+  'secondCall': 'أخي',
   'doctor': 'د. أيدن، عيادة الأسرة، قاضي كوي',
   'conditions': 'حبوب ضغط، صباحاً ومساءً.',
   'school': 'المدرسة الابتدائية، 8:30 إلى 15:00',
@@ -227,8 +227,8 @@ Future<void> _loadFonts() async {
 
 const _sheetEn = <String, String>{
   'household': 'Me, my wife, two children (9 and 6).',
-  'call1': 'Wife, +90 532 418 26 40',
-  'call2': 'My brother, +90 533 705 19 82',
+  'call1': 'Wife',
+  'call2': 'My brother',
   'meds': 'Blood pressure, one tablet in the morning. Allergy to penicillin.',
   'papers': 'Blue folder in the study, second shelf.',
   'copy': 'My brother has a copy of the keys and the papers.',
@@ -236,8 +236,8 @@ const _sheetEn = <String, String>{
 
 const _sheetAr = <String, String>{
   'household': 'أنا وزوجتي وولدان، 9 و6 سنوات.',
-  'call1': 'زوجتي، 0532 418 26 40',
-  'call2': 'أخي، 0533 705 19 82',
+  'call1': 'زوجتي',
+  'call2': 'أخي',
   'meds': 'ضغط، حبة صباحًا. حساسية من البنسلين.',
   'papers': 'ملف أزرق في المكتب، الدور الثاني.',
   'copy': 'أخي عنده نسخة من المفاتيح والأوراق.',
