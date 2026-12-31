@@ -44,13 +44,21 @@ def shot(html, path, size):
     hp = path.replace(".png", ".html")
     with open(hp, "w", encoding="utf-8") as f:
         f.write(html)
-    subprocess.run([CHROME, "--headless=new", "--disable-gpu", "--no-sandbox",
-                    "--hide-scrollbars", "--force-device-scale-factor=1",
-                    "--window-size=%d,%d" % size, "--allow-file-access-from-files",
-                    "--virtual-time-budget=1500", "--screenshot=" + path,
-                    "file://" + hp], capture_output=True, text=True, timeout=180)
+    if os.path.exists(path):
+        os.remove(path)
+    last = None
+    for _ in range(3):
+        last = subprocess.run([CHROME, "--headless=new", "--disable-gpu", "--no-sandbox",
+                        "--hide-scrollbars", "--force-device-scale-factor=1",
+                        "--window-size=%d,%d" % size, "--allow-file-access-from-files",
+                        "--virtual-time-budget=1500", "--screenshot=" + path,
+                        "file://" + hp], capture_output=True, text=True, timeout=180)
+        if os.path.exists(path):
+            break
     if not os.path.exists(path):
-        raise RuntimeError("render failed: " + path)
+        raise RuntimeError("render failed: %s chrome=%s rc=%s stdout=%s stderr=%s" % (
+            path, CHROME, getattr(last, "returncode", None),
+            getattr(last, "stdout", "")[-1000:], getattr(last, "stderr", "")[-1000:]))
     return path
 
 
