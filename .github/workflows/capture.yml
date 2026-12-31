@@ -90,5 +90,7 @@ jobs:
             store/screenshots/google-play
             store/screenshots/ipad
             store/screenshots/graphics
+            store/screenshots/header
+            store/screenshots/search-ads
             store/screenshots/manifest.json
           if-no-files-found: error

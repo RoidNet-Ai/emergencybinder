@@ -454,7 +454,12 @@ h1{position:absolute;inset-inline-start:220px;top:%dpx;width:%dpx;
             int((H - phone_h) / 2) if kind == "header" else 900, phone_w, phone_h,
             p.paper, phone_w,
             icon(MOTIFS.get(cfg.APP["motif"], "list"), 52, "#fff"), name, headline, src)
-        out = os.path.join(out_dir, "graphics", lang, kind + ".png")
+        # Each graphic goes where the store looks for it: the feature graphic in
+        # graphics/, the header in header/ and the search creative in search-ads/.
+        # All three used to land in graphics/, and the frame check refuses a
+        # 3840-wide graphic sitting in a folder that only takes a 1024x500.
+        where = {"header": "header", "search": "search-ads", "feature": "graphics"}
+        out = os.path.join(out_dir, where[kind], lang, kind + ".png")
         shot(html, out, (W, H))
         made += 1
     return made
