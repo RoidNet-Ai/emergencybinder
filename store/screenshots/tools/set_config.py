@@ -103,6 +103,10 @@ FRAMES_ALL = [
     ),
     dict(
         capture="signature_b",
+        # The iPad pass captured this screen mid-scroll, so its first box is sliced
+        # by the top edge of the card. The frame opens on the next whole card; the
+        # top cut is measured from the capture at build time, not written here.
+        open_on_card={"ipad": True},
         cap_en="What expires next, before it expires",
         cap_ar="ما ينتهي قريبًا، قبل أن ينتهي",
     ),

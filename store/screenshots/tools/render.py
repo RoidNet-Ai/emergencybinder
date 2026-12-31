@@ -156,6 +156,29 @@ def frame(shot_cfg, lang, out, profile="apple"):
     src = capture_path(capture, lang, profile)
     if not os.path.exists(src):
         raise SystemExit("missing capture: " + src)
+    if pick(shot_cfg.get("open_on_card"), profile, lang):
+        # A screen captured mid-scroll opens with a box sliced by the top edge of
+        # the card, which reads as our crop however the bottom is composed. The
+        # frame opens on the next whole card instead: the top cut is measured as
+        # the first real gap in the capture, the same way the bottom cut is.
+        from PIL import Image as _Im
+        _im = _Im.open(src)
+        _ink = _ink_rows(_im)
+        run = 0
+        off = None
+        for b in range(0, min(_im.height, 1400)):
+            if _ink[b] == 0:
+                run += 1
+            else:
+                if run >= MIN_GAP:
+                    off = b
+                    break
+                run = 0
+        if off is None:
+            raise SystemExit("open_on_card: no blank band near the top of " + src)
+        # Open a little above the next card, so its rounded top is inside the
+        # frame instead of flush against the edge.
+        offset = max(0, off - 20)
     if profile == "ipad":
         # The iPad card holds the whole screen, cut where the app's own page ends
         # rather than at a row picked to make the canvas fit. A card cropped to
@@ -193,7 +216,6 @@ def frame(shot_cfg, lang, out, profile="apple"):
             bottom = cut
         else:
             bottom = min(_im.height, _last + IPAD_PAD)
-        offset = 0
     # A frame with no written bottom gets its cut measured here, from this
     # capture, every build. A number in the config is only right for the
     # captures it was measured on, and a re-shoot silently moves the rows under
