@@ -98,6 +98,13 @@ FRAMES_ALL = [
     ),
     dict(
         capture="settings",
+        # The settings page is a stack of cards with 36-row gaps between them,
+        # under the renderer's 60-row minimum for an automatic cut, so the cut
+        # is measured into the widest real gap on each language's own capture:
+        # 1731-1766 in English, 1563-1598 in Arabic. It lands between two cards,
+        # which is what the rule is for, and the 60-row floor stays where it is
+        # rather than being lowered to fit.
+        bottom=(1750, 1580),
         skip={"ipad"},
         cap_en="Arabic or English, and a backup you can restore",
         cap_ar="العربية أو الإنجليزية، ونسخة احتياطية تستعيدها",
