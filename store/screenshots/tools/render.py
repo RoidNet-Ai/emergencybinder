@@ -89,24 +89,44 @@ def capture_path(name, lang, profile="apple"):
 
 
 def _ink_rows(im):
-    """Per-row ink, measured across the card's own width.
+    """Per-row ink: a row is blank only when it is the page's own background.
 
-    Not the full width: every card is drawn with a soft shadow, and the shadow
-    runs down the page between the cards, so a full-width count sees ink on every
-    row of a page whose cards are plainly separated by paper. The settings screen
-    has no fully blank row by that measure at all, which is how a working gap came
-    to look like a missing one. Sampling the middle of the card leaves the
-    shadowed edges out and measures the gap where the gap is.
+    Measured against the page background rather than against darkness. Two
+    measures failed before this one and both failed the same way - they asked a
+    question about tone when the question is about place:
+
+    Counting ink across the full width sees every card's soft shadow, so a page
+    whose cards are plainly separated by background has no blank row at all.
+    Counting ink in the middle of the card leaves the shadow out, but this app
+    draws the settings page on a dark background, so the background between two
+    cards is itself the darkest thing in the capture and reads as content. And
+    on a light page the middle of a card is blank too, which is how a cut landed
+    inside the next card's heading.
+
+    So the test is colour, not brightness: the background colour is taken from
+    the outer edge of the capture, where no card is ever drawn, and a row is
+    blank when the whole row is that colour. That is exactly what the space
+    between two cards looks like and what no row inside a card can look like.
     """
-    g = im.convert("L")
-    w, h = g.size
-    px = g.load()
-    x0, x1 = int(w * 0.20), int(w * 0.80)
+    rgb = im.convert("RGB")
+    w, h = im.size
+    rp = rgb.load()
+    edge = 8
+    tally = {}
+    for y in range(0, h, 3):
+        for x in range(0, edge):
+            c = rp[x, y]
+            k = (c[0] // 4, c[1] // 4, c[2] // 4)
+            tally[k] = tally.get(k, 0) + 1
+    k = max(tally, key=tally.get)
+    bg = (k[0] * 4 + 2, k[1] * 4 + 2, k[2] * 4 + 2)
     out = []
     for y in range(h):
         n = 0
-        for x in range(x0, x1, 4):
-            if px[x, y] < 200:
+        for x in range(0, w, 4):
+            c = rp[x, y]
+            if (abs(c[0] - bg[0]) > 10 or abs(c[1] - bg[1]) > 10
+                    or abs(c[2] - bg[2]) > 10):
                 n += 1
         out.append(n)
     return out
@@ -151,6 +171,7 @@ def pick(value, profile, lang):
 # the tallest cut that fits; Play and iPad have room to spare.
 AUTO_CROP = {"apple": 2180, "play": 2050, "ipad": 2500}
 MIN_GAP = 60
+
 # Rows of the app's own paper kept under the last thing on an iPad screen.
 IPAD_PAD = 24
 # How far above the page's last ink an iPad cut has to sit to be the space

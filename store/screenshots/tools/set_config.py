@@ -94,6 +94,12 @@ FRAMES_ALL = [
     dict(
         capture="settings",
         skip={"ipad"},
+        # This screen's cards sit 36 to 45 rows apart, measured as flat rows
+        # across the page - the tightest spacing in the app, and tighter than the
+        # 60-row band the list screens have. The floor is declared for this screen
+        # only, and the frame ships only if the full-size read shows the card
+        # closing on paper with a margin that reads as deliberate.
+        min_gap=30,
         cap_en="Arabic or English, and a backup you can restore",
         cap_ar="العربية أو الإنجليزية، ونسخة احتياطية تستعيدها",
     ),
