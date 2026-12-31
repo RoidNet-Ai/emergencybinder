@@ -247,6 +247,26 @@ const _sheetAr = <String, String>{
 
 const _captureMode = bool.fromEnvironment('CAPTURE_MODE');
 
+/// The app strings the capture script finds widgets by, in one table keyed by
+/// language. A finder that hard-codes the English string treats English as the
+/// real language and the other as a variant: the Arabic pass then finds nothing
+/// and fails at the end of a run, after the English has already captured. The
+/// same mistake in the capture naming would be a file with no language token,
+/// so every localized lookup comes through here and takes the language of the
+/// pass it is running in.
+const _strings = <String, Map<String, String>>{
+  'en': {'expiringTitle': 'Expiring next'},
+  'ar': {'expiringTitle': 'ينتهي قريباً'},
+};
+
+String _str(String lang, String key) {
+  final row = _strings[lang];
+  if (row == null || row[key] == null) {
+    throw StateError('no $key string for $lang: add it to _strings');
+  }
+  return row[key]!;
+}
+
 Future<AppController> _boot({required bool arabic}) async {
   // ignore: invalid_use_of_visible_for_testing_member
   SharedPreferences.setMockInitialValues({
@@ -520,10 +540,9 @@ void main() {
       // half of a line sitting on the card's top edge. The expiry card is aligned
       // to the top of the viewport instead, so the frame opens on a whole card
       // rather than on a slice of one, in both languages.
-      // The heading is localized, so the finder is too: asking for the English
-      // text in the Arabic pass finds nothing and the whole capture fails.
+      // The heading is localized; the table holds it per language.
       await Scrollable.ensureVisible(
-          tester.element(find.text(arabic ? 'ينتهي قريباً' : 'Expiring next')),
+          tester.element(find.text(_str(lang, 'expiringTitle'))),
           alignment: 0.0, duration: Duration.zero);
       await tester.pump(const Duration(milliseconds: 300));
       drain();
