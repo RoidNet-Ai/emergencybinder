@@ -22,6 +22,10 @@ class _BannerAdBarState extends State<BannerAdBar> {
   @override
   void initState() {
     super.initState();
+    // No listeners and no request in a capture build: a banner that is asked
+    // for while the frames are being shot can arrive between the shot and the
+    // composition, and a store frame may never carry an ad.
+    if (AdConfig.captureActive) return;
     Billing.isPro.addListener(_onChange);
     AdsInit.adsReady.addListener(_onReady);
     _onReady();
@@ -41,6 +45,7 @@ class _BannerAdBarState extends State<BannerAdBar> {
 
   void _onReady() {
     if (!mounted) return;
+    if (AdConfig.captureActive) return;
     if (!AdsInit.adsReady.value || Billing.isPro.value || _ad != null) return;
     final ad = BannerAd(
       size: AdSize.banner,
@@ -68,6 +73,9 @@ class _BannerAdBarState extends State<BannerAdBar> {
 
   @override
   Widget build(BuildContext context) {
+    // A capture build draws no banner at all, whatever state the SDK reached:
+    // the guard is the first thing in build so no path can paint an ad first.
+    if (AdConfig.captureActive) return const SizedBox.shrink();
     final ad = _ad;
     if (ad == null || !_loaded || Billing.isPro.value) {
       return const SizedBox.shrink();

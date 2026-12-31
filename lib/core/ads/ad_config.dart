@@ -32,6 +32,22 @@ class AdConfig {
   /// Capture builds run with ads off: a store screenshot may not carry an ad.
   static const bool captureMode = bool.fromEnvironment('CAPTURE_MODE');
 
+  /// The one question every ad surface asks before it draws anything.
+  ///
+  /// [captureMode] is the compile-time flag a capture build is shot with. A
+  /// widget test cannot set a compile-time flag, so it sets [captureOverride]
+  /// instead and proves the guard by hand; nothing in the app writes it, and a
+  /// store build is the one that ships without the define, where this reads
+  /// false and changes nothing.
+  @visibleForTesting
+  static bool captureOverride = false;
+
+  /// True when no ad may be drawn: a capture build, or a test asking for the
+  /// guard. Every placement asks this, not just the ones behind [AdGate]: the
+  /// native card and the banner build themselves out of a loaded ad and never
+  /// pass through the gate, which is how an ad could reach a store frame.
+  static bool get captureActive => captureMode || captureOverride;
+
   static const String _androidAppId =
       String.fromEnvironment('ADMOB_APP_ID_ANDROID', defaultValue: 'ca-app-pub-1953373847953177~7101947895');
   static const String _iosAppId = String.fromEnvironment('ADMOB_APP_ID_IOS', defaultValue: 'ca-app-pub-1953373847953177~3299122616');
@@ -109,6 +125,6 @@ class AdConfig {
       _shape.hasMatch(id) && (proofMode || !id.startsWith(testPublisher));
 
   static bool get isConfigured =>
-      !captureMode && isUsable(appId) && isUsable(bannerUnitId);
+      !captureActive && isUsable(appId) && isUsable(bannerUnitId);
 }
 
