@@ -74,6 +74,14 @@ FRAMES_ALL = [
     dict(
         capture="records",
         skip={"ipad"},
+        # The list panel clips its last row at the panel's own bottom edge, and a
+        # cut in the paper below the panel puts that clipped row on the frame. The
+        # frame ends after the row above it instead: target 2000 lands the cut in
+        # the 1911-1998 gap under "Insurance policy" (en) and 1918-1998 (ar), so
+        # the last row on the frame is whole and the dead band under it is 159 px,
+        # under the 14% this set holds to. Play's crop is short enough that its
+        # panel edge never lands inside the frame, so it keeps its own cut.
+        target={"apple": 2000},
         cap_en="Every paper, card and password, in one list",
         cap_ar="كل ورقة وبطاقة وكلمة سر، في قائمة واحدة",
     ),

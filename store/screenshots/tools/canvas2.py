@@ -46,9 +46,18 @@ PROFILES = {
 
 def canvas_html(p, lang, app_name, headline, sub, phone_inner, motif="list",
                 phone_top="auto", phone_scale=None, headline_size=None, profile="apple",
-                phone_h=None):
+                phone_h=None, card_w=None):
     pr = PROFILES[profile]
     W, H = pr["W"], pr["H"]
+    # A card whose width is given is centred: a card narrower than the profile is
+    # a composition, and a composition that sits 222 px from one edge and 695 from
+    # the other is a mistake. The iPad set is built this way.
+    if card_w:
+        phone_w_css = int(card_w)
+        phone_inset_css = int((W - phone_w_css) / 2)
+    else:
+        phone_w_css = pr["phone_w"]
+        phone_inset_css = pr["phone_inset"]
     if phone_scale is None:
         phone_scale = pr["phone_scale"]
     rtl = lang == "ar"
@@ -122,7 +131,7 @@ body{{width:{W}px;height:{H}px;overflow:hidden;background:#000}}
   inset-inline-end:{pr['inset']}px;font-weight:800;line-height:1.09;letter-spacing:-0.01em}}
 .sub{{position:absolute;inset-inline-start:{pr['inset']}px;inset-inline-end:{pr['inset']}px;
   font-weight:400;line-height:1.36}}
-.phone{{position:absolute;inset-inline-start:{pr['phone_inset']}px;width:{pr['phone_w']}px;
+.phone{{position:absolute;inset-inline-start:{phone_inset_css}px;width:{phone_w_css}px;
   top:{phone_top}px;height:{phone_h}px;border-radius:{pr['radius']}px;overflow:hidden;background:{p.paper};
   box-shadow:0 50px 130px rgba(0,0,0,.34)}}
 .scaler{{position:absolute;top:0;left:0;width:396px;transform-origin:top left;transform:scale({phone_scale})}}

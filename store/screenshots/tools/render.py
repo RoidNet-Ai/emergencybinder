@@ -126,7 +126,11 @@ def pick(value, profile, lang):
     """One value for this store and language: a plain value, a (en, ar) pair, or
     a dict keyed by store. A frame may be scrolled and cut differently in each
     store, and differently again in Arabic."""
-    if isinstance(value, dict) and profile in value:
+    if isinstance(value, dict):
+        # A dict is keyed by store, so a store that is not in it has no value:
+        # handing the dict itself on made a Play frame multiply by a dict.
+        if profile not in value:
+            return None
         value = value[profile]
     if isinstance(value, (tuple, list)):
         value = value[0] if lang == "en" else value[1]
@@ -138,6 +142,8 @@ def pick(value, profile, lang):
 # the tallest cut that fits; Play and iPad have room to spare.
 AUTO_CROP = {"apple": 2180, "play": 2050, "ipad": 2500}
 MIN_GAP = 60
+# Rows of the app's own paper kept under the last thing on an iPad screen.
+IPAD_PAD = 24
 
 
 def frame(shot_cfg, lang, out, profile="apple"):
@@ -147,6 +153,18 @@ def frame(shot_cfg, lang, out, profile="apple"):
     src = capture_path(capture, lang, profile)
     if not os.path.exists(src):
         raise SystemExit("missing capture: " + src)
+    if profile == "ipad":
+        # The iPad card holds the whole screen, cut where the app's own page ends
+        # rather than at a row picked to make the canvas fit. A card cropped to
+        # 2500 of the capture's 3582 rows showed seven tenths of a tablet inside a
+        # square panel, which is not what a tablet looks like. The card then takes
+        # the shape of the screen it holds, centred with equal margins, below.
+        from PIL import Image as _Im
+        _im = _Im.open(src)
+        _ink = _ink_rows(_im)
+        _last = max(i for i, v in enumerate(_ink) if v) if any(_ink) else _im.height - 1
+        bottom = min(_im.height, _last + IPAD_PAD)
+        offset = 0
     # A frame with no written bottom gets its cut measured here, from this
     # capture, every build. A number in the config is only right for the
     # captures it was measured on, and a re-shoot silently moves the rows under
@@ -157,7 +175,7 @@ def frame(shot_cfg, lang, out, profile="apple"):
         from PIL import Image as _Im
         _im = _Im.open(src)
         _ink = _ink_rows(_im)
-        _target = AUTO_CROP.get(profile, 2000)
+        _target = pick(shot_cfg.get("target"), profile, lang) or AUTO_CROP.get(profile, 2000)
         _floor = int(_target * 0.6)
         # A blank row pair is not a gap: two rows between list items are blank
         # too, and cutting there put the app's own row under the card's bottom
@@ -188,7 +206,11 @@ def frame(shot_cfg, lang, out, profile="apple"):
         # a band that spans the target gives the target, and a band that ends
         # above it gives its far side. Taking the first band found instead left
         # the iPad cards 575 px short of the bottom of the canvas.
-        cuts = [min(min(_im.height, _target), near + depth - 2) for near, depth in bands]
+        # A band that starts below the target cannot reach it: aiming there would
+        # cut through whatever card sits above the band. Only bands that begin at
+        # or above the target are candidates.
+        cuts = [min(min(_im.height, _target), near + depth - 2)
+                for near, depth in bands if near <= _target]
         cuts = [c for c in cuts if c >= _floor]
         if cuts:
             bottom = max(cuts)
@@ -219,20 +241,36 @@ def frame(shot_cfg, lang, out, profile="apple"):
     # a strip of blank paper under the app's own tab bar.
     from PIL import Image as _Image
     _w, _h = _Image.open(src).size
-    _scale = canvas2.PROFILES[profile]["phone_scale"]
-    card_h = int(round(_h * 396.0 / _w * _scale))
+    pr = canvas2.PROFILES[profile]
+    card_w = None
+    phone_top = "auto"
+    if profile == "ipad":
+        # Even margins, the way the iPad frames that passed are composed: the
+        # larger of the two margins this composition would leave goes on both
+        # sides, the card is centred, and it keeps the screen's own shape. A card
+        # that starts 560 down and stops 574 up reads as having slid up the page.
+        natural_h = pr["phone_w"] * _h / float(_w)
+        margin = max(pr["cap_lo"], int(round((pr["H"] - natural_h) / 2.0)))
+        card_h = pr["H"] - 2 * margin
+        card_w = int(round(card_h * _w / float(_h)))
+        width = card_w
+        phone_top = margin
+    else:
+        _scale = pr["phone_scale"]
+        card_h = int(round(_h * 396.0 / _w * _scale))
+        width = pick(shot_cfg.get("phone_w"), profile, lang) or pr["phone_w"]
     inner = ("<div style='%sline-height:0'><img src='file://%s' "
              "style='display:block;width:396px'></div>" % (shift, src))
     name = cfg.APP["name_en"] if lang == "en" else cfg.APP["name_ar"]
     caption = shot_cfg["cap_en"] if lang == "en" else shot_cfg["cap_ar"]
-    width = pick(shot_cfg.get("phone_w"), profile, lang) or canvas2.PROFILES[profile]["phone_w"]
-    if width != canvas2.PROFILES[profile]["phone_w"]:
+    if profile != "ipad" and width != pr["phone_w"]:
         # A taller crop than the profile allows: draw the card narrower so the
         # whole screen fits, instead of cutting the bottom of it.
         card_h = int(round(_h * width / float(_w)))
     html = canvas2.canvas_html(pal(), lang, name, caption, "", inner,
                                motif=cfg.APP["motif"], profile=profile, phone_h=card_h,
-                               phone_scale=width / 396.0)
+                               phone_scale=width / 396.0, phone_top=phone_top,
+                               card_w=card_w)
     # The canvas size comes from the profile, not from a two-way guess: the iPad
     # profile was silently rendered at the Apple size.
     size = (canvas2.PROFILES[profile]["W"], canvas2.PROFILES[profile]["H"])
