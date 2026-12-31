@@ -46,7 +46,7 @@ class Sheet {
       next.remove(key);
     } else {
       // Every number is Latin, whatever keyboard typed it. An Arabic keyboard
-      // writes ٠٥٣٢, and a sheet someone dials from cannot hold a number in a
+      // writes Arabic-Indic digits, and a sheet someone dials from cannot hold a number in a
       // form that reads differently depending on which way the line runs.
       next[key] = latinDigits(value).trim();
     }
