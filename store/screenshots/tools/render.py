@@ -163,15 +163,25 @@ def frame(shot_cfg, lang, out, profile="apple"):
         # too, and cutting there put the app's own row under the card's bottom
         # edge. A cut needs a band at least MIN_GAP rows deep, and it sits at the
         # far side of that band.
+        # Take the far side of the band, not the near side: the app's own list
+        # panels clip a row at their bottom edge, and a cut in the near side of
+        # the band puts that clipped row right on the card's edge, which reads
+        # as our slice even though it is the app's. The far side leaves paper
+        # under the panel, so the same row reads as the end of a scroll.
         run = 0
+        bands = []
         for b in range(min(_im.height, _target), _floor, -1):
             if _ink[b - 1] == 0 and _ink[b] == 0:
                 run += 1
             else:
                 if run >= MIN_GAP:
-                    bottom = b + 1
-                    break
+                    bands.append((b + 1, run))     # (near side, depth)
                 run = 0
+        if run >= MIN_GAP:
+            bands.append((_floor + 1, run))
+        if bands:
+            near, depth = bands[0]
+            bottom = min(near + depth - 2, min(_im.height, _target) + depth)
         if bottom is None:
             raise SystemExit(
                 "no blank row between %d and %d in %s: the capture has no gap to "
