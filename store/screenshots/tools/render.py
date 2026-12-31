@@ -532,6 +532,12 @@ def creatives(lang, out_dir):
     Header 3840x1646 and search 3840x2560. Both are built from a real capture of
     the app, never from a drawn screen, and both carry the same headline in the
     same words as the first frame so a shopper meets one sentence, not three.
+
+    They live in creatives/<locale>/, not in graphics/<locale>/: the graphics
+    folder is the feature-graphic slot and the store schema reads a file there as
+    that slot whatever it is called, so a 3840-wide header parked beside
+    feature.png is a feature graphic of the wrong size and the frame check
+    refuses the set for it.
     """
     p = pal()
     rtl = lang == "rtl" if False else (lang == "ar")
@@ -573,7 +579,7 @@ h1{position:absolute;inset-inline-start:220px;top:%dpx;width:%dpx;
             int((H - phone_h) / 2) if kind == "header" else 900, phone_w, phone_h,
             p.paper, phone_w,
             icon(MOTIFS.get(cfg.APP["motif"], "list"), 52, "#fff"), name, headline, src)
-        out = os.path.join(out_dir, "graphics", lang, kind + ".png")
+        out = os.path.join(out_dir, "creatives", lang, kind + ".png")
         shot(html, out, (W, H))
         made += 1
     return made
@@ -633,6 +639,12 @@ def main():
     ap.add_argument("--captures-verified", metavar="RUN",
                     help="the capture run that produced store/captures at this head; "
                          "skips the local re-run of the harness, which needs Flutter")
+    ap.add_argument("--artifact-dir", metavar="DIR", default=None,
+                    help="the unpacked capture artifact this set is built from")
+    ap.add_argument("--run", metavar="RUN", default=None,
+                    help="the capture run id that wrote that artifact")
+    ap.add_argument("--artifact-id", metavar="ID", default=None,
+                    help="the artifact id that run uploaded")
     args = ap.parse_args()
     global ROOT
     root = repo_root(args.repo)
@@ -706,7 +718,9 @@ def main():
     for rel, pct in sorted(FILL_ROWS):
         print("  %-30s %5.1f" % (rel, pct))
 
-    mpath = manifest.write(args.out, root)
+    mpath = manifest.write(args.out, root, run=args.run,
+                          artifact_id=args.artifact_id,
+                          artifact_dir=args.artifact_dir)
     print("built %d files into %s (captures from %s)" % (made, args.out, cfg.APP["captures_commit"]))
     print("manifest: " + mpath)
 

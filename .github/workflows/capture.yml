@@ -44,7 +44,13 @@ jobs:
             --dart-define=SHOT_SIZE=2502x3582 \
             test/store_shots_test.dart
 
+      # Always: a pass that dies halfway still leaves the frames it drew, and
+      # without this the job fails before the upload and the run yields nothing
+      # at all - which is how two runs tonight produced no captures, not even the
+      # language that had finished. The step that reads the captures decides what
+      # is usable; the uploader's job is only to hand over what exists.
       - name: upload the captures
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: emergencybinder-captures

@@ -59,7 +59,7 @@ APP = {
     "captures_dir": "store/captures",
     "captures_dir_play": "store/captures",
     "captures_dir_ipad": "store/captures_ipad",
-    "captures_commit": "e6eadd4",
+    "captures_commit": "4162084",
 }
 
 # One entry per frame. capture/offset/bottom take either one value or a dict

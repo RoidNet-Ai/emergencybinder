@@ -121,8 +121,12 @@ const _tasks = <String, bool>{
 
 const _profileEn = <String, String>{
   'household': 'Me, my wife, two children (9 and 6).',
-  'firstCall': 'Wife, +90 532 000 00 00',
-  'secondCall': 'My brother, +90 533 000 00 00',
+  // A fixture string here is product copy: whatever the harness types into a
+  // field is what the frame shows. The household's numbers were in this table
+  // long after the app's own seed dropped them, and the frame carried them. No
+  // string in this file may look like a person's number, in either language.
+  'firstCall': 'Wife, number saved',
+  'secondCall': 'My brother, number saved',
   'doctor': 'Dr Aydin, family practice, Kadikoy',
   'conditions': 'Blood pressure tablets, morning and night.',
   'school': 'Primary school, 8:30 to 15:00',
@@ -511,7 +515,20 @@ void main() {
       // the page is scrolled and the whole page is kept: the card's closing
       // border and the paper below it are what the crop lands on.
       await pumpPage(const RecordsPage());
-      await tester.drag(find.byType(ListView).first, const Offset(0, -800));
+      // A drag lands wherever the pixels fall, and on this page it moved
+      // nothing: records_b came back as the same picture as records, which put
+      // one screen in two slots. What this frame is for is the rows past the
+      // bottom of an unscrolled page, so the list's own end is set, not flung.
+      final recordsScroll = tester
+          .state<ScrollableState>(find
+              .descendant(
+                  of: find.byType(RecordsPage),
+                  matching: find.byType(Scrollable))
+              .first)
+          .position;
+      // ignore: avoid_print
+      print('records_b: maxScrollExtent ${recordsScroll.maxScrollExtent}');
+      recordsScroll.jumpTo(recordsScroll.maxScrollExtent);
       await tester.pump(const Duration(milliseconds: 500));
       drain();
       await shot('records_b');
@@ -538,12 +555,17 @@ void main() {
       await tester.pump(const Duration(milliseconds: 500));
       // A drag lands wherever the pixels fall, and in English it left the lower
       // half of a line sitting on the card's top edge. The expiry card is aligned
-      // to the top of the viewport instead, so the frame opens on a whole card
-      // rather than on a slice of one, in both languages.
-      // The heading is localized; the table holds it per language.
+      // near the top of the viewport instead, so the frame opens on a whole card
+      // rather than on a slice of one, in both languages. The heading is
+      // localized; the table holds it per language.
+      //
+      // Five per cent, not zero: alignment 0.0 puts the text box's top on the
+      // viewport's top edge, and Arabic's ascenders and hamza sit above that box,
+      // so the Arabic capture started inside the heading while the English one
+      // did not. The margin is the space those marks need, in both languages.
       await Scrollable.ensureVisible(
           tester.element(find.text(_str(lang, 'expiringTitle'))),
-          alignment: 0.0, duration: Duration.zero);
+          alignment: 0.05, duration: Duration.zero);
       await tester.pump(const Duration(milliseconds: 300));
       drain();
       await shot('signature_b');
