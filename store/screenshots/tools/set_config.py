@@ -25,8 +25,9 @@ app's own captures, by finding the blank bands between blocks:
 
 Home is the fifth frame. Its all-clear line (lib/ui/signature_page.dart) used to
 say "no review date has passed" above the count of review dates that had passed;
-884bb12 fixes that. These captures were deleted and re-shot at 6d0611b, the head
-this set is cut at; the manifest beside the frames carries that head.
+884bb12 fixes that. These captures were deleted and re-shot at e6eadd4, the head
+this set is cut at; the manifest beside the frames carries that head, the capture
+run that wrote the files, and the sha256 of the capture behind each frame.
 """
 
 APP = {
