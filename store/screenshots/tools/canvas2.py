@@ -25,6 +25,15 @@ PROFILES = {
     # 24 rows on every Play frame.
                  sub_gap=56, head_gap=77, phone_inset=48, phone_w=754,
                  phone_scale=754/396.0, dot_radius=14, screen_min=440, floor=980, radius=46, cap_lo=540, cap_hi=800),
+    # The iPad set: 2064x2752 is the 12.9in portrait slot. Same identity as the
+    # phone frame with the card widened to 1620 so the app's own two-column
+    # layout is still readable at this size, and the capture drawn at exactly
+    # that width (phone_w == screen_w * phone_scale) so no paper shows beside it.
+    "ipad": dict(W=2064, H=2752, brand_top=150, brand_size=44, dot=82, icon=44, inset=150,
+                 head_top=300, steps=(132, 116, 106, 96), sub=52, sub_small=46, sub_w=1600,
+                 sub_gap=104, head_gap=140, phone_inset=222, phone_w=1620,
+                 phone_scale=1620/396.0, dot_radius=26, screen_min=900, floor=2100, radius=56,
+                 cap_lo=560, cap_hi=900),
 }
 
 

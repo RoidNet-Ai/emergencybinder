@@ -429,7 +429,48 @@ class AppController extends ChangeNotifier {
     await _prefs.setString('records', jsonEncode(records));
   }
 
-  bool get atFreeLimit => records.length >= spec.freeLimit;
+  /// Extra entries the person earned by watching a rewarded ad. Stored, so a
+  /// restart does not take an entry back.
+  int get bonusEntries => _prefs.getInt('bonus_entries') ?? 0;
+
+  Future<void> addBonusEntry() async {
+    await _prefs.setInt('bonus_entries', bonusEntries + 1);
+    notifyListeners();
+  }
+
+  int get freeLimit => spec.freeLimit + bonusEntries;
+
+  bool get atFreeLimit => records.length >= freeLimit;
+
+  /// Documents with an expiry date inside [days] from today, soonest first,
+  /// and the ones that have already expired. This is the question the app
+  /// exists to answer, so it is a function with a test rather than a filter
+  /// written inside a page.
+  List<Map<String, dynamic>> expiring({int days = 60, DateTime? now}) {
+    final today = _dayOf(now ?? DateTime.now());
+    final limit = today.add(Duration(days: days));
+    final list = records.where((r) {
+      final date = parseDate(r['expires']);
+      if (date == null) return false;
+      final day = _dayOf(date);
+      return !day.isAfter(limit);
+    }).toList();
+    list.sort((a, b) {
+      final da = parseDate(a['expires']) ?? DateTime(9999);
+      final db = parseDate(b['expires']) ?? DateTime(9999);
+      return da.compareTo(db);
+    });
+    return list;
+  }
+
+  /// True when a document's expiry date is before today.
+  bool hasExpired(Map<String, dynamic> record, {DateTime? now}) {
+    final date = parseDate(record['expires']);
+    if (date == null) return false;
+    return _dayOf(date).isBefore(_dayOf(now ?? DateTime.now()));
+  }
+
+  static DateTime _dayOf(DateTime d) => DateTime.utc(d.year, d.month, d.day);
 
   // Checklist progress -----------------------------------------------------
 

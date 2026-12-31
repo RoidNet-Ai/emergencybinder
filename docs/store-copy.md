@@ -1,4 +1,4 @@
-# Store copy: Family Binder
+# Store copy: Emergency File
 
 Copy is final for both stores. Nothing here is uploaded: the repo only holds the
 text. Every block is generated from the app's own spec, so it cannot drift from
@@ -8,13 +8,13 @@ what the app says.
 
 ### Title (limit 30)
 
-    EN  Family Binder
-    AR  ملف العائلة
+    EN  Emergency File
+    AR  ملف الطوارئ
 
 ### Short description (limit 80)
 
-    EN  Where each document is, who holds it, and when it was last checked.
-    AR  أين كل وثيقة ومن يحتفظ بها ومتى روجعت آخر مرة.
+    EN  Where each document is, who holds it, when it was checked and when it expires.
+    AR  أين كل وثيقة، ومن يحتفظ بها، ومتى روجعت ومتى تنتهي.
 
 ### Full description (limit 4000)
 
@@ -46,12 +46,12 @@ Arabic:
 
 ### Name (limit 30)
 
-    EN  Family Binder
-    AR  ملف العائلة
+    EN  Emergency File
+    AR  ملف الطوارئ
 
 ### Subtitle (limit 30)
 
-    EN  Where everything is
+    EN  Every document, one place
     AR  أين كل وثيقة
 
 ### Keywords (limit 100 characters, comma separated, no spaces after commas)

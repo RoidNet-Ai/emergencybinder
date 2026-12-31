@@ -44,6 +44,9 @@ jobs:
   release:
     uses: RoidNet-Ai/roidnet-workflows/.github/workflows/flutter-android-release.yml@main
     with:
+      # The app carries its own RevenueCat public SDK key, so a release needs no
+      # RC secret in this repo.
+      key_in_build: true
       version_name: ${{ inputs.version_name }}
       version_code: ${{ inputs.version_code }}
       build_type: ${{ inputs.build_type }}

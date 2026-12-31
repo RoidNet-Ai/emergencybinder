@@ -1,13 +1,13 @@
-import 'dart:io';
-
+import 'package:flutter/services.dart' show Clipboard, ClipboardData;
 import 'package:material_ui/material_ui.dart';
 
+import 'package:url_launcher/url_launcher.dart';
+
 import '../app.dart';
+import '../core/app_config.dart';
 import '../core/billing.dart';
 import '../core/theme.dart';
 import '../data/store.dart';
-import '../report/export.dart';
-import 'paywall.dart';
 import 'widgets.dart';
 
 class SettingsPage extends StatelessWidget {
@@ -66,39 +66,18 @@ class SettingsPage extends StatelessWidget {
           title: s.t('dataTitle'),
           child: Column(
             children: [
-              Row(
-                children: [
-                  Expanded(
-                    child: OutlinedButton(
-                      onPressed: () async {
-                        final file = await buildCsvReport(c, c.records);
-                        if (file == null) return;
-                        await shareFile(file, subject: c.spec.name(arabic));
-                      },
-                      child: Text(s.t('exportCsv')),
-                    ),
-                  ),
-                  const SizedBox(width: 10),
-                  Expanded(
-                    child: OutlinedButton(
-                      onPressed: () async {
-                        final file = await buildPdfReport(c, c.records);
-                        if (file == null) return;
-                        await shareFile(file, subject: c.spec.name(arabic));
-                      },
-                      child: Text(s.t('exportPdf')),
-                    ),
-                  ),
-                ],
-              ),
-              const SizedBox(height: 10),
+              // A backup is text the person keeps themselves, copied out by
+              // hand. Nothing is uploaded and nothing is shared: the promise
+              // on the first screen is that the file never leaves the phone.
               OutlinedButton.icon(
                 onPressed: () async {
-                  final file = await buildBackupFile(c);
-                  if (file == null) return;
-                  await shareFile(file, subject: c.spec.name(arabic));
+                  await Clipboard.setData(ClipboardData(text: c.backupJson()));
+                  if (!context.mounted) return;
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    SnackBar(content: Text(s.t('copied'))),
+                  );
                 },
-                icon: const Icon(Icons.save_alt, size: 20),
+                icon: const Icon(Icons.copy_all, size: 20),
                 label: Text(s.t('backup')),
               ),
               const SizedBox(height: 8),
@@ -106,30 +85,6 @@ class SettingsPage extends StatelessWidget {
                 onPressed: () => _restore(context, c),
                 icon: const Icon(Icons.restore, size: 20),
                 label: Text(s.t('restore')),
-              ),
-            ],
-          ),
-        ),
-        const SizedBox(height: 12),
-        SectionCard(
-          title: s.t('proTitle'),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                Billing.isPro.value ? s.t('proActive') : s.t('proBody'),
-                style: theme.textTheme.bodyMedium,
-              ),
-              const SizedBox(height: 12),
-              FilledButton(
-                onPressed: Billing.isPro.value ? null : () => showPaywall(context),
-                child: Text(Billing.isPro.value ? s.t('proActive') : s.t('unlockPro')),
-              ),
-              TextButton(
-                onPressed: () async {
-                  await Billing.restore();
-                },
-                child: Text(s.t('restorePurchases')),
               ),
             ],
           ),
@@ -148,13 +103,66 @@ class SettingsPage extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              FactRow(label: s.t('version'), value: '1.0.0'),
+              // The app first, the developer second: RoidNet is the name on
+              // the store page, not the name of the app.
+              Text(c.spec.name(arabic), style: theme.textTheme.titleLarge),
+              const SizedBox(height: 4),
+              Text(
+                '${s.t('developer')}: ${AppConfig.developerName}',
+                style: theme.textTheme.bodyMedium?.copyWith(color: p.inkSoft),
+              ),
+              const SizedBox(height: 12),
+              // The Arabic market reaches for WhatsApp; the English one writes
+              // an email first. Neither shows the number as text.
+              if (arabic)
+                FilledButton.icon(
+                  onPressed: () => _open(AppConfig.getWhatsappUrl('ar')),
+                  icon: const Icon(Icons.chat_outlined, size: 20),
+                  label: Text(s.t('contactWhatsapp')),
+                )
+              else ...[
+                FilledButton.icon(
+                  onPressed: () => _open(AppConfig.supportMailUrl),
+                  icon: const Icon(Icons.mail_outline, size: 20),
+                  label: Text(s.t('contactEmail')),
+                ),
+                const SizedBox(height: 8),
+                OutlinedButton.icon(
+                  onPressed: () => _open(AppConfig.getWhatsappUrl('en')),
+                  icon: const Icon(Icons.chat_outlined, size: 20),
+                  label: Text(s.t('contactWhatsapp')),
+                ),
+              ],
+              const SizedBox(height: 10),
+              TextButton.icon(
+                onPressed: () => _open(AppConfig.website),
+                icon: const Icon(Icons.public, size: 20),
+                label: Text(s.t('website')),
+              ),
+              TextButton.icon(
+                onPressed: () => _open(AppConfig.privacyPolicyUrl),
+                icon: const Icon(Icons.privacy_tip_outlined, size: 20),
+                label: Text(s.t('privacyPolicy')),
+              ),
+              TextButton.icon(
+                onPressed: () => _open(AppConfig.termsOfUseUrl),
+                icon: const Icon(Icons.description_outlined, size: 20),
+                label: Text(s.t('termsOfUse')),
+              ),
+              const SizedBox(height: 10),
+              FactRow(label: s.t('version'), value: '1.0.1'),
               FactRow(label: 'Package', value: c.spec.package),
             ],
           ),
         ),
       ],
     );
+  }
+
+  Future<void> _open(String url) async {
+    final uri = Uri.tryParse(url);
+    if (uri == null) return;
+    await launchUrl(uri, mode: LaunchMode.externalApplication);
   }
 
   Future<void> _restore(BuildContext context, AppController c) async {
@@ -190,14 +198,5 @@ class SettingsPage extends StatelessWidget {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(content: Text(ok ? s.t('restoreDone') : s.t('restoreFailed'))),
     );
-  }
-}
-
-Future<File?> buildBackupFile(AppController c) async {
-  try {
-    final file = await backupFile(c);
-    return file;
-  } catch (_) {
-    return null;
   }
 }

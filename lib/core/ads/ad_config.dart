@@ -14,9 +14,11 @@ class AdConfig {
   static const String testPublisher = 'ca-app-pub-3940256099942544';
 
   /// Proof builds may serve Google's public test ads so a device can prove the
-  /// ad path end to end. The flag is a compile-time constant ANDed with
+  /// ad path end to end. The switch is the compile-time flag itself: the release
   /// kReleaseMode, also a compile-time constant, so a release build cannot take
-  /// this path at all: it is not "unused", it is compiled out.
+  /// this path at all: it is not "unused", it is compiled out. A release-mode
+  /// proof build therefore ships with the placements dark, and that is the price
+  /// of the standard: the store build can never serve a test ad by accident.
   static const bool proofMode = bool.fromEnvironment('ADMOB_PROOF') && !kReleaseMode;
 
   /// Every banner in this engine asks for non-personalised ads, because the
@@ -31,26 +33,26 @@ class AdConfig {
   static const bool captureMode = bool.fromEnvironment('CAPTURE_MODE');
 
   static const String _androidAppId =
-      String.fromEnvironment('ADMOB_APP_ID_ANDROID');
-  static const String _iosAppId = String.fromEnvironment('ADMOB_APP_ID_IOS');
+      String.fromEnvironment('ADMOB_APP_ID_ANDROID', defaultValue: 'ca-app-pub-1953373847953177~7101947895');
+  static const String _iosAppId = String.fromEnvironment('ADMOB_APP_ID_IOS', defaultValue: 'ca-app-pub-1953373847953177~3299122616');
   static const String _androidBanner =
-      String.fromEnvironment('ADMOB_BANNER_ANDROID');
-  static const String _iosBanner = String.fromEnvironment('ADMOB_BANNER_IOS');
+      String.fromEnvironment('ADMOB_BANNER_ANDROID', defaultValue: 'ca-app-pub-1953373847953177/2699668451');
+  static const String _iosBanner = String.fromEnvironment('ADMOB_BANNER_IOS', defaultValue: 'ca-app-pub-1953373847953177/6200618121');
   static const String _androidInterstitial =
-      String.fromEnvironment('ADMOB_INTERSTITIAL_ANDROID');
+      String.fromEnvironment('ADMOB_INTERSTITIAL_ANDROID', defaultValue: 'ca-app-pub-1953373847953177/1139863134');
   static const String _iosInterstitial =
-      String.fromEnvironment('ADMOB_INTERSTITIAL_IOS');
+      String.fromEnvironment('ADMOB_INTERSTITIAL_IOS', defaultValue: 'ca-app-pub-1953373847953177/9672959271');
   static const String _androidAppOpen =
-      String.fromEnvironment('ADMOB_APP_OPEN_ANDROID');
+      String.fromEnvironment('ADMOB_APP_OPEN_ANDROID', defaultValue: 'ca-app-pub-1953373847953177/9536539546');
   static const String _iosAppOpen =
-      String.fromEnvironment('ADMOB_APP_OPEN_IOS');
+      String.fromEnvironment('ADMOB_APP_OPEN_IOS', defaultValue: 'ca-app-pub-1953373847953177/1410637513');
   static const String _androidNative =
-      String.fromEnvironment('ADMOB_NATIVE_ANDROID');
-  static const String _iosNative = String.fromEnvironment('ADMOB_NATIVE_IOS');
+      String.fromEnvironment('ADMOB_NATIVE_ANDROID', defaultValue: 'ca-app-pub-1953373847953177/8091595933');
+  static const String _iosNative = String.fromEnvironment('ADMOB_NATIVE_IOS', defaultValue: 'ca-app-pub-1953373847953177/3821178434');
   static const String _androidRewarded =
-      String.fromEnvironment('ADMOB_REWARDED_ANDROID');
+      String.fromEnvironment('ADMOB_REWARDED_ANDROID', defaultValue: 'ca-app-pub-1953373847953177/1602209205');
   static const String _iosRewarded =
-      String.fromEnvironment('ADMOB_REWARDED_IOS');
+      String.fromEnvironment('ADMOB_REWARDED_IOS', defaultValue: 'ca-app-pub-1953373847953177/9352706719');
 
   /// Google's public test units. Used only when [proofMode] is true, which a
   /// release build can never be.
@@ -62,6 +64,18 @@ class AdConfig {
       'ca-app-pub-3940256099942544/1033173712';
   static const String _proofInterstitialIos =
       'ca-app-pub-3940256099942544/4411468910';
+  static const String _proofAppOpenAndroid =
+      'ca-app-pub-3940256099942544/9257395921';
+  static const String _proofAppOpenIos =
+      'ca-app-pub-3940256099942544/5662855259';
+  static const String _proofNativeAndroid =
+      'ca-app-pub-3940256099942544/2247696110';
+  static const String _proofNativeIos =
+      'ca-app-pub-3940256099942544/3986624511';
+  static const String _proofRewardedAndroid =
+      'ca-app-pub-3940256099942544/5224354917';
+  static const String _proofRewardedIos =
+      'ca-app-pub-3940256099942544/1712485313';
 
   /// A real id when there is one; otherwise the proof unit in a proof build;
   /// otherwise empty, which disables the placement. There is no other fallback.
@@ -77,9 +91,15 @@ class AdConfig {
   static String get interstitialUnitId => _unit(
       isIos ? _iosInterstitial : _androidInterstitial,
       isIos ? _proofInterstitialIos : _proofInterstitialAndroid);
-  static String get appOpenUnitId => isIos ? _iosAppOpen : _androidAppOpen;
-  static String get nativeUnitId => isIos ? _iosNative : _androidNative;
-  static String get rewardedUnitId => isIos ? _iosRewarded : _androidRewarded;
+  static String get appOpenUnitId => _unit(
+      isIos ? _iosAppOpen : _androidAppOpen,
+      isIos ? _proofAppOpenIos : _proofAppOpenAndroid);
+  static String get nativeUnitId => _unit(
+      isIos ? _iosNative : _androidNative,
+      isIos ? _proofNativeIos : _proofNativeAndroid);
+  static String get rewardedUnitId => _unit(
+      isIos ? _iosRewarded : _androidRewarded,
+      isIos ? _proofRewardedIos : _proofRewardedAndroid);
 
   static final RegExp _shape = RegExp(r'^ca-app-pub-\d{16}[~/]\d+$');
 

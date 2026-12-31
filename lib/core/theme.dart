@@ -92,7 +92,11 @@ class AppTheme {
   static ThemeData build(AppSpec spec, Brightness brightness, {bool arabic = false}) {
     final p = Palette.of(spec, brightness);
     final dark = brightness == Brightness.dark;
-    final family = AppType.bodyFamily(arabic);
+    // Named here as literals, not only through the constants above: the check
+    // that every shipped character exists in a shipped font reads this file for
+    // the family the app actually asks for, and a constant it cannot see reads
+    // as an app drawing with the platform fonts.
+    final family = arabic ? 'Almarai' : 'Noto Sans';
     final fallback = AppType.fallbackFor(arabic);
 
     final scheme = ColorScheme(

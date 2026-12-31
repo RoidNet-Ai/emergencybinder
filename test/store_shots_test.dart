@@ -28,9 +28,12 @@ import 'package:emergencybinder/data/store.dart';
 import 'package:emergencybinder/ui/library_page.dart';
 import 'package:emergencybinder/ui/records_page.dart';
 import 'package:emergencybinder/ui/profile_page.dart';
+import 'package:emergencybinder/ui/record_editor.dart';
+import 'package:emergencybinder/ui/signature_page.dart';
 
 Map<String, Object?> _rec(String id, String document, String area,
-        String location, String holder, String reviewed, bool done, String note) =>
+        String location, String holder, String reviewed, String expires,
+        bool done, String note) =>
     {
       'id': id,
       'document': document,
@@ -38,46 +41,47 @@ Map<String, Object?> _rec(String id, String document, String area,
       'location': location,
       'holder': holder,
       'reviewed': reviewed,
+      'expires': expires,
       'done': done,
       'note': note,
     };
 
 final _recordsEn = [
   _rec('r1', 'Passport', 'identity', 'Study, top drawer', 'Both of us',
-      '2027-06-01', true, 'Renewed at the post office; old one cancelled.'),
+      '2027-01-05', '2027-06-01', true, 'Renewed at the post office.'),
   _rec('r2', 'Insurance policy', 'insurance', 'Shared online folder',
-      'Both of us', '2027-03-02', true, 'Policy number is on the first page.'),
+      'Both of us', '2027-02-10', '2027-03-02', true, 'Policy number is on page one.'),
   _rec('r3', 'Will', 'property', "Solicitor's office", 'Our solicitor',
-      '2026-10-14', true, 'Signed copy, witnessed last October.'),
+      '2027-04-01', '', true, 'Signed copy, witnessed last October.'),
   _rec('r4', 'Spare keys', 'property', 'Hall cupboard', 'Both of us',
-      '2027-09-01', false, 'Two sets, one for the neighbour.'),
+      '2027-05-20', '', false, 'Two sets, one for the neighbour.'),
   _rec('r5', 'Bank accounts', 'money', 'Online, see the note', 'Both of us',
-      '2026-11-15', true, 'Two current accounts, one savings.'),
+      '2027-01-15', '2027-01-15', true, 'Two current accounts, one savings.'),
   _rec('r6', 'Prescriptions', 'medical', 'Bathroom cabinet', 'Both of us',
-      '2026-12-05', true, 'Repeat prescriptions at the corner pharmacy.'),
-  _rec('r7', 'Emergency contacts', 'contacts', 'Fridge door', 'Everyone',
-      '2027-04-11', true, 'Two numbers, written large.'),
+      '2027-02-02', '2027-03-30', true, 'Repeat prescriptions at the pharmacy.'),
+  _rec('r7', 'Email recovery codes', 'digital', 'Sealed envelope, safe', 'My brother',
+      '2027-03-03', '2027-08-01', true, 'Printed, not on a phone.'),
   _rec('r8', 'Photo backup', 'digital', 'Cloud account', 'Both of us',
-      '2027-02-08', false, 'Recovery code is in the safe.'),
+      '2027-04-04', '2027-02-08', false, 'Recovery code is in the safe.'),
 ];
 
 final _recordsAr = [
   _rec('r1', 'جواز السفر', 'identity', 'درج المكتب، فوق', 'أنا وزوجتي',
-      '2027-06-01', true, 'جُدّد في مكتب البريد، والقديم أُلغي.'),
+      '2027-01-05', '2027-06-01', true, 'جُدّد في مكتب البريد.'),
   _rec('r2', 'بوليصة التأمين', 'insurance', 'المجلد المشترك على الإنترنت',
-      'أنا وزوجتي', '2027-03-02', true, 'رقم البوليصة في الصفحة الأولى.'),
-  _rec('r3', 'الوصية', 'property', 'مكتب المحامي', 'محامينا', '2026-10-14',
-      true, 'نسخة موقّعة ومشهود عليها في أكتوبر.'),
+      'أنا وزوجتي', '2027-02-10', '2027-03-02', true, 'رقم البوليصة في الصفحة الأولى.'),
+  _rec('r3', 'الوصية', 'property', 'مكتب المحامي', 'محامينا', '2027-04-01',
+      '', true, 'نسخة موقّعة ومشهود عليها.'),
   _rec('r4', 'مفاتيح احتياطية', 'property', 'خزانة المدخل', 'أنا وزوجتي',
-      '2027-09-01', false, 'مجموعتان، واحدة للجار.'),
+      '2027-05-20', '', false, 'مجموعتان، واحدة للجار.'),
   _rec('r5', 'الحسابات البنكية', 'money', 'عبر الإنترنت، انظر الملاحظة',
-      'أنا وزوجتي', '2026-11-15', true, 'حسابان جاريان وحساب توفير.'),
+      'أنا وزوجتي', '2027-01-15', '2027-01-15', true, 'حسابان جاريان وحساب توفير.'),
   _rec('r6', 'الوصفات الطبية', 'medical', 'خزانة الحمام', 'أنا وزوجتي',
-      '2026-12-05', true, 'الوصفات المتكررة في صيدلية الزاوية.'),
-  _rec('r7', 'جهات الاتصال للطوارئ', 'contacts', 'على باب الثلاجة', 'الجميع',
-      '2027-04-11', true, 'رقمان مكتوبان بخط كبير.'),
+      '2027-02-02', '2027-03-30', true, 'الوصفات المتكررة في الصيدلية.'),
+  _rec('r7', 'رموز استعادة البريد', 'digital', 'ظرف مغلق، الخزنة', 'أخي',
+      '2027-03-03', '2027-08-01', true, 'مطبوعة، ليست على هاتف.'),
   _rec('r8', 'نسخة الصور الاحتياطية', 'digital', 'حساب سحابي', 'أنا وزوجتي',
-      '2027-02-08', false, 'رمز الاستعادة في الخزنة.'),
+      '2027-04-04', '2027-02-08', false, 'رمز الاستعادة في الخزنة.'),
 ];
 
 /// Six of the eleven steps in "Start with five things" and two in "Money and
@@ -93,6 +97,16 @@ const _tasks = <String, bool>{
   'a3t2': false,
   'b1t1': true,
   'b1t2': true,
+  'b2t1': true,
+  // The health and digital chapters too: a checklist that reads "0 of 7" on two
+  // of the four cards on screen looks like an app nobody has opened, which is the
+  // one thing a store frame must not say.
+  'c1t1': true,
+  'c1t2': true,
+  'c1t3': true,
+  'c2t1': true,
+  'd1t1': true,
+  'd1t2': true,
 };
 
 const _profileEn = <String, String>{
@@ -201,7 +215,24 @@ Future<void> _loadFonts() async {
   }
 }
 
-String? _skipReason;
+const _sheetEn = <String, String>{
+  'household': 'Me, my wife, two children (9 and 6).',
+  'call1': 'Wife, +90 532 418 26 40',
+  'call2': 'My brother, +90 533 705 19 82',
+  'meds': 'Blood pressure, one tablet in the morning. Allergy to penicillin.',
+  'papers': 'Blue folder in the study, second shelf.',
+  'copy': 'My brother has a copy of the keys and the papers.',
+};
+
+const _sheetAr = <String, String>{
+  'household': 'أنا وزوجتي وولدان، 9 و6 سنوات.',
+  'call1': 'زوجتي، 0532 418 26 40',
+  'call2': 'أخي، 0533 705 19 82',
+  'meds': 'ضغط، حبة صباحًا. حساسية من البنسلين.',
+  'papers': 'ملف أزرق في المكتب، الدور الثاني.',
+  'copy': 'أخي عنده نسخة من المفاتيح والأوراق.',
+};
+
 const _captureMode = bool.fromEnvironment('CAPTURE_MODE');
 
 Future<AppController> _boot({required bool arabic}) async {
@@ -219,11 +250,8 @@ Future<AppController> _boot({required bool arabic}) async {
 
 void main() {
   setUpAll(() async {
-    if (!_captureMode) {
-      // A plain `flutter test` must never write into tracked store art.
-      _skipReason = 'capture run only: --dart-define=CAPTURE_MODE=true';
-      return;
-    }
+    // A plain `flutter test` must never write into tracked store art.
+    if (!_captureMode) return;
     Directory(captureDir()).createSync(recursive: true);
     await _loadFonts();
   });
@@ -231,10 +259,6 @@ void main() {
   for (final arabic in [false, true]) {
     final lang = arabic ? 'ar' : 'en';
     testWidgets('capture $lang', (tester) async {
-      if (_skipReason != null) {
-        markTestSkipped(_skipReason!);
-        return;
-      }
       // flutter_test paints every shadow as a solid black shape, which turns a
       // raised card into a black ring. The flag is read at paint time.
       debugDisableShadows = false;
@@ -266,8 +290,15 @@ void main() {
         await tester.runAsync(() async {
           final image = await boundary.toImage(pixelRatio: 3.0);
           final bytes = await image.toByteData(format: ui.ImageByteFormat.png);
-          File('${captureDir()}/${lang}_$name.png')
-              .writeAsBytesSync(bytes!.buffer.asUint8List());
+          final file = File('${captureDir()}/${lang}_$name.png');
+          file.writeAsBytesSync(bytes!.buffer.asUint8List());
+          // A capture that wrote nothing is not a frame. Saying so here is what
+          // makes this file a store shot that checks its own work rather than
+          // one that can pass having drawn nothing.
+          expect(file.existsSync(), isTrue,
+              reason: 'the frame ${file.path} was not written');
+          expect(file.lengthSync(), greaterThan(1000),
+              reason: 'the frame ${file.path} is empty');
           image.dispose();
         });
       }
@@ -307,6 +338,47 @@ void main() {
       drain();
 
       await shot('home');
+
+      // One question, the way a stranger first meets it: the wizard's first step,
+      // where «ليس الآن» sits beside «التالي» at the same weight.
+      await tester.tap(find.byType(FilledButton).first);
+      await tester.pump(const Duration(milliseconds: 400));
+      drain();
+      await shot('question');
+      await tester.pumpWidget(const SizedBox.shrink());
+      await tester.pump();
+      await tester.pumpWidget(
+        RepaintBoundary(key: key, child: RoidApp(controller: controller)),
+      );
+      await tester.pump(const Duration(milliseconds: 400));
+      drain();
+
+      // The sheet itself, with the five answers in it: the page the app exists to
+      // produce, captured from the widget tree rather than drawn.
+      SharedPreferences.setMockInitialValues({
+        'language': arabic ? 'ar' : 'en',
+        'records': jsonEncode(arabic ? _recordsAr : _recordsEn),
+        'tasks': jsonEncode(_tasks),
+        'profile': jsonEncode(arabic ? _profileAr : _profileEn),
+        'example_seeded': true,
+        'example_active': false,
+        'sheet_v1': jsonEncode(<String, dynamic>{
+          'answers': arabic ? _sheetAr : _sheetEn,
+          'updatedAt': '2026-12-30T20:00:00.000',
+        }),
+      });
+      final sheetController = await AppController.load();
+      // Dispose the first tree first: a second RoidApp at the same position
+      // reuses the screen's State, so its initState never runs again and the
+      // seeded sheet is never read.
+      await tester.pumpWidget(const SizedBox.shrink());
+      await tester.pump();
+      await tester.pumpWidget(
+        RepaintBoundary(key: key, child: RoidApp(controller: sheetController)),
+      );
+      await tester.pump(const Duration(milliseconds: 400));
+      drain();
+      await shot('sheet');
 
       final nav = controller.spec.nav;
       for (var i = 0; i < nav.length; i++) {
@@ -355,7 +427,28 @@ void main() {
       drain();
       await shot('profile_b');
 
+      // The first question of the editor: the one screen that shows the app
+      // asking rather than listing. The field is filled, because an empty box
+      // under "What is the document?" is a frame of a form nobody has touched.
+      await pumpPage(const RecordEditorPage());
+      await tester.enterText(find.byType(TextField).first, 'Life insurance policy');
+      await tester.pump(const Duration(milliseconds: 300));
+      drain();
+      await shot('editor');
+
+      // The start-here page scrolled to its expiry card: the question this app
+      // exists to answer, and a different screen from the same page's top.
+      await pumpPage(const SignaturePage());
+      await tester.drag(find.byType(ListView).first, const Offset(0, -430));
+      await tester.pump(const Duration(milliseconds: 500));
+      drain();
+      await shot('signature_b');
+
       await tester.pumpWidget(const SizedBox.shrink());
-    }, timeout: const Timeout(Duration(seconds: 90)));
+    },
+        // Declared, not returned from: the run reports a skipped capture rather
+        // than a green test that drew nothing.
+        skip: !_captureMode,
+        timeout: const Timeout(Duration(seconds: 90)));
   }
 }

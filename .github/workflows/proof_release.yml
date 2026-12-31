@@ -92,6 +92,14 @@ jobs:
           fi
           APK=$(find build/app/outputs/flutter-apk -name '*arm64*.apk' | head -1)
           if [ -z "$APK" ]; then echo "::warning::no APK to send"; exit 0; fi
+          VERSION=$(sed -n 's/^version: *//p' pubspec.yaml | head -1)
+          CAPTION=$(printf '%s\n%s\n%s' \
+            "ملف الطوارئ (Emergency File) — الإصدار $VERSION" \
+            "نسخة تجربة للهاتف: release، arm64. ليست نسخة متجر." \
+            "أرسلها RoidNet build agent — GitHub Actions، تشغيل $GITHUB_RUN_ID")
+          echo "caption:"; echo "$CAPTION"
           python3 -m pip install --quiet telethon
-          python3 .github/scripts/send_to_telegram.py "$APK" \
-            "Emergency File proof build (ملف الطوارئ) - release mode, arm64, test ad units and configured prices. Not a store build."
+          # One build in the group at a time: earlier files carrying this app's
+          # name are removed before the new one goes up.
+          TELEGRAM_REPLACE_TAG="ملف الطوارئ" \
+          python3 .github/scripts/send_to_telegram.py "$APK" "$CAPTION"

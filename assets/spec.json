@@ -1,551 +1,634 @@
 {
- "id": "emergencybinder",
- "package": "com.roidnet.emergencybinder",
- "nameEn": "Family Binder",
- "nameAr": "ملف العائلة",
- "taglineEn": "Where everything is, so nobody has to guess",
- "taglineAr": "أين كل شيء، حتى لا يضطر أحد للتخمين",
- "descriptionEn": "One place that records where each important document is, who holds it, and when it was last checked: identity, insurance, money, property, medical and digital accounts.",
- "readmeEn": "Not a will and not legal advice: the map to everything else. For each document it records where the original is, who else knows, and when you last confirmed it, so a family in a hard week is not searching a house for a policy number.",
- "motif": "shield",
- "homeVariant": "counter",
- "defaultCurrency": "USD",
- "freeLimit": 12,
- "private": true,
- "palette": {
-  "paper": "#F4F2EE",
-  "ink": "#17181A",
-  "primary": "#3A4B3F",
-  "accent": "#A2603C"
- },
- "record": {
-  "oneEn": "Document",
-  "oneAr": "وثيقة",
-  "manyEn": "Documents",
-  "manyAr": "وثائق",
-  "titleField": "document",
-  "amountField": "",
-  "dateField": "reviewed",
-  "groupField": "area",
-  "doneField": "done"
- },
- "profile": {
-  "titleEn": "The household, on one page",
-  "titleAr": "البيت في صفحة واحدة",
-  "introEn": "The page someone opens when they cannot ask you. Who lives here, who to call, where the papers are, and how the house runs. Copy it as a message before you need it.",
-  "introAr": "الصفحة التي يفتحها أحدهم حين لا يستطيع سؤالك. من يسكن هنا، ومن يتصل به، وأين الأوراق، وكيف يسير البيت. انسخها رسالةً قبل أن تحتاجها.",
-  "groups": [
-   {
-    "id": "people",
-    "titleEn": "Who lives here",
-    "titleAr": "من يسكن هنا",
-    "fields": [
-     {
-      "id": "household",
-      "labelEn": "Everyone in the house",
-      "labelAr": "كل من في البيت",
-      "hintEn": "Names, ages, and who is the child of whom",
-      "hintAr": "الأسماء والأعمار ومن هو ابن من",
-      "type": "long"
-     },
-     {
-      "id": "firstCall",
-      "labelEn": "Call first",
-      "labelAr": "اتصل أولاً",
-      "hintEn": "Name, relation, number",
-      "hintAr": "الاسم، الصلة، الرقم"
-     },
-     {
-      "id": "secondCall",
-      "labelEn": "Call second",
-      "labelAr": "اتصل ثانياً",
-      "hintEn": "Someone who can make decisions",
-      "hintAr": "شخص يستطيع اتخاذ القرار"
-     },
-     {
-      "id": "doctor",
-      "labelEn": "Family doctor",
-      "labelAr": "طبيب العائلة",
-      "hintEn": "Practice and number",
-      "hintAr": "العيادة والرقم"
-     },
-     {
-      "id": "conditions",
-      "labelEn": "Conditions and medication",
-      "labelAr": "الحالات والأدوية",
-      "hintEn": "Who takes what, and where it is kept",
-      "hintAr": "من يأخذ ماذا، وأين يُحفظ",
-      "type": "long"
-     },
-     {
-      "id": "school",
-      "labelEn": "School and nursery",
-      "labelAr": "المدرسة والحضانة",
-      "hintEn": "Name, number, and who may collect",
-      "hintAr": "الاسم والرقم ومن يحق له الاستلام"
-     }
-    ]
-   },
-   {
-    "id": "papers",
-    "titleEn": "Where the papers are",
-    "titleAr": "أين الأوراق",
-    "fields": [
-     {
-      "id": "binder",
-      "labelEn": "The binder or folder",
-      "labelAr": "الملف أو الحافظة",
-      "hintEn": "The drawer, the shelf, the room",
-      "hintAr": "الدرج، الرف، الغرفة"
-     },
-     {
-      "id": "safe",
-      "labelEn": "Safe or lockbox",
-      "labelAr": "الخزنة أو الصندوق",
-      "hintEn": "Where it is, and who else can open it",
-      "hintAr": "أين هي، ومن يمكنه فتحها"
-     },
-     {
-      "id": "will",
-      "labelEn": "Will and power of attorney",
-      "labelAr": "الوصية والتوكيل",
-      "hintEn": "Who holds the original, and the solicitor's number",
-      "hintAr": "من يحفظ الأصل، ورقم المحامي"
-     },
-     {
-      "id": "insurance",
-      "labelEn": "Insurance policies",
-      "labelAr": "بوالص التأمين",
-      "hintEn": "Life, health, home: company and policy number",
-      "hintAr": "الحياة، الصحة، المنزل: الشركة ورقم البوليصة",
-      "type": "long"
-     },
-     {
-      "id": "bank",
-      "labelEn": "Accounts and the bank",
-      "labelAr": "الحسابات والبنك",
-      "hintEn": "Which bank, which branch, who is a signatory",
-      "hintAr": "أي بنك، أي فرع، من له حق التوقيع",
-      "type": "long"
-     },
-     {
-      "id": "digital",
-      "labelEn": "Where the passwords live",
-      "labelAr": "أين كلمات المرور",
-      "hintEn": "The manager, not the passwords themselves",
-      "hintAr": "مدير كلمات المرور، لا الكلمات نفسها"
-     }
-    ]
-   },
-   {
-    "id": "house",
-    "titleEn": "How the house runs",
-    "titleAr": "كيف يسير البيت",
-    "fields": [
-     {
-      "id": "utilities",
-      "labelEn": "Utilities",
-      "labelAr": "الخدمات",
-      "hintEn": "Electricity, water, gas: supplier and account",
-      "hintAr": "الكهرباء والماء والغاز: المزود والحساب",
-      "type": "long"
-     },
-     {
-      "id": "shutoff",
-      "labelEn": "Water and gas shut-offs",
-      "labelAr": "محابس الماء والغاز",
-      "hintEn": "Where they are and what they look like",
-      "hintAr": "أين هي وكيف تبدو",
-      "type": "long"
-     },
-     {
-      "id": "alarm",
-      "labelEn": "Alarm and keys",
-      "labelAr": "الإنذار والمفاتيح",
-      "hintEn": "Code holder, spare keys, who has one",
-      "hintAr": "حامل الرمز، المفاتيح الاحتياطية، من لديه واحد"
-     },
-     {
-      "id": "pets",
-      "labelEn": "Pets",
-      "labelAr": "الحيوانات",
-      "hintEn": "Names, vet, food, medication",
-      "hintAr": "الأسماء، الطبيب البيطري، الطعام، الدواء",
-      "type": "long"
-     },
-     {
-      "id": "help",
-      "labelEn": "Regular help",
-      "labelAr": "المساعدة المعتادة",
-      "hintEn": "Cleaner, carer, gardener: name and day",
-      "hintAr": "عاملة، مقدم رعاية، بستاني: الاسم واليوم"
-     }
-    ]
-   }
-  ]
- },
- "fields": [
-  {
-   "id": "document",
-   "type": "text",
-   "labelEn": "Document or item",
-   "labelAr": "الوثيقة أو البند",
-   "required": true,
-   "hintEn": "Life insurance policy",
-   "hintAr": "بوليصة تأمين على الحياة"
+  "id": "emergencybinder",
+  "package": "com.roidnet.emergencybinder",
+  "nameEn": "Emergency File",
+  "nameAr": "ملف الطوارئ",
+  "taglineEn": "Every document, where it is, and who to call",
+  "taglineAr": "كل وثيقة: أين هي، ومن تتصل به",
+  "descriptionEn": "One place that records where each important document is, who holds it, when it was last checked and when it expires: identity, insurance, money, property, medical and digital accounts.",
+  "readmeEn": "Not a will and not legal advice: the map to everything else. For each document it records where the original is, who else knows, when you last confirmed it and when it expires, so a family in a hard week is not searching a house for a policy number.",
+  "motif": "shield",
+  "homeVariant": "counter",
+  "defaultCurrency": "USD",
+  "freeLimit": 12,
+  "private": true,
+  "palette": {
+    "paper": "#F4F2EE",
+    "ink": "#17181A",
+    "primary": "#3A4B3F",
+    "accent": "#A2603C"
   },
-  {
-   "id": "area",
-   "type": "choice",
-   "labelEn": "Area",
-   "labelAr": "المجال",
-   "options": [
+  "record": {
+    "oneEn": "Document",
+    "oneAr": "وثيقة",
+    "manyEn": "Documents",
+    "manyAr": "وثائق",
+    "titleField": "document",
+    "amountField": "",
+    "dateField": "reviewed",
+    "groupField": "area",
+    "doneField": "done"
+  },
+  "profile": {
+    "titleEn": "The household, on one page",
+    "titleAr": "البيت في صفحة واحدة",
+    "introEn": "The page someone opens when they cannot ask you. Who lives here, who to call, where the papers are, and how the house runs. Copy it as a message before you need it.",
+    "introAr": "الصفحة التي يفتحها أحدهم حين لا يستطيع سؤالك. من يسكن هنا، ومن يتصل به، وأين الأوراق، وكيف يسير البيت. انسخها رسالةً قبل أن تحتاجها.",
+    "groups": [
+      {
+        "id": "people",
+        "titleEn": "Who lives here",
+        "titleAr": "من يسكن هنا",
+        "fields": [
+          {
+            "id": "household",
+            "labelEn": "Everyone in the house",
+            "labelAr": "كل من في البيت",
+            "hintEn": "Names, ages, and who is the child of whom",
+            "hintAr": "الأسماء والأعمار ومن هو ابن من",
+            "type": "long"
+          },
+          {
+            "id": "firstCall",
+            "labelEn": "Call first",
+            "labelAr": "اتصل أولاً",
+            "hintEn": "Name, relation, number",
+            "hintAr": "الاسم، الصلة، الرقم"
+          },
+          {
+            "id": "secondCall",
+            "labelEn": "Call second",
+            "labelAr": "اتصل ثانياً",
+            "hintEn": "Someone who can make decisions",
+            "hintAr": "شخص يستطيع اتخاذ القرار"
+          },
+          {
+            "id": "doctor",
+            "labelEn": "Family doctor",
+            "labelAr": "طبيب العائلة",
+            "hintEn": "Practice and number",
+            "hintAr": "العيادة والرقم"
+          },
+          {
+            "id": "conditions",
+            "labelEn": "Conditions and medication",
+            "labelAr": "الحالات والأدوية",
+            "hintEn": "Who takes what, and where it is kept",
+            "hintAr": "من يأخذ ماذا، وأين يُحفظ",
+            "type": "long"
+          },
+          {
+            "id": "school",
+            "labelEn": "School and nursery",
+            "labelAr": "المدرسة والحضانة",
+            "hintEn": "Name, number, and who may collect",
+            "hintAr": "الاسم والرقم ومن يحق له الاستلام"
+          }
+        ]
+      },
+      {
+        "id": "papers",
+        "titleEn": "Where the papers are",
+        "titleAr": "أين الأوراق",
+        "fields": [
+          {
+            "id": "binder",
+            "labelEn": "The binder or folder",
+            "labelAr": "الملف أو الحافظة",
+            "hintEn": "The drawer, the shelf, the room",
+            "hintAr": "الدرج، الرف، الغرفة"
+          },
+          {
+            "id": "safe",
+            "labelEn": "Safe or lockbox",
+            "labelAr": "الخزنة أو الصندوق",
+            "hintEn": "Where it is, and who else can open it",
+            "hintAr": "أين هي، ومن يمكنه فتحها"
+          },
+          {
+            "id": "will",
+            "labelEn": "Will and power of attorney",
+            "labelAr": "الوصية والتوكيل",
+            "hintEn": "Who holds the original, and the solicitor's number",
+            "hintAr": "من يحفظ الأصل، ورقم المحامي"
+          },
+          {
+            "id": "insurance",
+            "labelEn": "Insurance policies",
+            "labelAr": "بوالص التأمين",
+            "hintEn": "Life, health, home: company and policy number",
+            "hintAr": "الحياة، الصحة، المنزل: الشركة ورقم البوليصة",
+            "type": "long"
+          },
+          {
+            "id": "bank",
+            "labelEn": "Accounts and the bank",
+            "labelAr": "الحسابات والبنك",
+            "hintEn": "Which bank, which branch, who is a signatory",
+            "hintAr": "أي بنك، أي فرع، من له حق التوقيع",
+            "type": "long"
+          },
+          {
+            "id": "digital",
+            "labelEn": "Where the passwords live",
+            "labelAr": "أين كلمات المرور",
+            "hintEn": "The manager, not the passwords themselves",
+            "hintAr": "مدير كلمات المرور، لا الكلمات نفسها"
+          }
+        ]
+      },
+      {
+        "id": "house",
+        "titleEn": "How the house runs",
+        "titleAr": "كيف يسير البيت",
+        "fields": [
+          {
+            "id": "utilities",
+            "labelEn": "Utilities",
+            "labelAr": "الخدمات",
+            "hintEn": "Electricity, water, gas: supplier and account",
+            "hintAr": "الكهرباء والماء والغاز: المزود والحساب",
+            "type": "long"
+          },
+          {
+            "id": "shutoff",
+            "labelEn": "Water and gas shut-offs",
+            "labelAr": "محابس الماء والغاز",
+            "hintEn": "Where they are and what they look like",
+            "hintAr": "أين هي وكيف تبدو",
+            "type": "long"
+          },
+          {
+            "id": "alarm",
+            "labelEn": "Alarm and keys",
+            "labelAr": "الإنذار والمفاتيح",
+            "hintEn": "Code holder, spare keys, who has one",
+            "hintAr": "حامل الرمز، المفاتيح الاحتياطية، من لديه واحد"
+          },
+          {
+            "id": "pets",
+            "labelEn": "Pets",
+            "labelAr": "الحيوانات",
+            "hintEn": "Names, vet, food, medication",
+            "hintAr": "الأسماء، الطبيب البيطري، الطعام، الدواء",
+            "type": "long"
+          },
+          {
+            "id": "help",
+            "labelEn": "Regular help",
+            "labelAr": "المساعدة المعتادة",
+            "hintEn": "Cleaner, carer, gardener: name and day",
+            "hintAr": "عاملة، مقدم رعاية، بستاني: الاسم واليوم"
+          }
+        ]
+      }
+    ]
+  },
+  "fields": [
     {
-     "id": "identity",
-     "en": "Identity",
-     "ar": "الهوية"
+      "id": "document",
+      "type": "text",
+      "labelEn": "What is the document?",
+      "labelAr": "ما هي الوثيقة؟",
+      "required": true,
+      "hintEn": "Life insurance policy",
+      "hintAr": "بوليصة تأمين على الحياة"
     },
     {
-     "id": "insurance",
-     "en": "Insurance",
-     "ar": "التأمين"
+      "id": "area",
+      "type": "choice",
+      "labelEn": "Which part of life is it?",
+      "labelAr": "أي جزء من حياتك؟",
+      "required": true,
+      "options": [
+        {
+          "id": "identity",
+          "en": "Identity",
+          "ar": "الهوية"
+        },
+        {
+          "id": "insurance",
+          "en": "Insurance",
+          "ar": "التأمين"
+        },
+        {
+          "id": "money",
+          "en": "Money",
+          "ar": "المال"
+        },
+        {
+          "id": "property",
+          "en": "Property",
+          "ar": "العقار"
+        },
+        {
+          "id": "medical",
+          "en": "Medical",
+          "ar": "الصحة"
+        },
+        {
+          "id": "digital",
+          "en": "Digital accounts",
+          "ar": "الحسابات الرقمية"
+        }
+      ]
     },
     {
-     "id": "money",
-     "en": "Money",
-     "ar": "المال"
+      "id": "location",
+      "type": "text",
+      "labelEn": "Where is it kept?",
+      "labelAr": "أين تُحفظ؟",
+      "required": true,
+      "hintEn": "Blue folder, top shelf",
+      "hintAr": "ملف أزرق، الرف الأعلى"
     },
     {
-     "id": "property",
-     "en": "Property",
-     "ar": "العقار"
+      "id": "holder",
+      "type": "text",
+      "labelEn": "Who else holds it or knows?",
+      "labelAr": "من غيرك يحتفظ بها أو يعرف؟",
+      "hintEn": "Name of a person or office",
+      "hintAr": "اسم شخص أو مكتب"
     },
     {
-     "id": "medical",
-     "en": "Medical",
-     "ar": "الصحة"
+      "id": "reviewed",
+      "type": "date",
+      "labelEn": "When did you last check it?",
+      "labelAr": "متى راجعتها آخر مرة؟"
     },
     {
-     "id": "contacts",
-     "en": "Contacts",
-     "ar": "جهات الاتصال"
+      "id": "expires",
+      "type": "date",
+      "labelEn": "When does it expire?",
+      "labelAr": "متى تنتهي؟"
     },
     {
-     "id": "digital",
-     "en": "Digital",
-     "ar": "الحسابات الرقمية"
+      "id": "done",
+      "type": "bool",
+      "labelEn": "Confirmed",
+      "labelAr": "مؤكد"
+    },
+    {
+      "id": "note",
+      "type": "note",
+      "labelEn": "Reference or notes",
+      "labelAr": "المرجع أو ملاحظات"
     }
-   ]
-  },
-  {
-   "id": "location",
-   "type": "text",
-   "labelEn": "Where it is",
-   "labelAr": "أين هي",
-   "hintEn": "Blue folder, top shelf",
-   "hintAr": "ملف أزرق، الرف الأعلى"
-  },
-  {
-   "id": "holder",
-   "type": "text",
-   "labelEn": "Who else knows",
-   "labelAr": "من يعرف أيضاً",
-   "hintEn": "Name of a person or office",
-   "hintAr": "اسم شخص أو مكتب"
-  },
-  {
-   "id": "reviewed",
-   "type": "date",
-   "labelEn": "Review by",
-   "labelAr": "المراجعة قبل"
-  },
-  {
-   "id": "done",
-   "type": "bool",
-   "labelEn": "Confirmed",
-   "labelAr": "مؤكد"
-  },
-  {
-   "id": "note",
-   "type": "note",
-   "labelEn": "Reference or notes",
-   "labelAr": "المرجع أو ملاحظات"
-  },
-  {
-   "id": "photo",
-   "type": "photo",
-   "labelEn": "Photo",
-   "labelAr": "صورة"
-  }
- ],
- "tools": [
-  {
-   "id": "fund",
-   "titleEn": "Emergency fund target",
-   "titleAr": "هدف صندوق الطوارئ",
-   "bodyEn": "Monthly essential costs multiplied by the months you want covered. Three months is the usual starting point for one income.",
-   "bodyAr": "المصروفات الأساسية الشهرية مضروبة في عدد الأشهر التي تريد تغطيتها. ثلاثة أشهر نقطة البداية المعتادة لدخل واحد.",
-   "inputs": [
+  ],
+  "tools": [
     {
-     "id": "monthly",
-     "labelEn": "Monthly essentials",
-     "labelAr": "المصروفات الأساسية الشهرية",
-     "type": "number"
+      "id": "fund",
+      "titleEn": "Emergency fund target",
+      "titleAr": "هدف صندوق الطوارئ",
+      "bodyEn": "Monthly essential costs multiplied by the months you want covered. Three months is the usual starting point for one income.",
+      "bodyAr": "المصروفات الأساسية الشهرية مضروبة في عدد الأشهر التي تريد تغطيتها. ثلاثة أشهر نقطة البداية المعتادة لدخل واحد.",
+      "inputs": [
+        {
+          "id": "monthly",
+          "labelEn": "Monthly essentials",
+          "labelAr": "المصروفات الأساسية الشهرية",
+          "type": "number"
+        },
+        {
+          "id": "months",
+          "labelEn": "Months",
+          "labelAr": "الأشهر",
+          "type": "number"
+        }
+      ],
+      "formula": "multiply",
+      "resultLabelEn": "Target",
+      "resultLabelAr": "الهدف",
+      "unit": "money",
+      "noteEn": "",
+      "noteAr": ""
+    }
+  ],
+  "strings": {
+    "en": {
+      "intro1Title": "One list, known by two people",
+      "intro1Body": "Where the policy is, who holds the deed, which folder has the passports.",
+      "intro2Title": "Reviewed once a year",
+      "intro2Body": "A date on every document tells you what has gone stale before a hard week finds it.",
+      "intro3Title": "Stays on this phone",
+      "intro3Body": "No account, no cloud, no upload. A backup you keep yourself is the copy.",
+      "tabSignature": "My sheet",
+      "startHere": "If something happens, start here",
+      "startHereBody": "One page for the person standing in your kitchen who does not know where anything is.",
+      "startHereNote": "Nothing here is a password or an account number. It is a map of where things are and who to call.",
+      "areaContacts": "Who to call",
+      "areaMedical": "Medical",
+      "areaInsurance": "Insurance",
+      "areaIdentity": "Identity",
+      "areaProperty": "Property",
+      "areaMoney": "Money",
+      "areaDigital": "Digital",
+      "nothingShort": "nothing yet",
+      "documentsCount": "Documents",
+      "needReview": "Past review date",
+      "notGathered": "Not gathered",
+      "oldestReview": "Oldest review",
+      "nothingHere": "Nothing recorded in this area yet.",
+      "tabRecords": "Documents",
+      "tabLibrary": "The checklists",
+      "tabSettings": "Settings",
+      "childCardTitle": "The household, on one page",
+      "childCardBody": "Who lives here, who to call, where the papers are, how the house runs.",
+      "childCardAction": "Open the page",
+      "gapsTitle": "What is missing",
+      "gapsMissing": "Nothing recorded in {areas}.",
+      "gapsNone": "Every area has something recorded, and no review date has passed.",
+      "gapsOverdue.one": "{n} review date has passed.",
+      "gapsOverdue.many": "{n} review dates have passed.",
+      "gapsOverdue.two": "{n} review dates have passed.",
+      "gapsOverdue.few": "{n} review dates have passed.",
+      "gapsUnconfirmed.one": "{n} document is not confirmed yet.",
+      "gapsUnconfirmed.many": "{n} documents are not confirmed yet.",
+      "gapsUnconfirmed.two": "{n} documents are not confirmed yet.",
+      "gapsUnconfirmed.few": "{n} documents are not confirmed yet.",
+      "oldestReviewLine": "Oldest review {date}, {state}",
+      "exitConfirm": "Press back again to exit",
+      "adLabel": "Ad",
+      "discountTitle": "One-time offer",
+      "discountBody": "Half price for the first day. One payment, yours for good: no ads, and no limit on how many documents you record.",
+      "discountCta": "Take it for {price}",
+      "discountNo": "No thanks, keep the free version",
+      "discountEnded": "The offer has ended.",
+      "expiringTitle": "Expiring next",
+      "expiringNone": "No expiry date recorded yet.",
+      "expired": "Expired",
+      "expiresIn": "Expires in {n} days",
+      "expiresToday": "Expires today",
+      "expiresOn": "Expires {date}",
+      "noExpiry": "No expiry date",
+      "stepOf": "Step {i} of {n}",
+      "nextStep": "Next",
+      "backStep": "Back",
+      "wizardSave": "Save this document",
+      "summaryTitle": "One last look",
+      "editHint": "Anything you add here you can change or delete later, in one tap.",
+      "quickSearchTitle": "Find a document",
+      "freeLeft": "{n} of 12 free entries used",
+      "rewardTitle": "Watch a short ad to unlock this entry",
+      "rewardBody": "The free version records twelve documents. One short ad opens this one without paying.",
+      "rewardCta": "Watch and add it",
+      "rewardNo": "Not now",
+      "developer": "Developer",
+      "contactWhatsapp": "Message us on WhatsApp",
+      "contactEmail": "Email support",
+      "website": "Website",
+      "privacyPolicy": "Privacy policy",
+      "termsOfUse": "Terms of use",
+      "sourcesTitle": "Where the facts come from",
+      "tabExtra": "More cards",
+      "phHousehold": "e.g. Me, my wife, two children",
+      "phCall1": "e.g. Wife, and the number",
+      "phCall2": "e.g. My brother, and the number",
+      "phMeds": "e.g. Blood pressure, one tablet",
+      "phPapers": "e.g. Blue folder in the study",
+      "phCopy": "e.g. My brother has a copy"
+    },
+    "ar": {
+      "intro1Title": "قائمة واحدة يعرفها شخصان",
+      "intro1Body": "أين البوليصة، ومن يحمل سند الملكية، وأي ملف فيه جوازات السفر.",
+      "intro2Title": "مراجعة مرة في السنة",
+      "intro2Body": "تاريخ على كل ورقة يخبرك بما صار قديماً قبل أن يكتشفه أسبوع صعب.",
+      "intro3Title": "يبقى على هذا الهاتف",
+      "intro3Body": "بلا حساب وبلا سحابة وبلا رفع. النسخة الاحتياطية التي تحفظها بنفسك هي النسخة.",
+      "tabSignature": "ورقتي",
+      "startHere": "إن حدث شيء، ابدأ هنا",
+      "startHereBody": "صفحة واحدة لمن يقف في مطبخك ولا يعرف أين شيء.",
+      "startHereNote": "لا شيء هنا كلمة مرور أو رقم حساب. إنها خريطة للأماكن ومن يمكن الاتصال به.",
+      "areaContacts": "من تتصل به",
+      "areaMedical": "الصحة",
+      "areaInsurance": "التأمين",
+      "areaIdentity": "الهوية",
+      "areaProperty": "الممتلكات",
+      "areaMoney": "المال",
+      "areaDigital": "الرقمي",
+      "nothingShort": "لا شيء بعد",
+      "documentsCount": "أوراق",
+      "needReview": "تجاوزت المراجعة",
+      "notGathered": "لم تُجمع",
+      "oldestReview": "أقدم مراجعة",
+      "nothingHere": "لا شيء مسجل في هذا المجال بعد.",
+      "tabRecords": "المستندات",
+      "tabLibrary": "قوائم الخطوات",
+      "tabSettings": "الإعدادات",
+      "childCardTitle": "البيت في صفحة واحدة",
+      "childCardBody": "من يسكن هنا، ومن تتصل به، وأين الأوراق، وكيف يسير البيت.",
+      "childCardAction": "افتح الصفحة",
+      "gapsTitle": "ما ينقص",
+      "gapsMissing": "لا شيء مسجَّل في: {areas}.",
+      "gapsNone": "كل قسم فيه شيء، ولا مراجعة فاتت.",
+      "gapsOverdue.one": "فات تاريخ مراجعة واحد.",
+      "gapsOverdue.two": "فات تاريخا مراجعة.",
+      "gapsOverdue.few": "فاتت {n} تواريخ مراجعة.",
+      "gapsOverdue.many": "فات {n} تاريخ مراجعة.",
+      "gapsUnconfirmed.one": "ورقة واحدة غير مؤكَّدة بعد.",
+      "gapsUnconfirmed.two": "ورقتان غير مؤكَّدتين بعد.",
+      "gapsUnconfirmed.few": "{n} أوراق غير مؤكَّدة بعد.",
+      "gapsUnconfirmed.many": "{n} ورقة غير مؤكَّدة بعد.",
+      "oldestReviewLine": "أقدم مراجعة: {date}. {state}",
+      "exitConfirm": "اضغط مرة ثانية للخروج",
+      "adLabel": "إعلان",
+      "discountTitle": "عرض لمرة واحدة",
+      "discountBody": "نصف السعر اليوم فقط. تدفع مرة واحدة، وتبقى لك: بلا إعلانات، وبلا حد لعدد الأوراق.",
+      "discountCta": "افتحه بـ {price}",
+      "discountNo": "لا، شكراً. أكمل بالنسخة المجانية",
+      "discountEnded": "انتهى العرض.",
+      "expiringTitle": "ينتهي قريباً",
+      "expiringNone": "لا يوجد تاريخ انتهاء مسجّل بعد.",
+      "expired": "منتهي",
+      "expiresIn": "تنتهي بعد {n} يوماً",
+      "expiresToday": "تنتهي اليوم",
+      "expiresOn": "تنتهي {date}",
+      "noExpiry": "بلا تاريخ انتهاء",
+      "stepOf": "الخطوة {i} من {n}",
+      "nextStep": "التالي",
+      "backStep": "رجوع",
+      "wizardSave": "احفظ هذه الورقة",
+      "summaryTitle": "نظرة أخيرة",
+      "editHint": "أي شيء تضيفه هنا تستطيع تعديله أو حذفه لاحقاً، بضغطة واحدة.",
+      "quickSearchTitle": "ابحث عن ورقة",
+      "freeLeft": "استخدمت {n} من 12 ورقة مجاناً",
+      "rewardTitle": "شاهد إعلاناً قصيراً لفتح هذا السجل",
+      "rewardBody": "النسخة المجانية تحفظ اثنتي عشرة ورقة. إعلان قصير يفتح هذه الورقة بلا دفع.",
+      "rewardCta": "شاهد وأضفها",
+      "rewardNo": "ليس الآن",
+      "developer": "المطوّر",
+      "contactWhatsapp": "تواصل معنا على واتساب",
+      "contactEmail": "راسل الدعم بالبريد",
+      "website": "الموقع",
+      "privacyPolicy": "سياسة الخصوصية",
+      "termsOfUse": "شروط الاستخدام",
+      "sourcesTitle": "من أين جاءت المعلومات",
+      "tabExtra": "كروت أخرى",
+      "phHousehold": "مثال: أنا وزوجتي وولدان",
+      "phCall1": "مثال: زوجتي، والرقم",
+      "phCall2": "مثال: أخي، والرقم",
+      "phMeds": "مثال: ضغط، حبة صباحًا",
+      "phPapers": "مثال: ملف أزرق في المكتب",
+      "phCopy": "مثال: أخي عنده نسخة"
+    }
+  },
+  "nav": [
+    "signature",
+    "extra"
+  ],
+  "signatureIcon": "sheet",
+  "example": [
+    {
+      "document": "Passport",
+      "area": "identity",
+      "location": "Study, top drawer",
+      "holder": "Both",
+      "reviewed": "2026-11-02",
+      "expires": "2027-06-01",
+      "done": true,
+      "note": "The expiry date is printed on the document."
     },
     {
-     "id": "months",
-     "labelEn": "Months",
-     "labelAr": "الأشهر",
-     "type": "number"
+      "document": "Insurance policy",
+      "area": "insurance",
+      "location": "Shared online folder",
+      "holder": "Both",
+      "reviewed": "2026-09-14",
+      "expires": "2027-03-02",
+      "done": true,
+      "note": "Policy number goes here."
+    },
+    {
+      "document": "Will",
+      "area": "property",
+      "location": "Solicitor, Kadıköy",
+      "holder": "Both",
+      "reviewed": "2025-10-14",
+      "expires": "",
+      "done": false,
+      "note": "Review due."
+    },
+    {
+      "document": "Email recovery codes",
+      "area": "digital",
+      "location": "Sealed envelope, safe",
+      "holder": "My brother",
+      "reviewed": "2026-08-01",
+      "expires": "2027-08-01",
+      "done": true,
+      "note": "The codes are printed, not on a phone."
     }
-   ],
-   "formula": "multiply",
-   "resultLabelEn": "Target",
-   "resultLabelAr": "الهدف",
-   "unit": "money",
-   "noteEn": "",
-   "noteAr": ""
-  }
- ],
- "strings": {
-  "en": {
-   "intro1Title": "One list, known by two people",
-   "intro1Body": "Where the policy is, who holds the deed, which folder has the passports.",
-   "intro2Title": "Reviewed once a year",
-   "intro2Body": "A date on every document tells you what has gone stale before a hard week finds it.",
-   "intro3Title": "Stays on this phone",
-   "intro3Body": "No account, no cloud, no upload. A backup you keep yourself is the copy.",
-   "tabSignature": "Start here",
-   "startHere": "If something happens, start here",
-   "startHereBody": "One page for the person standing in your kitchen who does not know where anything is.",
-   "startHereNote": "Nothing here is a password or an account number. It is a map of where things are and who to call.",
-   "areaContacts": "Who to call",
-   "areaMedical": "Medical",
-   "areaInsurance": "Insurance",
-   "areaIdentity": "Identity",
-   "areaProperty": "Property",
-   "areaMoney": "Money",
-   "areaDigital": "Digital",
-   "nothingShort": "nothing yet",
-   "documentsCount": "Documents",
-   "needReview": "Past review date",
-   "notGathered": "Not gathered",
-   "oldestReview": "Oldest review",
-   "nothingHere": "Nothing recorded in this area yet.",
-   "tabRecords": "Documents",
-   "tabLibrary": "Binder",
-   "tabSettings": "Settings",
-   "childCardTitle": "The household, on one page",
-   "childCardBody": "Who lives here, who to call, where the papers are, how the house runs.",
-   "childCardAction": "Open the page",
-   "gapsTitle": "What is missing",
-   "gapsMissing": "Nothing recorded in {areas}.",
-   "gapsNone": "Every area has something recorded, and no review date has passed.",
-   "gapsOverdue.one": "{n} review date has passed.",
-   "gapsOverdue.many": "{n} review dates have passed.",
-   "gapsOverdue.two": "{n} review dates have passed.",
-   "gapsOverdue.few": "{n} review dates have passed.",
-   "gapsUnconfirmed.one": "{n} document is not confirmed yet.",
-   "gapsUnconfirmed.many": "{n} documents are not confirmed yet.",
-   "gapsUnconfirmed.two": "{n} documents are not confirmed yet.",
-   "gapsUnconfirmed.few": "{n} documents are not confirmed yet.",
-   "oldestReviewLine": "Oldest review {date}, {state}"
-  },
-  "ar": {
-   "intro1Title": "قائمة واحدة يعرفها شخصان",
-   "intro1Body": "أين البوليصة، ومن يحمل سند الملكية، وأي ملف فيه جوازات السفر.",
-   "intro2Title": "مراجعة مرة في السنة",
-   "intro2Body": "تاريخ على كل وثيقة يخبرك بما صار قديماً قبل أن يكتشفه أسبوع صعب.",
-   "intro3Title": "يبقى على هذا الهاتف",
-   "intro3Body": "بلا حساب وبلا سحابة وبلا رفع. النسخة الاحتياطية التي تحفظها بنفسك هي النسخة.",
-   "tabSignature": "ابدأ هنا",
-   "startHere": "إن حدث شيء، ابدأ هنا",
-   "startHereBody": "صفحة واحدة لمن يقف في مطبخك ولا يعرف أين شيء.",
-   "startHereNote": "لا شيء هنا كلمة مرور أو رقم حساب. إنها خريطة للأماكن ومن يمكن الاتصال به.",
-   "areaContacts": "من تتصل به",
-   "areaMedical": "الصحة",
-   "areaInsurance": "التأمين",
-   "areaIdentity": "الهوية",
-   "areaProperty": "الممتلكات",
-   "areaMoney": "المال",
-   "areaDigital": "الرقمي",
-   "nothingShort": "لا شيء بعد",
-   "documentsCount": "وثائق",
-   "needReview": "تجاوزت المراجعة",
-   "notGathered": "لم تُجمع",
-   "oldestReview": "أقدم مراجعة",
-   "nothingHere": "لا شيء مسجل في هذا المجال بعد.",
-   "tabRecords": "المستندات",
-   "tabLibrary": "الملف",
-   "tabSettings": "الإعدادات",
-   "childCardTitle": "البيت في صفحة واحدة",
-   "childCardBody": "من يسكن هنا، ومن تتصل به، وأين الأوراق، وكيف يسير البيت.",
-   "childCardAction": "افتح الصفحة",
-   "gapsTitle": "ما ينقص",
-   "gapsMissing": "لا شيء مسجَّل في: {areas}.",
-   "gapsNone": "كل قسم فيه شيء مسجَّل، ولا تاريخ مراجعة فات.",
-   "gapsOverdue.one": "فات تاريخ مراجعة واحد.",
-   "gapsOverdue.two": "فات تاريخا مراجعة.",
-   "gapsOverdue.few": "فاتت {n} تواريخ مراجعة.",
-   "gapsOverdue.many": "فات {n} تاريخ مراجعة.",
-   "gapsUnconfirmed.one": "وثيقة واحدة غير مؤكَّدة بعد.",
-   "gapsUnconfirmed.two": "وثيقتان غير مؤكَّدتين بعد.",
-   "gapsUnconfirmed.few": "{n} وثائق غير مؤكَّدة بعد.",
-   "gapsUnconfirmed.many": "{n} وثيقة غير مؤكَّدة بعد.",
-   "oldestReviewLine": "أقدم مراجعة {date}، {state}"
-  }
- },
- "nav": [
-  "signature",
-  "library",
-  "records",
-  "settings"
- ],
- "signatureIcon": "sheet",
- "example": [
-  {
-   "document": "Passport",
-   "area": "identity",
-   "location": "Study, top drawer",
-   "holder": "Both",
-   "reviewed": "2027-06-01",
-   "done": true,
-   "note": "The expiry date is printed on the document."
-  },
-  {
-   "document": "Insurance policy",
-   "area": "insurance",
-   "location": "Shared online folder",
-   "holder": "Both",
-   "reviewed": "2027-03-02",
-   "done": true,
-   "note": "Policy number goes here."
-  },
-  {
-   "document": "Will",
-   "area": "property",
-   "location": "Solicitor, Kadıköy",
-   "holder": "Both",
-   "reviewed": "2026-10-14",
-   "done": true,
-   "note": "Review due."
-  },
-  {
-   "document": "Spare keys",
-   "area": "property",
-   "location": "Hall, key box",
-   "holder": "Neighbour",
-   "reviewed": "2027-09-01",
-   "done": false,
-   "note": ""
-  }
- ],
- "listing": {
-  "titleEn": "Family Binder",
-  "titleAr": "ملف العائلة",
-  "subtitleEn": "Where everything is",
-  "subtitleAr": "أين كل وثيقة",
-  "shortEn": "Where each document is, who holds it, and when it was last checked.",
-  "shortAr": "أين كل وثيقة ومن يحتفظ بها ومتى روجعت آخر مرة.",
-  "keywordsEn": "documents,family,emergency,will,insurance,records,estate,digital accounts,offline",
-  "keywordsAr": "وثائق,عائلة,طوارئ,وصية,تأمين,سجلات,حسابات رقمية,بدون إنترنت",
-  "bodyEn": [
-   "One place that records where each important document is, who holds it, and when it was last checked, so nobody has to guess at the worst possible moment.",
-   "The areas are the ones that matter: identity, insurance, money, property, medical, and the digital accounts that hold everything else. Each entry says the location, the holder and the review date, and the app shows what has gone longest without a check.",
-   "The first-48-hours page lists what to do and who to call in order, and the notify page keeps the people and companies that need telling, so the list exists before it is needed.",
-   "A calculator covers the one number families are always short of: what is needed to keep the household running for a month, and for three.",
-   "Offline, no account, English and Arabic. It holds twelve entries as it stands; the one-time Pro unlock removes the ads and lifts that limit."
   ],
-  "bodyAr": [
-   "مكان واحد يسجّل أين كل وثيقة مهمة، ومن يحتفظ بها، ومتى روجعت آخر مرة، فلا يضطر أحد إلى التخمين في أسوأ لحظة.",
-   "المجالات هي التي تهم: الهوية والتأمين والمال والعقار والصحة والحسابات الرقمية التي تحمل الباقي. وكل سجل يذكر المكان والحائز وتاريخ المراجعة، ويعرض التطبيق ما طالت مراجعته.",
-   "تعرض صفحة أول 48 ساعة ما يجب فعله ومن يمكن الاتصال به بالترتيب، وتحفظ صفحة الإبلاغ الأشخاص والجهات التي يجب إخبارها، فتكون القائمة موجودة قبل الحاجة إليها.",
-   "حاسبة تغطي الرقم الذي تفتقده الأسر دائماً: ما يلزم لإدارة البيت شهراً، ولثلاثة أشهر.",
-   "يعمل دون إنترنت، بلا حساب، بالعربية والإنجليزية. يحفظ اثني عشر سجلاً كما هو، وفتح Pro لمرة واحدة يزيل الإعلانات ويرفع ذلك الحد."
-  ],
-  "notClaim": [
-   "No legal advice and no will drafting: it records where things are.",
-   "No password storage and no password manager.",
-   "No sharing with family members; the record stays on this phone."
-  ]
- },
- "descriptionAr": "مكان واحد يسجّل أين كل وثيقة مهمة ومن يحتفظ بها ومتى روجعت، فلا يضطر أحد إلى التخمين في أسوأ لحظة.",
- "exampleI18n": {
-  "en": [
-   {
-    "document": "Passport",
-    "area": "identity",
-    "location": "Study, top drawer",
-    "holder": "Both",
-    "reviewed": "2027-06-01",
-    "done": true,
-    "note": "The expiry date is printed on the document."
-   },
-   {
-    "document": "Insurance policy",
-    "area": "insurance",
-    "location": "Shared online folder",
-    "holder": "Both",
-    "reviewed": "2027-03-02",
-    "done": true,
-    "note": "Policy number goes here."
-   },
-   {
-    "document": "Will",
-    "area": "property",
-    "location": "Solicitor, Kadıköy",
-    "holder": "Both",
-    "reviewed": "2026-10-14",
-    "done": true,
-    "note": "Review due."
-   },
-   {
-    "document": "Spare keys",
-    "area": "property",
-    "location": "Hall, key box",
-    "holder": "Neighbour",
-    "reviewed": "2027-09-01",
-    "done": false,
-    "note": ""
-   }
-  ],
-  "ar": [
-   {
-    "document": "جواز السفر",
-    "area": "identity",
-    "location": "المكتب، الدرج الأعلى",
-    "holder": "الطرفان",
-    "reviewed": "2027-06-01",
-    "done": true,
-    "note": "تاريخ الانتهاء مكتوب في الوثيقة نفسها."
-   },
-   {
-    "document": "وثيقة التأمين",
-    "area": "insurance",
-    "location": "مجلد مشترك على الإنترنت",
-    "holder": "الطرفان",
-    "reviewed": "2027-03-02",
-    "done": true,
-    "note": "رقم الوثيقة يُكتب هنا."
-   },
-   {
-    "document": "الوصية",
-    "area": "property",
-    "location": "عند المحامي، قاضي كوي",
-    "holder": "الطرفان",
-    "reviewed": "2026-10-14",
-    "done": true,
-    "note": "المراجعة مطلوبة."
-   },
-   {
-    "document": "مفاتيح احتياطية",
-    "area": "property",
-    "location": "المدخل، صندوق المفاتيح",
-    "holder": "الجار",
-    "reviewed": "2027-09-01",
-    "done": false,
-    "note": ""
-   }
-  ]
- }
+  "listing": {
+    "titleEn": "Emergency File",
+    "titleAr": "ملف الطوارئ",
+    "subtitleEn": "Every document, one place",
+    "subtitleAr": "كل وثيقة في مكان واحد",
+    "shortEn": "Where each document is, who holds it, when it was checked and when it expires.",
+    "shortAr": "أين كل وثيقة، ومن يحتفظ بها، ومتى روجعت ومتى تنتهي.",
+    "keywordsEn": "emergency binder,documents,family,insurance,will,records,digital accounts,expiry,offline",
+    "keywordsAr": "ملف الطوارئ,وثائق,عائلة,تأمين,وصية,سجلات,حسابات رقمية,انتهاء,بدون إنترنت",
+    "bodyEn": [
+      "One place that records where each important document is, who holds it, when you last checked it and when it expires, so nobody has to search a house for a policy number in a hard week.",
+      "Six areas cover a household: identity, insurance, money, property, medical and the digital accounts that hold everything else. Every entry records the place, the holder, the last check and the expiry date.",
+      "The app answers the two questions people actually ask: what expires next, and which document nobody has confirmed. Search finds a document by any word in it.",
+      "A start-here page and a fifty-step checklist walk through the first evening: five entries tonight, then the rest, one at a time.",
+      "Offline, no account, no upload, no document photos. English and Arabic. Twelve entries are free; the one-time Pro unlock removes the ads and lifts the limit."
+    ],
+    "bodyAr": [
+      "مكان واحد يسجّل أين كل وثيقة مهمة، ومن يحتفظ بها، ومتى راجعتها آخر مرة ومتى تنتهي، فلا يضطر أحد للبحث في البيت عن رقم بوليصة في أسبوع صعب.",
+      "ستة مجالات تغطي البيت: الهوية والتأمين والمال والعقار والصحة والحسابات الرقمية التي تحمل الباقي. وكل سجل يذكر المكان والحائز وتاريخ آخر مراجعة وتاريخ الانتهاء.",
+      "التطبيق يجيب السؤالين اللذين يُسألان فعلاً: ما الذي ينتهي بعد ذلك، وأي وثيقة لم يؤكدها أحد. والبحث يجد الوثيقة بأي كلمة فيها.",
+      "صفحة «ابدأ من هنا» وقائمة من خمسين خطوة تمشي معك في أول ليلة: خمسة سجلات الليلة، ثم الباقي خطوة خطوة.",
+      "يعمل دون إنترنت، بلا حساب، بلا رفع، وبلا صور للمستندات. بالعربية والإنجليزية. اثنا عشر سجلاً مجاناً، وفتح Pro لمرة واحدة يزيل الإعلانات ويرفع الحد."
+    ],
+    "notClaim": "Not a will and not legal advice."
+  },
+  "descriptionAr": "مكان واحد يسجّل أين كل وثيقة مهمة، ومن يحتفظ بها، ومتى روجعت آخر مرة ومتى تنتهي: الهوية والتأمين والمال والعقار والصحة والحسابات الرقمية.",
+  "exampleI18n": {
+    "en": [
+      {
+        "document": "Passport",
+        "area": "identity",
+        "location": "Study, top drawer",
+        "holder": "Both",
+        "reviewed": "2026-11-02",
+        "expires": "2027-06-01",
+        "done": true,
+        "note": "The expiry date is printed on the document."
+      },
+      {
+        "document": "Insurance policy",
+        "area": "insurance",
+        "location": "Shared online folder",
+        "holder": "Both",
+        "reviewed": "2026-09-14",
+        "expires": "2027-03-02",
+        "done": true,
+        "note": "Policy number goes here."
+      },
+      {
+        "document": "Will",
+        "area": "property",
+        "location": "Solicitor, Kadıköy",
+        "holder": "Both",
+        "reviewed": "2025-10-14",
+        "expires": "",
+        "done": false,
+        "note": "Review due."
+      },
+      {
+        "document": "Email recovery codes",
+        "area": "digital",
+        "location": "Sealed envelope, safe",
+        "holder": "My brother",
+        "reviewed": "2026-08-01",
+        "expires": "2027-08-01",
+        "done": true,
+        "note": "The codes are printed, not on a phone."
+      }
+    ],
+    "ar": [
+      {
+        "document": "جواز السفر",
+        "area": "identity",
+        "location": "درج المكتب، فوق",
+        "holder": "أنا وزوجتي",
+        "reviewed": "2026-11-02",
+        "expires": "2027-06-01",
+        "done": true,
+        "note": "تاريخ الانتهاء مطبوع على الوثيقة."
+      },
+      {
+        "document": "بوليصة التأمين",
+        "area": "insurance",
+        "location": "المجلد المشترك على الإنترنت",
+        "holder": "أنا وزوجتي",
+        "reviewed": "2026-09-14",
+        "expires": "2027-03-02",
+        "done": true,
+        "note": "رقم البوليصة في الصفحة الأولى."
+      },
+      {
+        "document": "الوصية",
+        "area": "property",
+        "location": "مكتب المحامي، قاضي كوي",
+        "holder": "أنا وزوجتي",
+        "reviewed": "2025-10-14",
+        "expires": "",
+        "done": false,
+        "note": "تحتاج مراجعة."
+      },
+      {
+        "document": "رموز استعادة البريد",
+        "area": "digital",
+        "location": "ظرف مغلق، الخزنة",
+        "holder": "أخي",
+        "reviewed": "2026-08-01",
+        "expires": "2027-08-01",
+        "done": true,
+        "note": "الرموز مطبوعة، ليست على هاتف."
+      }
+    ]
+  }
 }

@@ -9,8 +9,8 @@ import 'widgets.dart';
 
 /// The facts that belong to the child rather than to one entry: school,
 /// doctor, insurance, emergency contacts. One page, filled once, readable at
-/// 2am by either parent - and copyable as a message for whoever is looking
-/// after the child tonight, which is the case a two-parent subscription
+/// 2am by anyone in the house - and copyable as a message for whoever is
+/// looking after things tonight, which is the case this page exists for
 /// service cannot serve at all.
 class ProfilePage extends StatelessWidget {
   const ProfilePage({super.key});
@@ -75,7 +75,7 @@ class ProfilePage extends StatelessWidget {
   }
 }
 
-/// The page as one message: what a sitter, a grandparent or the other parent
+/// The page as one message: what a sitter, a neighbour or a relative
 /// needs, in the order the page shows it, with the empty answers left out.
 String profileAsText(AppController c, ProfileSpec profile) {
   final arabic = c.arabic;

@@ -7,6 +7,7 @@ import '../core/l10n.dart';
 import '../core/theme.dart';
 import '../data/spec.dart';
 import '../data/store.dart';
+import '../ui/free_limit.dart';
 import '../ui/profile_page.dart';
 import '../ui/record_editor.dart';
 import '../ui/widgets.dart';
@@ -125,6 +126,7 @@ class SignaturePage extends StatelessWidget {
       parse: parseDate,
     );
     final notGathered = gaps.unconfirmed;
+    final expiring = c.expiring(days: 60);
     final oldest = gaps.worstOverdue;
     final areaNames = {
       for (final o in c.spec.field('area')?.options ?? const <OptionSpec>[])
@@ -134,9 +136,13 @@ class SignaturePage extends StatelessWidget {
     return Scaffold(
       floatingActionButton: FloatingActionButton.extended(
         heroTag: null,
-        onPressed: () => Navigator.of(context).push(
-          MaterialPageRoute<void>(builder: (_) => const RecordEditorPage()),
-        ),
+        onPressed: () async {
+          if (!await mayAddRecord(context)) return;
+          if (!context.mounted) return;
+          await Navigator.of(context).push(
+            MaterialPageRoute<void>(builder: (_) => const RecordEditorPage()),
+          );
+        },
         icon: const Icon(Icons.add),
         label: Text(s.t('addRecord')),
       ),
@@ -237,8 +243,63 @@ class SignaturePage extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 14),
-          block(s.t('areaContacts'), 'contacts', Icons.call_outlined),
-          const SizedBox(height: 10),
+          SectionCard(
+            title: s.t('expiringTitle'),
+            child: expiring.isEmpty
+                ? Text(s.t('expiringNone'), style: theme.textTheme.bodyMedium)
+                : Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      for (final item in expiring.take(4))
+                        Padding(
+                          padding: const EdgeInsets.only(bottom: 8),
+                          child: InkWell(
+                            onTap: () => Navigator.of(context).push(
+                              MaterialPageRoute<void>(
+                                builder: (_) => RecordEditorPage(record: item),
+                              ),
+                            ),
+                            child: Row(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Icon(
+                                  c.hasExpired(item)
+                                      ? Icons.error_outline
+                                      : Icons.schedule_outlined,
+                                  size: 18,
+                                  color: c.hasExpired(item) ? p.accent : p.primary,
+                                ),
+                                const SizedBox(width: 8),
+                                Expanded(
+                                  child: Column(
+                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    children: [
+                                      Text(
+                                        '${item['document'] ?? ''}',
+                                        style: theme.textTheme.bodyLarge,
+                                      ),
+                                      Text(
+                                        c.hasExpired(item)
+                                            ? '${s.t('expired')} · ${s.t('expiresOn', {'date': formatDate(parseDate(item['expires'])!, arabic)})}'
+                                            : s.t('expiresOn', {
+                                                'date': formatDate(
+                                                    parseDate(item['expires'])!, arabic),
+                                              }),
+                                        style: theme.textTheme.bodySmall?.copyWith(
+                                          color: c.hasExpired(item) ? p.accent : p.inkSoft,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                    ],
+                  ),
+          ),
+          const SizedBox(height: 14),
           block(s.t('areaMedical'), 'medical', Icons.medical_information_outlined),
           const SizedBox(height: 10),
           block(s.t('areaInsurance'), 'insurance', Icons.policy_outlined),

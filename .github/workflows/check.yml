@@ -5,6 +5,10 @@ name: Check
 # A README edit does not trigger it; only code and dependencies do.
 
 on:
+  # Run on demand as well: the pull_request trigger can skip a run when a branch
+  # is pushed several times in a few minutes, and the check is what a delivery
+  # waits on.
+  workflow_dispatch:
   push:
     branches: [main]
     paths:
