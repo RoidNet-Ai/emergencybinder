@@ -500,11 +500,16 @@ def main():
     root = repo_root(args.repo)
     ROOT = root
     import manifest
+    import capture_provenance as provenance
     # A frame carries the head it was shot from: stop before the first frame
-    # when the captures cannot be shown to come from this head.
+    # when the captures cannot be shown to come from this head. That head is
+    # derived - the capture run's own record, or the commit that last wrote the
+    # captures tree - and never a value typed into set_config.
+    commit, line = provenance.summary(root)
+    print(line)
     if args.captures_verified:
-        print("captures verified by CI run %s at head %s; the local harness re-run is skipped"
-              % (args.captures_verified, cfg.APP.get("captures_commit")))
+        print("captures verified by CI run %s; the local harness re-run is skipped"
+              % args.captures_verified)
     else:
         manifest.check(root)
     fonts = os.path.join(root, "assets", "fonts", "almarai")
@@ -569,7 +574,8 @@ def main():
         print("  %-30s %5.1f" % (rel, pct))
 
     mpath = manifest.write(args.out, root)
-    print("built %d files into %s (captures from %s)" % (made, args.out, cfg.APP["captures_commit"]))
+    print("built %d files into %s (captures from %s)"
+          % (made, args.out, provenance.summary(root)[0] or "an undated tree"))
     print("manifest: " + mpath)
 
 

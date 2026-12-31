@@ -2,8 +2,9 @@
 """The Family Binder store set, frame by frame.
 
 Every frame is a real capture from store/captures, written by the app's own
-widget test (test/store_shots_test.dart) at the head named in captures_commit.
-Nothing here draws an app screen: a missing capture stops the build.
+widget test (test/store_shots_test.dart). The head those captures were shot at is
+derived, not written here: see capture_provenance.py. Nothing here draws an app
+screen: a missing capture stops the build.
 
 `offset` and `bottom` are rows of the capture itself: the frame opens at
 `offset` and stops at `bottom`, cropped with PIL before the card is built.
@@ -38,7 +39,11 @@ APP = {
     "captures_dir": "store/captures",
     "captures_dir_play": "store/captures",
     "captures_dir_ipad": "store/captures_ipad",
-    "captures_commit": "e6eadd4",
+    # No captures_commit here. The head the captures were shot at is derived: by
+    # the capture run's own PROVENANCE.json when it has one, otherwise by the
+    # last commit that wrote the captures tree (capture_provenance.py). A value
+    # typed into this file goes stale on the next merge that touches anything
+    # else, and this one had done it in four apps in one night.
 }
 
 # One entry per frame. capture/offset/bottom take either one value or a dict
