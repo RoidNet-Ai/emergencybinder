@@ -42,7 +42,7 @@ APP = {
 
 # One entry per frame. capture/offset/bottom take either one value or a dict
 # keyed by store, and any of them can be a (en, ar) pair for the two languages.
-FRAMES = [
+FRAMES_ALL = [
     # The sheet is the product, so the first frame is the sheet's own page: the
     # one thing a person can hand to someone else.
     dict(
@@ -50,14 +50,14 @@ FRAMES = [
         # Play's canvas is shorter, so this frame starts below the app's own title
         # bar: the sections and the two actions still fit, and the cut lands in the
         # blank band above the first heading rather than through a button.
-        offset={"apple": 0, "play": 440},
+        offset={"apple": 0, "play": 440, "ipad": 0},
         # The sheet's own page, whole: sections, both actions, the privacy line and
         # the tab bar. Cutting at the canvas default put the crop through the share
         # button, so this frame draws the card narrower and keeps all of it.
-        bottom={"apple": (2532, 2532), "play": (2532, 2532)},
+        bottom={"apple": (2532, 2532), "play": (2532, 2532), "ipad": (3582, 3582)},
         phone_w={"apple": 990, "play": 754},
-        # No iPad capture of this screen can fit the iPad canvas whole, and a frame
-        # that ends through the share button is worse than one that is not there.
+        # On iPad this screen's content ends at row 2259 of 3582: the card would
+        # either be half empty or end through the tab bar. It is not in that set.
         skip={"ipad"},
         cap_en="Everything someone needs if you cannot tell them",
         cap_ar="كل ما يحتاجه من يقف مكانك، في ورقة واحدة",
@@ -133,3 +133,21 @@ FEATURE = {
     "promise_en": "The documents, the people to call, and the checklist that gets it done",
     "promise_ar": "الوثائق ومن تتصل بهم وقائمة الخطوات التي تُنجز الأمر",
 }
+
+# The order the frames ship in. The first screen has less content than a card has
+# room for - its block is centred, so a content-band crop leaves a dead third
+# under the card - so it closes the set instead of opening it. The question
+# screen fills the card and takes the second slot.
+# The three screens that fill a card honestly: the sheet, the checklists and one
+# checklist open. The question, cards-list and first screens are void-heavy by the
+# app's own design - a centred block, one tile, an empty writing area - and a frame
+# of them shows a card that is a third or half empty, which reads as unfinished.
+# They are held until the design gives them something to fill the card with.
+_ORDER = ["sheet", "library", "chapter"]
+HELD = {"question", "extra", "home"}
+FRAMES = [f for f in sorted(FRAMES_ALL, key=lambda f: _ORDER.index(f["capture"])
+                            if f["capture"] in _ORDER else len(_ORDER))
+          if f["capture"] in _ORDER]
+# Kept in the file, not in the set: a frame comes back when the screen behind it
+# has something to fill a card with.
+HELD_FRAMES = [f for f in FRAMES_ALL if f["capture"] in HELD]

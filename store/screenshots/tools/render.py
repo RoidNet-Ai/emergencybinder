@@ -176,7 +176,9 @@ def frame(shot_cfg, lang, out, profile="apple"):
     html = canvas2.canvas_html(pal(), lang, name, caption, "", inner,
                                motif=cfg.APP["motif"], profile=profile, phone_h=card_h,
                                phone_scale=width / 396.0)
-    size = (1080, 1920) if profile == "play" else (1290, 2796)
+    # The canvas size comes from the profile, not from a two-way guess: the iPad
+    # profile was silently rendered at the Apple size.
+    size = (canvas2.PROFILES[profile]["W"], canvas2.PROFILES[profile]["H"])
     return shot(html, out, size)
 
 

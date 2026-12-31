@@ -36,9 +36,9 @@ PROFILES = {
     # tried and does not compose: the card overflows the canvas and the left of the
     # frame comes out unpainted. The width needs a layout fix in canvas_html, not a
     # number here, so this profile is unchanged until that is done.
-    "ipad": dict(W=2064, H=2752, brand_top=150, brand_size=44, dot=82, icon=44, inset=150,
-                 head_top=300, steps=(132, 116, 106, 96), sub=52, sub_small=46, sub_w=1600,
-                 sub_gap=104, head_gap=140, phone_inset=222, phone_w=1620,
+    "ipad": dict(W=2064, H=2752, brand_top=120, brand_size=44, dot=82, icon=44, inset=150,
+                 head_top=190, steps=(118, 104, 96, 88), sub=50, sub_small=44, sub_w=1600,
+                 sub_gap=80, head_gap=96, phone_inset=222, phone_w=1620,
                  phone_scale=1620/396.0, dot_radius=26, screen_min=900, floor=2100, radius=56,
                  cap_lo=560, cap_hi=900),
 }
