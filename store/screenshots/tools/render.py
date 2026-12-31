@@ -179,9 +179,19 @@ def frame(shot_cfg, lang, out, profile="apple"):
                 run = 0
         if run >= MIN_GAP:
             bands.append((_floor + 1, run))
-        if bands:
-            near, depth = bands[0]
-            bottom = min(near + depth - 2, min(_im.height, _target) + depth)
+        # The cut is the lowest blank row of the band, but never past the crop
+        # this canvas wants: a band that runs off the bottom of the capture (the
+        # paper under the last panel) would otherwise make a card taller than the
+        # canvas can hold, and a band that ends above the target would make a
+        # card short enough to float.
+        # The band that reaches furthest toward the crop this canvas wants wins:
+        # a band that spans the target gives the target, and a band that ends
+        # above it gives its far side. Taking the first band found instead left
+        # the iPad cards 575 px short of the bottom of the canvas.
+        cuts = [min(min(_im.height, _target), near + depth - 2) for near, depth in bands]
+        cuts = [c for c in cuts if c >= _floor]
+        if cuts:
+            bottom = max(cuts)
         if bottom is None:
             raise SystemExit(
                 "no blank row between %d and %d in %s: the capture has no gap to "
