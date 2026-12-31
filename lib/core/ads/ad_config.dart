@@ -3,11 +3,14 @@ import 'package:google_mobile_ads/google_mobile_ads.dart';
 
 /// The AdMob identifiers this app is wired to.
 ///
-/// Real ids are injected at build time from CI secrets
-/// (--dart-define=ADMOB_*), never committed. Empty or malformed ids turn
-/// that format off rather than shipping a build that looks wired and earns
-/// nothing. Google test ids are accepted only in proof builds
-/// (ADMOB_PROOF=true), so a store build can never serve test ads.
+/// The ids below are this app's own AdMob record - "emergencybinder" under
+/// publisher pub-1953373847953177, read back through the AdMob API rather than
+/// typed from a screen. A build can still override any of them with
+/// --dart-define=ADMOB_*, which is how a second app on the same account would be
+/// pointed at its own units. An empty id turns that format off rather than
+/// shipping a build that looks wired and earns nothing. Google test ids are
+/// accepted only in proof builds (ADMOB_PROOF=true), so a store build can never
+/// serve test ads.
 class AdConfig {
   AdConfig._();
 
@@ -33,26 +36,29 @@ class AdConfig {
   static const bool captureMode = bool.fromEnvironment('CAPTURE_MODE');
 
   static const String _androidAppId =
-      String.fromEnvironment('ADMOB_APP_ID_ANDROID');
-  static const String _iosAppId = String.fromEnvironment('ADMOB_APP_ID_IOS');
+      String.fromEnvironment('ADMOB_APP_ID_ANDROID', defaultValue: 'ca-app-pub-1953373847953177~7101947895');
+  static const String _iosAppId =
+      String.fromEnvironment('ADMOB_APP_ID_IOS', defaultValue: 'ca-app-pub-1953373847953177~3299122616');
   static const String _androidBanner =
-      String.fromEnvironment('ADMOB_BANNER_ANDROID');
-  static const String _iosBanner = String.fromEnvironment('ADMOB_BANNER_IOS');
+      String.fromEnvironment('ADMOB_BANNER_ANDROID', defaultValue: 'ca-app-pub-1953373847953177/2699668451');
+  static const String _iosBanner =
+      String.fromEnvironment('ADMOB_BANNER_IOS', defaultValue: 'ca-app-pub-1953373847953177/6200618121');
   static const String _androidInterstitial =
-      String.fromEnvironment('ADMOB_INTERSTITIAL_ANDROID');
+      String.fromEnvironment('ADMOB_INTERSTITIAL_ANDROID', defaultValue: 'ca-app-pub-1953373847953177/1139863134');
   static const String _iosInterstitial =
-      String.fromEnvironment('ADMOB_INTERSTITIAL_IOS');
+      String.fromEnvironment('ADMOB_INTERSTITIAL_IOS', defaultValue: 'ca-app-pub-1953373847953177/9672959271');
   static const String _androidAppOpen =
-      String.fromEnvironment('ADMOB_APP_OPEN_ANDROID');
+      String.fromEnvironment('ADMOB_APP_OPEN_ANDROID', defaultValue: 'ca-app-pub-1953373847953177/9536539546');
   static const String _iosAppOpen =
-      String.fromEnvironment('ADMOB_APP_OPEN_IOS');
+      String.fromEnvironment('ADMOB_APP_OPEN_IOS', defaultValue: 'ca-app-pub-1953373847953177/1410637513');
   static const String _androidNative =
-      String.fromEnvironment('ADMOB_NATIVE_ANDROID');
-  static const String _iosNative = String.fromEnvironment('ADMOB_NATIVE_IOS');
+      String.fromEnvironment('ADMOB_NATIVE_ANDROID', defaultValue: 'ca-app-pub-1953373847953177/8091595933');
+  static const String _iosNative =
+      String.fromEnvironment('ADMOB_NATIVE_IOS', defaultValue: 'ca-app-pub-1953373847953177/3821178434');
   static const String _androidRewarded =
-      String.fromEnvironment('ADMOB_REWARDED_ANDROID');
+      String.fromEnvironment('ADMOB_REWARDED_ANDROID', defaultValue: 'ca-app-pub-1953373847953177/1602209205');
   static const String _iosRewarded =
-      String.fromEnvironment('ADMOB_REWARDED_IOS');
+      String.fromEnvironment('ADMOB_REWARDED_IOS', defaultValue: 'ca-app-pub-1953373847953177/9352706719');
 
   /// Google's public test units. Used only when [proofMode] is true, which a
   /// release build can never be.

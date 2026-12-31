@@ -6,15 +6,22 @@ plugins {
     id("dev.flutter.flutter-gradle-plugin")
 }
 
-// AdMob application id for the manifest placeholder. The real id arrives from
-// CI (ADMOB_APP_ID_ANDROID); the Google test app id is only the fallback so a
-// proof build can start the SDK. Store builds inject the real id, and the Dart
-// side still refuses to request an ad unless the unit ids are real too.
+// AdMob application id for the manifest placeholder.
+//
+// This app has a real AdMob record, so the id is pinned here: the app
+// "emergencybinder" under publisher pub-1953373847953177, verified through the
+// AdMob API (accounts/.../apps/7101947895, platform ANDROID). The environment
+// still wins, so a build can point at another app without a code change, but a
+// build with nothing supplied now uses the real id rather than Google's test
+// publisher.
+val repoAdmobAppId = "ca-app-pub-1953373847953177~7101947895"
+
 val admobAppId: String =
-    (System.getenv("ADMOB_APP_ID_ANDROID")
+    ((System.getenv("ADMOB_APP_ID_ANDROID")
         ?: (project.findProperty("ADMOB_APP_ID_ANDROID") as String?))
         ?.trim()
-        ?.takeIf { it.startsWith("ca-app-pub-") && !it.startsWith("ca-app-pub-3940256099942544") }
+        ?.takeIf { it.startsWith("ca-app-pub-") && !it.startsWith("ca-app-pub-3940256099942544") })
+        ?: repoAdmobAppId
         ?: run {
                 // Conditional on purpose. Twenty-five apps in this fleet have no AdMob record
                 // yet, so a missing id there would stop every build of every variant with nothing
