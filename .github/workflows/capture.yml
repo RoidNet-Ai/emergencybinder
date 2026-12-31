@@ -30,6 +30,8 @@ jobs:
           channel: stable
           cache: true
 
+      - uses: browser-actions/setup-chrome@v1
+
       - name: pub get
         run: flutter pub get
 
@@ -44,11 +46,23 @@ jobs:
             --dart-define=SHOT_SIZE=2502x3582 \
             test/store_shots_test.dart
 
-      - name: upload the captures
+      - name: render frames
+        run: |
+          pip install --quiet pillow
+          python3 store/screenshots/tools/render.py --repo . --out store/screenshots --langs en,ar --profile all --captures-verified "$GITHUB_RUN_ID"
+          find store/screenshots -type f -name '*.png' | sort
+
+      - name: upload the captures and frames
         uses: actions/upload-artifact@v4
+        if: always()
         with:
-          name: emergencybinder-captures
+          name: emergencybinder-store-frames
           path: |
             store/captures/*.png
             store/captures_ipad/*.png
+            store/screenshots/app-store
+            store/screenshots/google-play
+            store/screenshots/ipad
+            store/screenshots/graphics
+            store/screenshots/manifest.json
           if-no-files-found: error
