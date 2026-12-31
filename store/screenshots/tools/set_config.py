@@ -59,7 +59,7 @@ APP = {
     "captures_dir": "store/captures",
     "captures_dir_play": "store/captures",
     "captures_dir_ipad": "store/captures_ipad",
-    "captures_commit": "4162084",
+    "captures_commit": "9cfb182",
 }
 
 # One entry per frame. capture/offset/bottom take either one value or a dict
@@ -109,6 +109,13 @@ FRAMES_ALL = [
     ),
     dict(
         capture="records_b",
+        # Held, not shipped: two slots on one picture is worse than one slot. The
+        # harness sets this list to its own end (maxScrollExtent 195 px en, 150 px
+        # ar, printed to the run log) and the capture still comes back identical to
+        # records - 0.0% of pixels differ, at 9cfb182 - so the second slot was the
+        # same screen under a second headline. It comes back when the records page
+        # has a second state worth showing: a filter applied, an empty list, a
+        # search with one result. Not a scroll of the same rows.
         cap_en="Sorted by money, property and health, not by folder",
         cap_ar="مرتبة حسب المال والملك والصحة، لا حسب المجلدات",
     ),
@@ -137,6 +144,12 @@ FRAMES_ALL = [
     ),
     dict(
         capture="signature_b",
+        # The capture now opens on the card above's bottom edge, because the expiry
+        # heading is aligned 5% down and the card above is still on screen. Row 30
+        # is the page colour between the two cards, so the frame starts on blank
+        # paper and the expiry card below it is whole in both languages - measured
+        # on the 9cfb182 capture, where the gap runs to row 45 (en) and 45 (ar).
+        offset={"apple": (30, 30), "play": (30, 30)},
         # Complete-card cut, both stores: the lower gap leaves the expiry card
         # running off the bottom of the frame. 1863 closes it.
         target={"apple": 1863, "play": 1863},
@@ -180,14 +193,19 @@ FEATURE = {
 # app's own design - a centred block, one tile, an empty writing area - and a frame
 # of them shows a card that is a third or half empty, which reads as unfinished.
 # They are held until the design gives them something to fill the card with.
-_ORDER = ["sheet", "chapter", "records", "records_b", "settings",
+# records_b is not in this list: a held frame is kept out of the set here, and the
+# HELD set below only records why. A capture named here gets a slot.
+_ORDER = ["sheet", "chapter", "records", "settings",
           "profile", "signature_b"]
 # The checklists screen is held too, and not for its design: this head's harness
 # does not capture it at all, so the ar_library.png in store/captures is a file
 # left from an earlier run - it shows two categories at "0 of 7" because it was
 # shot before the seed ticked them. A frame built on it would be a photograph of
 # an app state nobody can regenerate, which is the one thing a set must not carry.
-HELD = set()
+HELD = {"records_b"}
+# records_b is held for a different reason again: it is a real screen, but it is
+# the same picture as records, and a set does not get two slots out of one screen.
+# The frame's own entry says what would bring it back.
 FRAMES = [f for f in sorted(FRAMES_ALL, key=lambda f: _ORDER.index(f["capture"])
                             if f["capture"] in _ORDER else len(_ORDER))
           if f["capture"] in _ORDER]
