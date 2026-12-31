@@ -520,8 +520,10 @@ void main() {
       // half of a line sitting on the card's top edge. The expiry card is aligned
       // to the top of the viewport instead, so the frame opens on a whole card
       // rather than on a slice of one, in both languages.
+      // The heading is localized, so the finder is too: asking for the English
+      // text in the Arabic pass finds nothing and the whole capture fails.
       await Scrollable.ensureVisible(
-          tester.element(find.text('Expiring next')),
+          tester.element(find.text(arabic ? 'ينتهي قريباً' : 'Expiring next')),
           alignment: 0.0, duration: Duration.zero);
       await tester.pump(const Duration(milliseconds: 300));
       drain();
