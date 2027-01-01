@@ -46,8 +46,13 @@ jobs:
       - run: flutter pub get
       - name: Set the build version
         run: |
-          sed -i "s/^version: .*/version: ${{ inputs.version_name }}+${{ inputs.version_code }}/" pubspec.yaml
-          echo "Build version: ${{ inputs.version_name }}+${{ inputs.version_code }}"
+          # A push-triggered run carries no inputs, and an empty one wrote
+          # "version: +", which pub refuses. The defaults are the app's own.
+          NAME="${{ inputs.version_name || '1.0.1' }}"
+          CODE="${{ inputs.version_code || '2' }}"
+          sed -i "s/^version: .*/version: $NAME+$CODE/" pubspec.yaml
+          grep -n '^version:' pubspec.yaml
+          echo "Build version: $NAME+$CODE"
       - name: Sign with the repo's own keystore
         run: |
           set -eu
