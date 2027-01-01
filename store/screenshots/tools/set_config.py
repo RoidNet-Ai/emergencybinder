@@ -69,8 +69,13 @@ FRAMES_ALL = [
     dict(
         capture="sheet",
         # The sheet is the product: the one thing a person can hand to someone else.
-        cap_en="Everything someone needs if you cannot tell them",
-        cap_ar="كل ما يحتاجه من يقف مكانك، في ورقة واحدة",
+        # The caption carries what the who-to-call section is for, because the
+        # frame itself may not show a phone number as text: a capture build draws
+        # "Number saved" where the digits would be. Muse's wording (musa#41,
+        # 8269892979), with the meaning of the section in it rather than a claim
+        # that a number is visible in the picture.
+        cap_en="Who to call, and their numbers, on one sheet",
+        cap_ar="من نتصل بهم وأرقامهم في ورقة واحدة",
     ),
     dict(
         capture="chapter",

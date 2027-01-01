@@ -226,10 +226,15 @@ Future<void> _loadFonts() async {
   }
 }
 
+// The who-to-call answers carry a number, the way a real sheet does. A capture
+// build draws "Number saved" where the digits would be (sheet_page._sections),
+// so no store frame shows a phone number as text, and the number is never
+// invented for a picture: it is the answer a user would have typed. The two
+// numbers below are placeholders in a real format, never a person's.
 const _sheetEn = <String, String>{
   'household': 'Me, my wife, two children (9 and 6).',
-  'call1': 'Wife',
-  'call2': 'My brother',
+  'call1': 'Wife, 0500 000 00 00',
+  'call2': 'My brother, 0500 000 00 01',
   'meds': 'Blood pressure, one tablet in the morning. Allergy to penicillin.',
   'papers': 'Blue folder in the study, second shelf.',
   'copy': 'My brother has a copy of the keys and the papers.',
@@ -237,8 +242,8 @@ const _sheetEn = <String, String>{
 
 const _sheetAr = <String, String>{
   'household': 'أنا وزوجتي وولدان، 9 و6 سنوات.',
-  'call1': 'زوجتي',
-  'call2': 'أخي',
+  'call1': 'زوجتي، 0500 000 00 00',
+  'call2': 'أخي، 0500 000 00 01',
   'meds': 'ضغط، حبة صباحًا. حساسية من البنسلين.',
   'papers': 'ملف أزرق في المكتب، الدور الثاني.',
   'copy': 'أخي عنده نسخة من المفاتيح والأوراق.',
