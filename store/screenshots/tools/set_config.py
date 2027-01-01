@@ -117,10 +117,12 @@ FRAMES_ALL = [
     ),
     dict(
         capture="signature_b",
-        # The iPad pass captured this screen mid-scroll, so its first box is sliced
-        # by the top edge of the card. The frame opens on the next whole card; the
+        # Both passes captured this screen mid-scroll, so its first box is
+        # sliced by the top edge of the card: the phone captures open on the
+        # bottom half of a line of text, which reads as our crop even though
+        # the app drew it. The frame opens on the next whole card instead; the
         # top cut is measured from the capture at build time, not written here.
-        open_on_card={"ipad": True},
+        open_on_card=True,
         cap_en="What expires next, before it expires",
         cap_ar="تنبيه قبل انتهاء أي مستند",
     ),
