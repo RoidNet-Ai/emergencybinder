@@ -12,13 +12,14 @@ class ProofPrices {
 
   /// Compiled in only when the build asks for it: the proof lane passes
   /// --dart-define=PROOF_PRICES=true, and nothing else does.
-  static const bool enabled = bool.fromEnvironment('PROOF_PRICES');
+  static const bool enabled =
+      bool.fromEnvironment('PROOF_PRICES') && !kReleaseMode;
 
   /// Pro, one-time. Chosen from the competitor study in docs/competitors.md.
-  static const String lifetime = r'$7.99';
+  static const String lifetime = r'$6.99';
 
   /// The first-day offer, one-time.
-  static const String launch = r'$3.99';
+  static const String launch = r'$3.49';
 
   static void announce() {
     if (!enabled) return;

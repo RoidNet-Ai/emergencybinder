@@ -1,7 +1,7 @@
 name: emergencybinder
 description: "One place that records where each important document is, who holds it, and when it was last checked: identity, insurance, money, property, medical and digital accounts."
 publish_to: 'none'
-version: 1.0.1+2
+version: 1.0.2+3
 
 environment:
   sdk: ^3.14.0

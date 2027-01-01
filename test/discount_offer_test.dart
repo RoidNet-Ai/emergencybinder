@@ -8,8 +8,8 @@ import 'package:flutter_test/flutter_test.dart';
 void main() {
   test('the discount follows the first close only, and is real', () {
     final paywall = File('lib/ui/paywall.dart').readAsStringSync();
-    expect(paywall.contains('_closesWithoutBuying != 1'), isTrue,
-        reason: 'the offer must be shown once, not on every close');
+    expect(paywall.contains("'discount_seen'"), isTrue,
+        reason: 'the offer must be shown once ever, not once per launch');
     expect(paywall.contains('Billing.packageById(IapConfig.launch)'), isTrue,
         reason: 'the price must come from the store, not from the app');
     expect(paywall.contains("t('discountCta'"), isTrue);

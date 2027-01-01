@@ -242,6 +242,15 @@ class _RecordEditorPageState extends State<RecordEditorPage> {
                 },
               ),
             ),
+            if (!_isNew)
+              Padding(
+                padding: const EdgeInsets.fromLTRB(20, 4, 20, 0),
+                child: OutlinedButton.icon(
+                  onPressed: _delete,
+                  icon: const Icon(Icons.delete_outline),
+                  label: Text(s.t('delete')),
+                ),
+              ),
             Padding(
               padding: const EdgeInsets.fromLTRB(20, 8, 20, 12),
               child: Row(
