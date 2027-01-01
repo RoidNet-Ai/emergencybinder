@@ -259,7 +259,9 @@ def frame(shot_cfg, lang, out, profile="apple"):
         # moved the cut off the gap it was measured in - the Arabic signature
         # frame ended with the bottom half of a row of text on the card's edge.
         _shift = (offset or 0) if opened_on_card else 0
-        _hi = min(_im.height, _target + _shift)
+        # _ink has one entry per row, so the last row is height - 1: a capture
+        # whose window runs to its bottom edge indexed one past the end.
+        _hi = min(_im.height - 1, _target + _shift)
         _lo = _floor + _shift
         run = 0
         bands = []
