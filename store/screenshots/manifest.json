@@ -1,10 +1,10 @@
 {
   "app": "Family Binder",
-  "built_at": "2026-12-31T23:59:16+00:00",
-  "head": "0f33d6f18d6ab1e989c85b173e5244106003d1a1",
-  "head_short": "0f33d6f",
-  "captures_commit": "0f33d6f18d6ab1e989c85b173e5244106003d1a1",
-  "captures_run": "53058587018",
+  "built_at": "2027-01-01T01:34:50+00:00",
+  "head": "51fe568e3e9ddef68f0d45039b8d78586be3afc4",
+  "head_short": "51fe568",
+  "captures_commit": "51fe568e3e9ddef68f0d45039b8d78586be3afc4",
+  "captures_run": "53069573851",
   "captures_dir": "store/captures",
   "frame_count": 58,
   "frames": [
@@ -15,9 +15,9 @@
       "capture": "sheet",
       "bottom": "measured at build",
       "capture_file": "en_sheet.png",
-      "capture_sha256": "e8ac216686f66e3b7a6da24741c2f3a76aa3208881b06bd7a04078baa4001050",
-      "sha256": "f352d5f4326c6e0590ede2a8cac5b0bf981548f8bdf51f8335b67f4b3fb8c823",
-      "bytes": 825823
+      "capture_sha256": "c8e4cc949c2b21b099e1cd78fd19066f481d643ab55c8efb8c91110d60ecf466",
+      "sha256": "d7a96e36b15207340d3766e74eef7e316f638e021f92ef285a79888e53b613b0",
+      "bytes": 850933
     },
     {
       "file": "app-store/en/02.png",
@@ -81,9 +81,9 @@
       "capture": "signature_b",
       "bottom": "measured at build",
       "capture_file": "en_signature_b.png",
-      "capture_sha256": "53aba4b3b9352f4f2b4c41c5e142bd1e651350127c01268cc4153b607e4247e6",
-      "sha256": "fc1eadef7761a8a52de648fdd4f4ea61ba30db2f3a5ed5061b4ee47aed5719c0",
-      "bytes": 768665
+      "capture_sha256": "d1529aa83849c1f2f5dca038146ae91749f1912203ce08c2be5b771e01925ebf",
+      "sha256": "381763116175400a1f6554f34384e0441ee219b362c29d56325d04a546246ac2",
+      "bytes": 776373
     },
     {
       "file": "app-store/en/08.png",
@@ -121,9 +121,9 @@
       "capture": "sheet",
       "bottom": "measured at build",
       "capture_file": "ar_sheet.png",
-      "capture_sha256": "d8e33ef77394b46bab9efb924143deb9c51adda8288d471b81f5ba52d32b5849",
-      "sha256": "49acfec3d3885220344d628f1f4e38f42954f5e5f42628a2b2932e10566174c4",
-      "bytes": 725299
+      "capture_sha256": "fd46c4aabf1ba88ef5c4cec68b052c0d0401565f70656a735d458c365afcd33c",
+      "sha256": "3418043a41bb3ca108c558d8107bd6ccd7de6e5d8f394e50ae71067cb617e6c7",
+      "bytes": 778059
     },
     {
       "file": "app-store/ar/02.png",
@@ -187,9 +187,9 @@
       "capture": "signature_b",
       "bottom": "measured at build",
       "capture_file": "ar_signature_b.png",
-      "capture_sha256": "33bf9657b7cc0f287c7b389aacef5923c4fbbe2753381113321b72e1e2d8aa0a",
-      "sha256": "e89c984f87df8c0267da200c96220266c50fab034bfe0efbc9ab7c76afb81beb",
-      "bytes": 705237
+      "capture_sha256": "53bb10d640a3172d6c5e031549d561384e084852c640323c065f711502686155",
+      "sha256": "b0935b5984ce0e1aff5371b7e7d7499c444bc50b6951b02a4e2589b31001b3f4",
+      "bytes": 737681
     },
     {
       "file": "app-store/ar/08.png",
@@ -227,9 +227,9 @@
       "capture": "sheet",
       "bottom": "measured at build",
       "capture_file": "en_sheet.png",
-      "capture_sha256": "e8ac216686f66e3b7a6da24741c2f3a76aa3208881b06bd7a04078baa4001050",
-      "sha256": "ce1f14afa46816091a10df3afda1bfca648c9831817813fa2f5aa2097820e54a",
-      "bytes": 633854
+      "capture_sha256": "c8e4cc949c2b21b099e1cd78fd19066f481d643ab55c8efb8c91110d60ecf466",
+      "sha256": "805d1ce16a27513366d9fdc8ea1f8ac072384aa684ebf795b5f03fc857667a18",
+      "bytes": 647297
     },
     {
       "file": "google-play/en/02.png",
@@ -293,9 +293,9 @@
       "capture": "signature_b",
       "bottom": "measured at build",
       "capture_file": "en_signature_b.png",
-      "capture_sha256": "53aba4b3b9352f4f2b4c41c5e142bd1e651350127c01268cc4153b607e4247e6",
-      "sha256": "f6657608b8415f171cbb9fa0e550099f60376cc0f1ccf38335a42ee7feabc43e",
-      "bytes": 589657
+      "capture_sha256": "d1529aa83849c1f2f5dca038146ae91749f1912203ce08c2be5b771e01925ebf",
+      "sha256": "d0f07091fa3738e4fa3363c018579f316158ede2412589421bd5fcf69fc41d65",
+      "bytes": 596427
     },
     {
       "file": "google-play/en/08.png",
@@ -311,9 +311,9 @@
       "capture": "sheet",
       "bottom": "measured at build",
       "capture_file": "ar_sheet.png",
-      "capture_sha256": "d8e33ef77394b46bab9efb924143deb9c51adda8288d471b81f5ba52d32b5849",
-      "sha256": "b8ab8c2b96d62a65355eb2cb45f6e8a11c0c3fee30eaca84309db10cfee374d7",
-      "bytes": 570624
+      "capture_sha256": "fd46c4aabf1ba88ef5c4cec68b052c0d0401565f70656a735d458c365afcd33c",
+      "sha256": "1fef5156311ee7e13ec70307ccb562892cb7d6ac5225c18e727cdab9a74f9c03",
+      "bytes": 590755
     },
     {
       "file": "google-play/ar/02.png",
@@ -377,9 +377,9 @@
       "capture": "signature_b",
       "bottom": "measured at build",
       "capture_file": "ar_signature_b.png",
-      "capture_sha256": "33bf9657b7cc0f287c7b389aacef5923c4fbbe2753381113321b72e1e2d8aa0a",
-      "sha256": "0cc40e1967724bc3bfb5ec5dab6caa1ac7de7b1f05b138b34b0974fa5ea663fc",
-      "bytes": 567116
+      "capture_sha256": "53bb10d640a3172d6c5e031549d561384e084852c640323c065f711502686155",
+      "sha256": "174281dfb37c50860333015caf24c9830e4d8606a57d1720ee45924efe11e24d",
+      "bytes": 567279
     },
     {
       "file": "google-play/ar/08.png",
@@ -395,9 +395,9 @@
       "capture": "sheet",
       "bottom": "measured at build",
       "capture_file": "en_sheet.png",
-      "capture_sha256": "b58be49a692e32a44eff25399ea8540af779a718697bd48a4896a5f5ee7c003e",
-      "sha256": "decbfab41cf5b123c2abccd8242a97423120d37f972c992de29bd0f765be6fee",
-      "bytes": 1062157
+      "capture_sha256": "f7986302a2ab5f13e25d3ae192d3421428799f176824199c4e0c1c989bd191ef",
+      "sha256": "4c74809d4946a879bb79ad04ddd51b12adfc27d32d39d0dd3c5daaf5246ca0ee",
+      "bytes": 1105165
     },
     {
       "file": "ipad/en/02.png",
@@ -439,9 +439,9 @@
       "capture": "signature_b",
       "bottom": "measured at build",
       "capture_file": "en_signature_b.png",
-      "capture_sha256": "eac6dd3cd51a954e7ba2362cb7a9c2b3cdca45964ff7422852863a7f0ff7d0a6",
-      "sha256": "655e994c0c78f321fb1bb5f70bb00642a280bf454405324dcff2f73fe371189a",
-      "bytes": 1140983
+      "capture_sha256": "746932d9ed7bdf9012ed8b37858f5b655231523a6e31b8f560e5f0982359a2ea",
+      "sha256": "40fe4ef0161dd7c68b75e590d547db38289a6eb2a262f5df7cec287d256ed2cd",
+      "bytes": 1210464
     },
     {
       "file": "ipad/en/06.png",
@@ -505,9 +505,9 @@
       "capture": "sheet",
       "bottom": "measured at build",
       "capture_file": "ar_sheet.png",
-      "capture_sha256": "f96688ec612050b45dbff3691b543a95c9d9ef39297874704f583588ceb59d57",
-      "sha256": "309bf44880eedca30175945b5193e96ec108447e970e6b8a62d8538df57ef705",
-      "bytes": 1018994
+      "capture_sha256": "a3f81945ca04df1b152e3a0c02109a04a137304e193d3926d30ea586d0b0ff38",
+      "sha256": "e1286b0028994d224ed3c130e28e146a8a840444f50fca5621802affba9a3209",
+      "bytes": 1062672
     },
     {
       "file": "ipad/ar/02.png",
@@ -549,9 +549,9 @@
       "capture": "signature_b",
       "bottom": "measured at build",
       "capture_file": "ar_signature_b.png",
-      "capture_sha256": "6fc7b83130e7ed31c469a8ce1b15792c83705ae49f5369f050626624f494250d",
-      "sha256": "fb47a1305474b6d78a3115f0d194ab223bde6f4ef6e20f44e2610f153f8d60a8",
-      "bytes": 1091409
+      "capture_sha256": "a9e17a133038f261ae796961a5716dd602895fa20fda669ab7ea1712f7b053e2",
+      "sha256": "0a29f4f4f868206dda4ef3764f6cbaa987ed924bc399371209cf14d194fd6a8b",
+      "bytes": 1165954
     },
     {
       "file": "ipad/ar/06.png",
@@ -751,21 +751,21 @@
         "store": "apple",
         "dir": "store/captures",
         "file": "ar_sheet.png",
-        "sha256": "d8e33ef77394b46bab9efb924143deb9c51adda8288d471b81f5ba52d32b5849",
+        "sha256": "fd46c4aabf1ba88ef5c4cec68b052c0d0401565f70656a735d458c365afcd33c",
         "from_run": null
       },
       {
         "store": "apple",
         "dir": "store/captures",
         "file": "ar_signature.png",
-        "sha256": "59c08180f186111b33b046bff26e903c8b628edff0dc141d4ce979001ec51143",
+        "sha256": "afd2f3c11bf04401cf6d4ba81551b28c75a1b443883a36fd59d74c4cefe9c2d6",
         "from_run": null
       },
       {
         "store": "apple",
         "dir": "store/captures",
         "file": "ar_signature_b.png",
-        "sha256": "33bf9657b7cc0f287c7b389aacef5923c4fbbe2753381113321b72e1e2d8aa0a",
+        "sha256": "53bb10d640a3172d6c5e031549d561384e084852c640323c065f711502686155",
         "from_run": null
       },
       {
@@ -877,21 +877,21 @@
         "store": "apple",
         "dir": "store/captures",
         "file": "en_sheet.png",
-        "sha256": "e8ac216686f66e3b7a6da24741c2f3a76aa3208881b06bd7a04078baa4001050",
+        "sha256": "c8e4cc949c2b21b099e1cd78fd19066f481d643ab55c8efb8c91110d60ecf466",
         "from_run": null
       },
       {
         "store": "apple",
         "dir": "store/captures",
         "file": "en_signature.png",
-        "sha256": "ba668fe673e91b27f4c7650ccc71307933e9aa086133fe1f189cf9e58e65013e",
+        "sha256": "f44002ea5cb6a2700e64f422912bf3b062474c70c8cfb7a8c0dc7533a16d1baf",
         "from_run": null
       },
       {
         "store": "apple",
         "dir": "store/captures",
         "file": "en_signature_b.png",
-        "sha256": "53aba4b3b9352f4f2b4c41c5e142bd1e651350127c01268cc4153b607e4247e6",
+        "sha256": "d1529aa83849c1f2f5dca038146ae91749f1912203ce08c2be5b771e01925ebf",
         "from_run": null
       },
       {
@@ -1003,21 +1003,21 @@
         "store": "ipad",
         "dir": "store/captures_ipad",
         "file": "ar_sheet.png",
-        "sha256": "f96688ec612050b45dbff3691b543a95c9d9ef39297874704f583588ceb59d57",
+        "sha256": "a3f81945ca04df1b152e3a0c02109a04a137304e193d3926d30ea586d0b0ff38",
         "from_run": null
       },
       {
         "store": "ipad",
         "dir": "store/captures_ipad",
         "file": "ar_signature.png",
-        "sha256": "f1798bdd4c19c908fd9642ddc07be77b96ab61f15ef46cc4400b078a50111ee8",
+        "sha256": "b8790b8ede44c16b51d227c8d106849e3e4df363f837f2bcf79a5de9e1da56a6",
         "from_run": null
       },
       {
         "store": "ipad",
         "dir": "store/captures_ipad",
         "file": "ar_signature_b.png",
-        "sha256": "6fc7b83130e7ed31c469a8ce1b15792c83705ae49f5369f050626624f494250d",
+        "sha256": "a9e17a133038f261ae796961a5716dd602895fa20fda669ab7ea1712f7b053e2",
         "from_run": null
       },
       {
@@ -1129,21 +1129,21 @@
         "store": "ipad",
         "dir": "store/captures_ipad",
         "file": "en_sheet.png",
-        "sha256": "b58be49a692e32a44eff25399ea8540af779a718697bd48a4896a5f5ee7c003e",
+        "sha256": "f7986302a2ab5f13e25d3ae192d3421428799f176824199c4e0c1c989bd191ef",
         "from_run": null
       },
       {
         "store": "ipad",
         "dir": "store/captures_ipad",
         "file": "en_signature.png",
-        "sha256": "69f237cc9dede19ecee9e5e8fb8b7eef03f9a8cc3d3d287912c5ae6f441137ab",
+        "sha256": "6ee47d2f10e7220f240852fa2eb4e06300a8e21591324f03e42d4a4050fe14ff",
         "from_run": null
       },
       {
         "store": "ipad",
         "dir": "store/captures_ipad",
         "file": "en_signature_b.png",
-        "sha256": "eac6dd3cd51a954e7ba2362cb7a9c2b3cdca45964ff7422852863a7f0ff7d0a6",
+        "sha256": "746932d9ed7bdf9012ed8b37858f5b655231523a6e31b8f560e5f0982359a2ea",
         "from_run": null
       },
       {
@@ -1255,21 +1255,21 @@
         "store": "play",
         "dir": "store/captures",
         "file": "ar_sheet.png",
-        "sha256": "d8e33ef77394b46bab9efb924143deb9c51adda8288d471b81f5ba52d32b5849",
+        "sha256": "fd46c4aabf1ba88ef5c4cec68b052c0d0401565f70656a735d458c365afcd33c",
         "from_run": null
       },
       {
         "store": "play",
         "dir": "store/captures",
         "file": "ar_signature.png",
-        "sha256": "59c08180f186111b33b046bff26e903c8b628edff0dc141d4ce979001ec51143",
+        "sha256": "afd2f3c11bf04401cf6d4ba81551b28c75a1b443883a36fd59d74c4cefe9c2d6",
         "from_run": null
       },
       {
         "store": "play",
         "dir": "store/captures",
         "file": "ar_signature_b.png",
-        "sha256": "33bf9657b7cc0f287c7b389aacef5923c4fbbe2753381113321b72e1e2d8aa0a",
+        "sha256": "53bb10d640a3172d6c5e031549d561384e084852c640323c065f711502686155",
         "from_run": null
       },
       {
@@ -1381,21 +1381,21 @@
         "store": "play",
         "dir": "store/captures",
         "file": "en_sheet.png",
-        "sha256": "e8ac216686f66e3b7a6da24741c2f3a76aa3208881b06bd7a04078baa4001050",
+        "sha256": "c8e4cc949c2b21b099e1cd78fd19066f481d643ab55c8efb8c91110d60ecf466",
         "from_run": null
       },
       {
         "store": "play",
         "dir": "store/captures",
         "file": "en_signature.png",
-        "sha256": "ba668fe673e91b27f4c7650ccc71307933e9aa086133fe1f189cf9e58e65013e",
+        "sha256": "f44002ea5cb6a2700e64f422912bf3b062474c70c8cfb7a8c0dc7533a16d1baf",
         "from_run": null
       },
       {
         "store": "play",
         "dir": "store/captures",
         "file": "en_signature_b.png",
-        "sha256": "53aba4b3b9352f4f2b4c41c5e142bd1e651350127c01268cc4153b607e4247e6",
+        "sha256": "d1529aa83849c1f2f5dca038146ae91749f1912203ce08c2be5b771e01925ebf",
         "from_run": null
       }
     ]
