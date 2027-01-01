@@ -174,6 +174,9 @@ const Map<String, Map<String, String>> baseStrings = {
     'sheetTitle': 'The emergency sheet',
     'sheetReady': 'Ready',
     'lastUpdated': 'Last updated',
+    'sheetFilled': '{n} of {total} sections answered',
+    'reviewMissing': 'Review what is missing',
+
     'readInMinute': 'This sheet is read in a minute.',
     'sendWhatsapp': 'Send it on WhatsApp',
     'savePdf': 'Save it as a PDF',
@@ -380,6 +383,8 @@ const Map<String, Map<String, String>> baseStrings = {
     'sheetReady': 'جاهزة',
     'lastUpdated': 'آخر تحديث',
     'readInMinute': 'هذه الورقة تُقرأ في دقيقة.',
+    'sheetFilled': 'اكتمل {n} من {total} أقسام',
+    'reviewMissing': 'راجع ما ينقص',
     'sendWhatsapp': 'أرسلها على واتساب',
     'savePdf': 'احفظها PDF',
     'shareCaption': 'ورقة طوارئ بيتنا. احتفظ بها عندك.',

@@ -474,6 +474,30 @@ class _SheetViewState extends State<SheetView> {
                         Text(section.value, style: theme.textTheme.bodyLarge),
                         const SizedBox(height: 14),
                       ],
+                      // What the page shows under the answers: how much of the
+                      // sheet is answered, and one control to go and finish it.
+                      // Both read the app's own data - the questions it asks and
+                      // the answers it holds - so nothing here is invented, and
+                      // the page has something to say on the day it is thin.
+                      const SizedBox(height: 6),
+                      Row(
+                        children: <Widget>[
+                          Expanded(
+                            child: Text(
+                              copy.tf('sheetFilled', <String, String>{
+                                'n': '$_answered',
+                                'total': '${Sheet.questions.length}',
+                              }),
+                              style: theme.textTheme.labelLarge,
+                            ),
+                          ),
+                          TextButton(
+                            onPressed: widget.onEdit,
+                            child: Text(copy.t('reviewMissing')),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 6),
                       Text(copy.t('readInMinute'), style: theme.textTheme.bodySmall),
                     ],
                   ),
@@ -509,6 +533,10 @@ class _SheetViewState extends State<SheetView> {
       ),
     );
   }
+
+  /// How many of the sheet's own questions have an answer.
+  int get _answered =>
+      Sheet.questions.where((String key) => sheet[key] != null).length;
 
   String _date(DateTime? at) {
     final value = at ?? DateTime.now();
