@@ -253,9 +253,17 @@ def frame(shot_cfg, lang, out, profile="apple"):
         # the band puts that clipped row right on the card's edge, which reads
         # as our slice even though it is the app's. The far side leaves paper
         # under the panel, so the same row reads as the end of a scroll.
+        # A frame that opens on the next whole card searches for its bottom cut
+        # in the window it actually shows: [offset] rows down from the one this
+        # canvas wants. Searching the unshifted window and then adding the offset
+        # moved the cut off the gap it was measured in - the Arabic signature
+        # frame ended with the bottom half of a row of text on the card's edge.
+        _shift = (offset or 0) if opened_on_card else 0
+        _hi = min(_im.height, _target + _shift)
+        _lo = _floor + _shift
         run = 0
         bands = []
-        for b in range(min(_im.height, _target), _floor, -1):
+        for b in range(_hi, _lo, -1):
             if _ink[b - 1] == 0 and _ink[b] == 0:
                 run += 1
             else:
@@ -263,7 +271,7 @@ def frame(shot_cfg, lang, out, profile="apple"):
                     bands.append((b + 1, run))     # (near side, depth)
                 run = 0
         if run >= MIN_GAP:
-            bands.append((_floor + 1, run))
+            bands.append((_lo + 1, run))
         # The cut is the lowest blank row of the band, but never past the crop
         # this canvas wants: a band that runs off the bottom of the capture (the
         # paper under the last panel) would otherwise make a card taller than the
@@ -276,15 +284,15 @@ def frame(shot_cfg, lang, out, profile="apple"):
         # A band that starts below the target cannot reach it: aiming there would
         # cut through whatever card sits above the band. Only bands that begin at
         # or above the target are candidates.
-        cuts = [min(min(_im.height, _target), near + depth - 2)
-                for near, depth in bands if near <= _target]
-        cuts = [c for c in cuts if c >= _floor]
+        cuts = [min(_hi, near + depth - 2)
+                for near, depth in bands if near <= _hi]
+        cuts = [c for c in cuts if c >= _lo]
         if cuts:
             bottom = max(cuts)
         if bottom is None:
             raise SystemExit(
                 "no blank row between %d and %d in %s: the capture has no gap to "
-                "end this frame on" % (_floor, _target, src))
+                "end this frame on" % (_lo, _hi, src))
         # The measured cut belongs to a crop that starts at the capture's top
         # row. A frame that opens on the next whole card has already moved its
         # top down by `offset` rows, so the same card height ends that many rows
@@ -292,9 +300,7 @@ def frame(shot_cfg, lang, out, profile="apple"):
         # open_on_card was set for the signature frame and the frame still opened
         # on the bottom half of a line in both phone passes, which is the defect
         # the flag exists to stop.
-        if opened_on_card:
-            bottom = min(_im.height, bottom + (offset or 0))
-        else:
+        if not opened_on_card:
             offset = 0
     # offset is a row in the capture itself, cropped with PIL before the card is
     # built. Cropping in css px with a negative margin put the cut at a position
