@@ -1,0 +1,110 @@
+name: APK build only
+
+# A signed release APK for a phone, and nothing else.
+#
+# The shared release workflow (flutter-android-release.yml) ends by creating a
+# GitHub release tagged v<version>-<code> and attaching the APK. That is a
+# publication, and a trial build for one person's phone must not be one. This
+# file builds and signs with the same secrets and uploads the APK as a run
+# artifact; it has no tag step and no release step, and `contents: read` means
+# it could not create either if someone added one by mistake.
+#
+# Scratch branch only. Do not merge it, and delete the branch once the artifact
+# is in hand.
+
+on:
+  workflow_dispatch:
+    inputs:
+      version_name:
+        description: 'Version name (e.g. 1.0.1)'
+        required: true
+        default: '1.0.1'
+      version_code:
+        description: 'Version code (e.g. 2)'
+        required: true
+        default: '2'
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.50.3'
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - name: Set the build version
+        run: |
+          sed -i "s/^version: .*/version: ${{ inputs.version_name }}+${{ inputs.version_code }}/" pubspec.yaml
+          echo "Build version: ${{ inputs.version_name }}+${{ inputs.version_code }}"
+      - name: Sign with the repo's own keystore
+        run: |
+          set -eu
+          echo "storePassword=${{ secrets.KEYSTORE_STORE_PASSWORD }}" > android/key.properties
+          KEY_PASS="${{ secrets.KEYSTORE_KEY_PASSWORD }}"
+          if [ -z "$KEY_PASS" ]; then KEY_PASS="${{ secrets.KEYSTORE_STORE_PASSWORD }}"; fi
+          echo "keyPassword=$KEY_PASS" >> android/key.properties
+          echo "keyAlias=${{ secrets.KEYSTORE_KEY_ALIAS }}" >> android/key.properties
+          echo "storeFile=upload-key.jks" >> android/key.properties
+          echo "${{ secrets.KEYSTORE_BASE64 }}" | base64 --decode > android/app/upload-key.jks
+      - name: Build Release APK
+        env:
+          RC_ANDROID_KEY: ${{ secrets.RC_ANDROID_KEY }}
+          AD_BANNER_ANDROID: ${{ secrets.AD_BANNER_ANDROID }}
+          AD_BANNER_IOS: ${{ secrets.AD_BANNER_IOS }}
+          ADMOB_APP_ID: ${{ secrets.ADMOB_APP_ID_ANDROID || secrets.ADMOB_APP_ID }}
+          ADMOB_BANNER_ANDROID: ${{ secrets.ADMOB_BANNER_ANDROID }}
+          ADMOB_BANNER_IOS: ${{ secrets.ADMOB_BANNER_IOS }}
+          ADMOB_APPOPEN_ANDROID: ${{ secrets.ADMOB_APPOPEN_ANDROID }}
+          ADMOB_APPOPEN_IOS: ${{ secrets.ADMOB_APPOPEN_IOS }}
+          ADMOB_INTERSTITIAL_ANDROID: ${{ secrets.ADMOB_INTERSTITIAL_ANDROID }}
+          ADMOB_INTERSTITIAL_IOS: ${{ secrets.ADMOB_INTERSTITIAL_IOS }}
+          ADMOB_NATIVE_ANDROID: ${{ secrets.ADMOB_NATIVE_ANDROID }}
+          ADMOB_NATIVE_IOS: ${{ secrets.ADMOB_NATIVE_IOS }}
+          ADMOB_REWARDED_ANDROID: ${{ secrets.ADMOB_REWARDED_ANDROID }}
+          ADMOB_REWARDED_IOS: ${{ secrets.ADMOB_REWARDED_IOS }}
+          RC_IOS_KEY: ${{ secrets.RC_IOS_KEY }}
+          ADMOB_APP_ID_ANDROID: ${{ secrets.ADMOB_APP_ID_ANDROID }}
+          ADMOB_APP_ID_IOS: ${{ secrets.ADMOB_APP_ID_IOS }}
+          ADMOB_APP_OPEN_ANDROID: ${{ secrets.ADMOB_APP_OPEN_ANDROID }}
+          ADMOB_APP_OPEN_IOS: ${{ secrets.ADMOB_APP_OPEN_IOS }}
+          DART_DEFINES: ${{ secrets.DART_DEFINES }}
+        run: |
+          set -eu
+          ARGS=()
+          if [ -n "${RC_ANDROID_KEY:-}" ]; then ARGS+=(--dart-define=RC_ANDROID_KEY="$RC_ANDROID_KEY"); fi
+          DEFNAMES=""
+          for n in ADMOB_APP_ID_ANDROID ADMOB_APP_ID_IOS ADMOB_APP_OPEN_ANDROID ADMOB_APP_OPEN_IOS AD_BANNER_ANDROID AD_BANNER_IOS ADMOB_APP_ID ADMOB_BANNER_ANDROID ADMOB_BANNER_IOS ADMOB_APPOPEN_ANDROID ADMOB_APPOPEN_IOS ADMOB_INTERSTITIAL_ANDROID ADMOB_INTERSTITIAL_IOS ADMOB_NATIVE_ANDROID ADMOB_NATIVE_IOS ADMOB_REWARDED_ANDROID ADMOB_REWARDED_IOS RC_IOS_KEY; do
+            v="$(printenv "$n" || true)"
+            if [ -n "$v" ]; then ARGS+=(--dart-define="$n=$v"); DEFNAMES="$DEFNAMES $n"; fi
+          done
+          echo "Secret-backed dart-defines injected (names only):${DEFNAMES:- none}"
+          if [ -n "${DART_DEFINES:-}" ]; then
+            for d in $DART_DEFINES; do ARGS+=(--dart-define="$d"); done
+          fi
+          # No --target-platform: a single-ABI APK installs on a phone whose
+          # engine is not in it and dies with nothing on screen.
+          flutter build apk --release "${ARGS[@]}"
+      - name: Say what was built
+        run: |
+          set -eu
+          APK=$(find build/app/outputs/flutter-apk -name '*.apk' | head -1)
+          echo "apk: $APK"
+          ls -l "$APK"
+          sha256sum "$APK"
+          # The signature is what makes this a trial of the release rather than of
+          # a debug build: print who signed it.
+          APKSIGNER=$(find "$ANDROID_HOME/build-tools" -name apksigner | sort -r | head -1)
+          "$APKSIGNER" verify --print-certs "$APK" | head -5 || true
+          echo "APK_PATH=$APK" >> "$GITHUB_ENV"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: trial-apk
+          path: build/app/outputs/flutter-apk/*.apk
+          if-no-files-found: error
