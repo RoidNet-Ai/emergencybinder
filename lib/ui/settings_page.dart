@@ -1,10 +1,12 @@
 import 'package:flutter/services.dart' show Clipboard, ClipboardData;
 import 'package:material_ui/material_ui.dart';
 
+import 'package:in_app_review/in_app_review.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../app.dart';
 import '../core/app_config.dart';
+import '../core/billing.dart';
 import '../core/theme.dart';
 import '../data/store.dart';
 import 'widgets.dart';
@@ -149,13 +151,50 @@ class SettingsPage extends StatelessWidget {
                 label: Text(s.t('termsOfUse')),
               ),
               const SizedBox(height: 10),
-              FactRow(label: s.t('version'), value: '1.0.1'),
+              OutlinedButton.icon(
+                onPressed: () async {
+                  final ok = await Billing.restore();
+                  if (!context.mounted) return;
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    SnackBar(
+                      content: Text(
+                        ok
+                            ? (arabic ? 'تمت استعادة المشتريات' : 'Purchases restored')
+                            : (arabic
+                                ? 'لا توجد مشتريات لاستعادتها'
+                                : 'No purchases to restore'),
+                      ),
+                    ),
+                  );
+                },
+                icon: const Icon(Icons.restore, size: 20),
+                label: Text(s.t('restorePurchases')),
+              ),
+              const SizedBox(height: 8),
+              OutlinedButton.icon(
+                onPressed: () => _rate(context),
+                icon: const Icon(Icons.star_outline, size: 20),
+                label: Text(arabic ? 'قيّم التطبيق' : 'Rate the app'),
+              ),
+              const SizedBox(height: 10),
+              FactRow(label: s.t('version'), value: '1.0.2'),
               FactRow(label: 'Package', value: c.spec.package),
             ],
           ),
         ),
       ],
     );
+  }
+
+  Future<void> _rate(BuildContext context) async {
+    final review = InAppReview.instance;
+    try {
+      if (await review.isAvailable().timeout(const Duration(seconds: 3))) {
+        await review.requestReview().timeout(const Duration(seconds: 3));
+        return;
+      }
+    } catch (_) {}
+    await review.openStoreListing(appStoreId: '6854757972');
   }
 
   Future<void> _open(String url) async {
