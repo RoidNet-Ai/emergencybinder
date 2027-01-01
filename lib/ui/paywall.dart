@@ -1,4 +1,6 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:url_launcher/url_launcher.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:purchases_flutter/purchases_flutter.dart';
 
 import '../app.dart';
@@ -11,7 +13,7 @@ import 'artwork.dart';
 /// How many times the paywall has been closed without buying, this launch.
 /// The first close is the one that earns the offer: a second sheet with a real
 /// store product behind it, not a number the app invented.
-int _closesWithoutBuying = 0;
+bool _discountShown = false;
 
 @visibleForTesting
 void resetDiscountForTest() => _closesWithoutBuying = 0;
@@ -166,6 +168,19 @@ class _PaywallSheetState extends State<PaywallSheet> {
             TextButton(
               onPressed: _busy ? null : _restore,
               child: Text(s.t('proRestore')),
+            ),
+            Wrap(
+              alignment: WrapAlignment.center,
+              children: [
+                TextButton(
+                  onPressed: () => launchUrl(Uri.parse('https://roidnet.com/links/app-terms.html'), mode: LaunchMode.externalApplication),
+                  child: Text(c.arabic ? 'شروط الاستخدام' : 'Terms of Use'),
+                ),
+                TextButton(
+                  onPressed: () => launchUrl(Uri.parse('https://roidnet.com/links/app-privacy.html'), mode: LaunchMode.externalApplication),
+                  child: Text(c.arabic ? 'سياسة الخصوصية' : 'Privacy Policy'),
+                ),
+              ],
             ),
             TextButton(
               onPressed: () => Navigator.of(context).pop(false),
