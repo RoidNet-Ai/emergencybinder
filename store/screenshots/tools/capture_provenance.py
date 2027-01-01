@@ -93,10 +93,10 @@ def _pngs(root, rel):
                   if fn.lower().endswith(".png") and os.path.isfile(os.path.join(d, fn)))
 
 
-def write(root, run, attempt, started, ended=None):
+def write(root, run, attempt, started, ended=None, dirs=None):
     """Record the run that wrote these captures, beside the captures themselves."""
     rows = []
-    for rel in captures_dirs(root):
+    for rel in (dirs or captures_dirs(root)):
         for fn in _pngs(root, rel):
             p = os.path.join(root, rel, fn)
             rows.append({"dir": rel, "file": fn, "sha256": sha256(p),
@@ -260,7 +260,8 @@ def main(argv=None):
         written, doc = write(root, args.run or os.environ.get("GITHUB_RUN_ID", ""),
                              args.attempt or os.environ.get("GITHUB_RUN_ATTEMPT", ""),
                              args.started or datetime.datetime.now().astimezone()
-                             .isoformat(timespec="seconds"))
+                             .isoformat(timespec="seconds"),
+                             dirs=[d.strip() for d in args.dirs.split(",") if d.strip()] or None)
         print("provenance written: %s (%d capture(s) at %s, run %s)"
               % (", ".join(written), doc["files"], doc["commit"][:7], doc["run"]))
     if args.assert_fresh:
