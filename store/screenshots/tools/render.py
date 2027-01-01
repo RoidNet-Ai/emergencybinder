@@ -165,6 +165,7 @@ def frame(shot_cfg, lang, out, profile="apple"):
     capture = pick(shot_cfg["capture"], profile, lang)
     offset = pick(shot_cfg.get("offset"), profile, lang)
     bottom = pick(shot_cfg.get("bottom"), profile, lang)
+    opened_on_card = False
     src = capture_path(capture, lang, profile)
     if not os.path.exists(src):
         raise SystemExit("missing capture: " + src)
@@ -193,6 +194,7 @@ def frame(shot_cfg, lang, out, profile="apple"):
         # someone cut off; its last row puts the next card's rounded top flush
         # against the edge. Halfway up leaves paper above a whole card.
         offset = max(0, off - max(2, run // 2))
+        opened_on_card = True
     if profile == "ipad":
         # The iPad card holds the whole screen, cut where the app's own page ends
         # rather than at a row picked to make the canvas fit. A card cropped to
@@ -283,7 +285,17 @@ def frame(shot_cfg, lang, out, profile="apple"):
             raise SystemExit(
                 "no blank row between %d and %d in %s: the capture has no gap to "
                 "end this frame on" % (_floor, _target, src))
-        offset = 0
+        # The measured cut belongs to a crop that starts at the capture's top
+        # row. A frame that opens on the next whole card has already moved its
+        # top down by `offset` rows, so the same card height ends that many rows
+        # further down the capture. Setting the offset to 0 here threw that away:
+        # open_on_card was set for the signature frame and the frame still opened
+        # on the bottom half of a line in both phone passes, which is the defect
+        # the flag exists to stop.
+        if opened_on_card:
+            bottom = min(_im.height, bottom + (offset or 0))
+        else:
+            offset = 0
     # offset is a row in the capture itself, cropped with PIL before the card is
     # built. Cropping in css px with a negative margin put the cut at a position
     # that depended on the card's scale, so the same number landed inside the
