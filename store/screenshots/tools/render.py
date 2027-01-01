@@ -51,6 +51,12 @@ def shot(html, path, size):
         last = subprocess.run([CHROME, "--headless=new", "--disable-gpu", "--no-sandbox",
                         "--hide-scrollbars", "--force-device-scale-factor=1",
                         "--window-size=%d,%d" % size, "--allow-file-access-from-files",
+                        # Virtual time expiring is not the compositor finishing:
+                        # a render taken before the last paint landed came back
+                        # with a corner of unpainted canvas, and the same race
+                        # can drop a line of text, which reads as a legitimate
+                        # crop and survives every band check.
+                        "--run-all-compositor-stages-before-draw",
                         "--virtual-time-budget=1500", "--screenshot=" + path,
                         "file://" + hp], capture_output=True, text=True, timeout=180)
         if os.path.exists(path):
