@@ -1,12 +1,12 @@
 {
   "app": "Family Binder",
-  "built_at": "2026-12-31T23:49:03+00:00",
-  "head": "6833e654cb554f1d85f5dd2ada51148f11922f56",
-  "head_short": "6833e65",
-  "captures_commit": "6833e654cb554f1d85f5dd2ada51148f11922f56",
-  "captures_run": "53057418521",
+  "built_at": "2026-12-31T23:59:16+00:00",
+  "head": "0f33d6f18d6ab1e989c85b173e5244106003d1a1",
+  "head_short": "0f33d6f",
+  "captures_commit": "0f33d6f18d6ab1e989c85b173e5244106003d1a1",
+  "captures_run": "53058587018",
   "captures_dir": "store/captures",
-  "frame_count": 62,
+  "frame_count": 58,
   "frames": [
     {
       "file": "app-store/en/01.png",
@@ -621,30 +621,6 @@
       "bytes": 239466
     },
     {
-      "file": "graphics/en/header.png",
-      "store": "graphics",
-      "lang": "en",
-      "capture": "records_b",
-      "offset": 146,
-      "bottom": 2486,
-      "capture_file": "en_records_b.png",
-      "capture_sha256": "7541c97f825de3ab497a09b527a7b8cf47107680070ea5469e8ac3a22e2870ca",
-      "sha256": "80abe7a7a315cbb32d3575df9392533cf8224aea0de54718ba3fff0750c6add8",
-      "bytes": 1561158
-    },
-    {
-      "file": "graphics/en/search.png",
-      "store": "graphics",
-      "lang": "en",
-      "capture": "records_b",
-      "offset": 570,
-      "bottom": 2400,
-      "capture_file": "en_records_b.png",
-      "capture_sha256": "7541c97f825de3ab497a09b527a7b8cf47107680070ea5469e8ac3a22e2870ca",
-      "sha256": "0fbcb0cf870a0da8a7a7a69452be64cc0224d1ab63fb7948f24d323a4b1a9095",
-      "bytes": 2165297
-    },
-    {
       "file": "graphics/ar/feature.png",
       "store": "graphics",
       "lang": "ar",
@@ -655,30 +631,6 @@
       "capture_sha256": "14aebe2b4f7bcf0376ab1f4deefea526cf188346c65099b353827c68b3cc28c8",
       "sha256": "920b1e8e2e757abcea5d3f0269f452278d02f87b033122e29700349f014a7489",
       "bytes": 235434
-    },
-    {
-      "file": "graphics/ar/header.png",
-      "store": "graphics",
-      "lang": "ar",
-      "capture": "records_b",
-      "offset": 146,
-      "bottom": 2486,
-      "capture_file": "ar_records_b.png",
-      "capture_sha256": "14aebe2b4f7bcf0376ab1f4deefea526cf188346c65099b353827c68b3cc28c8",
-      "sha256": "a007b5dd752c51f5cf7157362c48006f54b08c6b48167d0587b500c4309d1bb3",
-      "bytes": 1533141
-    },
-    {
-      "file": "graphics/ar/search.png",
-      "store": "graphics",
-      "lang": "ar",
-      "capture": "records_b",
-      "offset": 570,
-      "bottom": 2400,
-      "capture_file": "ar_records_b.png",
-      "capture_sha256": "14aebe2b4f7bcf0376ab1f4deefea526cf188346c65099b353827c68b3cc28c8",
-      "sha256": "55b3e83c1ec6e6114db4141bf2f6e7e9cd85e8ed5d1451e03af05177b6edebad",
-      "bytes": 2123085
     }
   ],
   "captures_provenance": {
