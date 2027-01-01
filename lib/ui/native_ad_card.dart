@@ -109,7 +109,7 @@ class _NativeAdCardState extends State<NativeAdCard> {
           ClipRRect(
             borderRadius: BorderRadius.circular(16),
             child: SizedBox(
-              height: 108,
+              height: 320,
               width: double.infinity,
               child: AdWidget(ad: ad),
             ),
