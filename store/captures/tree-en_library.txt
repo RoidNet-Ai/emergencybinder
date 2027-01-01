@@ -1,0 +1,27 @@
+frame: en_library.png
+root: AppScope
+route: /library
+error-widget: absent
+text: REFERENCE
+text: The checklists
+text: Reference material, checklists and templates, kept offline.
+text: 49 items
+text: Start with five things
+text: 
+text: You do not need a filing system. You need five entries tonight.
+text: 6 of 11 steps
+text: Money and access
+text: Access is the part families lose first.
+text: 3 of 8 steps
+text: Medical and wishes
+text: The things people most regret not writing down.
+text: 4 of 7 steps
+text: Digital life
+text: Accounts outlive people unless someone can close them.
+text: 2 of 7 steps
+text: Keep it true
+text: A binder from three years ago is a trap, not a help.
+text: 1 of 7 steps
+text: The full document map
+text: Seven areas, the documents inside each, and what to record about every one.
+text: 1 of 29 steps

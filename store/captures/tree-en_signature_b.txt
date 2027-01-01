@@ -1,0 +1,51 @@
+frame: en_signature_b.png
+root: AppScope
+route: /signature_b
+error-widget: absent
+text: 
+text: The household, on one page
+text: Who lives here, who to call, where the papers are, how the house runs.
+text: 
+text: 
+text: Nothing here is a password or an account number. It is a map of where things are and who to call.
+text: What is missing
+text: 2 documents are not confirmed yet.
+text: Expiring next
+text: 
+text: Bank accounts
+text: Expires 15 Jan 2027
+text: Photo backup
+text: Expires 8 Feb 2027
+text: Insurance policy
+text: Expires 2 Mar 2027
+text: 󰛼
+text: Medical
+text: 1
+text: Prescriptions
+text: Bathroom cabinet
+text: 
+text: 
+text: Insurance
+text: Shared online folder
+text: 
+text: Identity
+text: Passport
+text: Study, top drawer
+text: 
+text: Property
+text: 2
+text: Will
+text: Solicitor's office
+text: Spare keys
+text: Hall cupboard
+text: 
+text: 
+text: Money
+text: Online, see the note
+text: 
+text: Digital
+text: Email recovery codes
+text: Sealed envelope, safe
+text: Cloud account
+text: 
+text: Add

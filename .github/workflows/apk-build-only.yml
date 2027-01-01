@@ -98,13 +98,22 @@ jobs:
           if [ -n "${DART_DEFINES:-}" ]; then
             for d in $DART_DEFINES; do ARGS+=(--dart-define="$d"); done
           fi
-          # No --target-platform: a single-ABI APK installs on a phone whose
-          # engine is not in it and dies with nothing on screen.
-          flutter build apk --release "${ARGS[@]}"
+          # arm64 only, and split: the universal build is 61 MB, which the
+          # channel this goes down takes in 50 MB files. The phone this trial is
+          # for is arm64, so the split is the build it actually needs rather
+          # than a smaller copy of the same thing. The engine warning that used
+          # to sit here was about shipping one ABI to an unknown phone; this APK
+          # is for one known phone, so the ABI is named rather than guessed.
+          flutter build apk --release --target-platform android-arm64 --split-per-abi "${ARGS[@]}"
       - name: Say what was built
         run: |
           set -eu
-          APK=$(find build/app/outputs/flutter-apk -name '*.apk' | head -1)
+          APK=build/app/outputs/flutter-apk/app-arm64-v8a-release.apk
+          if [ ! -f "$APK" ]; then
+            echo "::error::no arm64 split at $APK; the split produced:"
+            ls -l build/app/outputs/flutter-apk/ || true
+            exit 1
+          fi
           echo "apk: $APK"
           ls -l "$APK"
           sha256sum "$APK"

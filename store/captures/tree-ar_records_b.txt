@@ -1,0 +1,37 @@
+frame: ar_records_b.png
+root: AppScope
+route: /records_b
+error-widget: absent
+text: سجلاتك
+text: المستندات
+text: 8 سجلات
+text: بحث
+text: 
+text: الكل
+text: الهوية
+text: التأمين
+text: المال
+text: العقار
+text: الصحة
+text: الحسابات الرقمية
+text: 8
+text: 
+text: مفاتيح احتياطية
+text: 20 مايو 2027 · العقار
+text: نسخة الصور الاحتياطية
+text: 4 أبريل 2027 · الحسابات الرقمية
+text: 
+text: الوصية
+text: 1 أبريل 2027 · العقار
+text: رموز استعادة البريد
+text: 3 مارس 2027 · الحسابات الرقمية
+text: بوليصة التأمين
+text: 10 فبراير 2027 · التأمين
+text: الوصفات الطبية
+text: 2 فبراير 2027 · الصحة
+text: الحسابات البنكية
+text: 15 يناير 2027 · المال
+text: جواز السفر
+text: 5 يناير 2027 · الهوية
+text: 
+text: إضافة

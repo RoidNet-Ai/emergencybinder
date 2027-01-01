@@ -1,0 +1,12 @@
+frame: ar_editor.png
+root: AppScope
+route: /editor
+error-widget: absent
+text: الخطوة 1 من 9
+text: ما هي الوثيقة؟
+text: بوليصة تأمين على الحياة
+text: 
+text: أي شيء تضيفه هنا تستطيع تعديله أو حذفه لاحقاً، بضغطة واحدة.
+text: رجوع
+text: التالي
+text: إضافة

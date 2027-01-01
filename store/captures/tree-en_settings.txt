@@ -1,0 +1,63 @@
+frame: en_settings.png
+root: AppScope
+route: /settings
+error-widget: absent
+text: SETTINGS
+text: Settings
+text: Language
+text: Phone language
+text: English
+text: العربية
+text: Currency
+text: USD
+text: EUR
+text: GBP
+text: TRY
+text: SAR
+text: AED
+text: QAR
+text: KWD
+text: BHD
+text: OMR
+text: JOD
+text: EGP
+text: IQD
+text: SYP
+text: LBP
+text: LYD
+text: TND
+text: DZD
+text: MAD
+text: CAD
+text: AUD
+text: INR
+text: PKR
+text: MYR
+text: IDR
+text: NGN
+text: ZAR
+text: 
+text: Your data
+text: 
+text: Save a backup
+text: 
+text: Restore a backup
+text: Privacy
+text: Everything you enter stays on this phone. No account, no sign-in, no analytics, no server. Ads are served by Google and are off if you unlock Pro.
+text: About
+text: Emergency File
+text: Developer: RoidNet
+text: 
+text: Email support
+text: 
+text: Message us on WhatsApp
+text: 
+text: Website
+text: 
+text: Privacy policy
+text: 
+text: Terms of use
+text: Version
+text: 1.0.1
+text: Package
+text: com.roidnet.emergencybinder

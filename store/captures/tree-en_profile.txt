@@ -1,0 +1,33 @@
+frame: en_profile.png
+root: AppScope
+route: /profile
+error-widget: absent
+text: The page someone opens when they cannot ask you. Who lives here, who to call, where the papers are, and how the house runs. Copy it as a message before you need it.
+text: Who lives here
+text: Everyone in the house
+text: Me, my wife, two children (9 and 6).
+text: 
+text: Call first
+text: Wife
+text: Call second
+text: My brother
+text: Family doctor
+text: Dr Aydin, family practice, Kadikoy
+text: Conditions and medication
+text: Blood pressure tablets, morning and night.
+text: School and nursery
+text: Primary school, 8:30 to 15:00
+text: Where the papers are
+text: The binder or folder
+text: Blue folder, study, second shelf
+text: Safe or lockbox
+text: Under the bed, key in the kitchen drawer
+text: Will and power of attorney
+text: Solicitor's office, signed copy at home
+text: Insurance policies
+text: Home and car with the same insurer
+text: Accounts and the bank
+text: Two current accounts, one savings
+text: Where the passwords live
+text: Password book in the safe
+text: The household, on one page

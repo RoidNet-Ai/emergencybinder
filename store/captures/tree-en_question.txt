@@ -1,0 +1,26 @@
+frame: en_question.png
+root: RoidApp
+route: /question
+error-widget: absent
+text: One sheet that tells your family everything they need, when you cannot tell them yourself.
+text: Who lives here, who to call, the medicines, and where the papers are.
+text: Start the emergency sheet
+text: Five questions. Two minutes.
+text: I already have a sheet
+text: Nothing goes to anyone you did not choose.
+text: 
+text: The checklists
+text: The step-by-step checklists, if you want them.
+text: 
+text: More cards
+text: 
+text: My sheet
+text: 
+text: 1 / 5
+text: Who lives with you?
+text: Write the names the way you say them at home.
+text: e.g. Me, my wife, two children
+text: Next
+text: Not now
+text: 
+text: The emergency sheet

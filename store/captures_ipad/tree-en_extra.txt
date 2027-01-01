@@ -1,0 +1,32 @@
+frame: en_extra.png
+root: RoidApp
+route: /extra
+error-widget: absent
+text: Ready
+text: The emergency sheet
+text: Last updated: 2026-12-30
+text: Who lives here
+text: Me, my wife, two children (9 and 6).
+text: Who to call
+text: Wife · Number saved My brother · Number saved
+text: Medicines and allergies
+text: Blood pressure, one tablet in the morning. Allergy to penicillin.
+text: Where the papers are
+text: Blue folder in the study, second shelf.
+text: Who else has a copy
+text: My brother has a copy of the keys and the papers.
+text: 6 of 6 sections answered
+text: Review what is missing
+text: This sheet is read in a minute.
+text: Send it on WhatsApp
+text: Save it as a PDF
+text: Nothing goes to anyone you did not choose.
+text: Edit
+text: 
+text: The checklists
+text: The step-by-step checklists, if you want them.
+text: 
+text: More cards
+text: 
+text: My sheet
+text: 

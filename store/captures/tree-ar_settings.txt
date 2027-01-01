@@ -1,0 +1,60 @@
+frame: ar_settings.png
+root: AppScope
+route: /settings
+error-widget: absent
+text: الإعدادات
+text: اللغة
+text: لغة الهاتف
+text: English
+text: العربية
+text: العملة
+text: USD
+text: EUR
+text: GBP
+text: TRY
+text: SAR
+text: AED
+text: QAR
+text: KWD
+text: BHD
+text: OMR
+text: JOD
+text: EGP
+text: IQD
+text: SYP
+text: LBP
+text: LYD
+text: TND
+text: DZD
+text: MAD
+text: CAD
+text: AUD
+text: INR
+text: PKR
+text: MYR
+text: IDR
+text: NGN
+text: ZAR
+text: 
+text: بياناتك
+text: 
+text: حفظ نسخة احتياطية
+text: 
+text: استعادة نسخة
+text: الخصوصية
+text: كل ما تدخله يبقى على هذا الهاتف. لا حساب، ولا تسجيل دخول، ولا تحليلات، ولا خادم. الإعلانات من Google وتُطفأ عند فتح النسخة الكاملة.
+text: عن التطبيق
+text: ملف الطوارئ
+text: المطوّر: RoidNet
+text: 
+text: تواصل معنا على واتساب
+text: 
+text: الموقع
+text: 
+text: سياسة الخصوصية
+text: 
+text: شروط الاستخدام
+text: الإصدار
+text: 1.0.1
+text: Package
+text: com.roidnet.emergencybinder

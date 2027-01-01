@@ -1,0 +1,18 @@
+frame: en_chapter.png
+root: AppScope
+route: /chapter
+error-widget: absent
+text: You do not need a filing system. You need five entries tonight.
+text: The identity documents
+text: 
+text: Passports, national identity, birth and marriage certificates. Record where the originals are, and who else could find them in an hour.
+text: Add each identity document
+text: Write where the original is
+text: Name one person who knows
+text: The insurance policies
+text: The bank and the accounts
+text: The property papers
+text: Two people to call first
+text: Mark all done
+text: Clear progress
+text: Start with five things

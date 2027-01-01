@@ -1,0 +1,12 @@
+frame: en_editor.png
+root: AppScope
+route: /editor
+error-widget: absent
+text: Step 1 of 9
+text: What is the document?
+text: Life insurance policy
+text: 
+text: Anything you add here you can change or delete later, in one tap.
+text: Back
+text: Next
+text: Add

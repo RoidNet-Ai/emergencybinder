@@ -1,0 +1,38 @@
+frame: en_records.png
+root: AppScope
+route: /records
+error-widget: absent
+text: YOUR RECORDS
+text: Documents
+text: 8 records
+text: Search
+text: 
+text: All
+text: Identity
+text: Insurance
+text: Money
+text: Property
+text: Medical
+text: Digital accounts
+text: 8
+text: Your records
+text: 
+text: Spare keys
+text: 20 May 2027 · Property
+text: Photo backup
+text: 4 Apr 2027 · Digital accounts
+text: 
+text: Will
+text: 1 Apr 2027 · Property
+text: Email recovery codes
+text: 3 Mar 2027 · Digital accounts
+text: Insurance policy
+text: 10 Feb 2027 · Insurance
+text: Prescriptions
+text: 2 Feb 2027 · Medical
+text: Bank accounts
+text: 15 Jan 2027 · Money
+text: Passport
+text: 5 Jan 2027 · Identity
+text: 
+text: Add
