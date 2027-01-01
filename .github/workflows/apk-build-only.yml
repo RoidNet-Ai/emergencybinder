@@ -12,7 +12,12 @@ name: APK build only
 # Scratch branch only. Do not merge it, and delete the branch once the artifact
 # is in hand.
 
+# workflow_dispatch only resolves for a workflow that exists on the default
+# branch, and this file is deliberately never merged. A push to the scratch
+# branch is what starts it.
 on:
+  push:
+    branches: [apk/trial-a0a3758]
   workflow_dispatch:
     inputs:
       version_name:
