@@ -130,14 +130,13 @@ FRAMES_ALL = [
         # re-opening it there dropped 675 rows off the card and left a squat
         # phone in the middle of the canvas.
         open_on_card={"apple": (True, False), "play": (True, False), "ipad": True},
-        # Both languages end above the app's floating add button. That button is
-        # a light grey surface, so _ink_rows reads the rows running through it as
-        # blank and the measured cut landed inside it: the frame shipped half a
-        # button on its bottom edge, and half a button reads as a mistake where a
-        # page running off the edge reads as a page that continues. Row 2300 is
-        # the gap above it in both captures (the button's top edge is at 2320 en,
-        # 2330 ar), so the cut sits in a real gap and no control is sliced.
-        bottom=(2300, 2300),
+        # No written bottom: the measured cut lands above the app's floating add
+        # button in both languages, because the button sits at row 2320 en / 2330
+        # ar and the cut this canvas asks for is 2180 rows down. A written bottom
+        # of 2300 was tried first, to end the frame above the button by hand, and
+        # the renderer refused it: that crop needs 2184 px of card and this canvas
+        # has 2166 under the caption. The measured cut is the one that fits, and
+        # the button is below it either way.
         cap_en="What expires next, before it expires",
         cap_ar="تنبيه قبل انتهاء أي مستند",
     ),
