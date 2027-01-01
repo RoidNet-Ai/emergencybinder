@@ -480,22 +480,24 @@ class _SheetViewState extends State<SheetView> {
                       // the answers it holds - so nothing here is invented, and
                       // the page has something to say on the day it is thin.
                       const SizedBox(height: 6),
-                      Row(
-                        children: <Widget>[
-                          Expanded(
-                            child: Text(
-                              copy.tf('sheetFilled', <String, String>{
-                                'n': '$_answered',
-                                'total': '${Sheet.questions.length}',
-                              }),
-                              style: theme.textTheme.labelLarge,
-                            ),
+                      Text(
+                        copy.tf('sheetFilled', <String, String>{
+                          'n': '$_answered',
+                          'total': '${Sheet.questions.length}',
+                        }),
+                        style: theme.textTheme.labelLarge,
+                      ),
+                      Align(
+                        alignment: AlignmentDirectional.centerStart,
+                        child: TextButton(
+                          onPressed: widget.onEdit,
+                          style: TextButton.styleFrom(
+                            padding: const EdgeInsets.symmetric(vertical: 6),
+                            minimumSize: const Size(0, 36),
+                            tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                           ),
-                          TextButton(
-                            onPressed: widget.onEdit,
-                            child: Text(copy.t('reviewMissing')),
-                          ),
-                        ],
+                          child: Text(copy.t('reviewMissing')),
+                        ),
                       ),
                       const SizedBox(height: 6),
                       Text(copy.t('readInMinute'), style: theme.textTheme.bodySmall),
