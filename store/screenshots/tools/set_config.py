@@ -117,12 +117,22 @@ FRAMES_ALL = [
     ),
     dict(
         capture="signature_b",
-        # Both passes captured this screen mid-scroll, so its first box is
-        # sliced by the top edge of the card: the phone captures open on the
-        # bottom half of a line of text, which reads as our crop even though
-        # the app drew it. The frame opens on the next whole card instead; the
-        # top cut is measured from the capture at build time, not written here.
-        open_on_card=True,
+        # The English phone capture was shot mid-scroll, so its first box is
+        # sliced by the top edge of the card and reads as our crop even though
+        # the app drew it. That frame opens on the next whole card; the top cut
+        # is measured from the capture at build time, not written here. The
+        # Arabic capture starts on a whole card already, so it keeps its top -
+        # re-opening it there dropped 675 rows off the card and left a squat
+        # phone in the middle of the canvas.
+        open_on_card={"apple": (True, False), "play": (True, False), "ipad": True},
+        # Both languages end above the app's floating add button. That button is
+        # a light grey surface, so _ink_rows reads the rows running through it as
+        # blank and the measured cut landed inside it: the frame shipped half a
+        # button on its bottom edge, and half a button reads as a mistake where a
+        # page running off the edge reads as a page that continues. Row 2300 is
+        # the gap above it in both captures (the button's top edge is at 2320 en,
+        # 2330 ar), so the cut sits in a real gap and no control is sliced.
+        bottom=(2300, 2300),
         cap_en="What expires next, before it expires",
         cap_ar="تنبيه قبل انتهاء أي مستند",
     ),
