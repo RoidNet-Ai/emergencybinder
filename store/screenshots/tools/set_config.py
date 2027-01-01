@@ -2,8 +2,9 @@
 """The Family Binder store set, frame by frame.
 
 Every frame is a real capture from store/captures, written by the app's own
-widget test (test/store_shots_test.dart) at the head named in captures_commit.
-Nothing here draws an app screen: a missing capture stops the build.
+widget test (test/store_shots_test.dart). The head those captures were shot at is
+derived, not written here: see capture_provenance.py. Nothing here draws an app
+screen: a missing capture stops the build.
 
 `offset` and `bottom` are rows of the capture itself: the frame opens at
 `offset` and stops at `bottom`, cropped with PIL before the card is built.
@@ -38,7 +39,11 @@ APP = {
     "captures_dir": "store/captures",
     "captures_dir_play": "store/captures",
     "captures_dir_ipad": "store/captures_ipad",
-    "captures_commit": "e6eadd4",
+    # No captures_commit here. The head the captures were shot at is derived: by
+    # the capture run's own PROVENANCE.json when it has one, otherwise by the
+    # last commit that wrote the captures tree (capture_provenance.py). A value
+    # typed into this file goes stale on the next merge that touches anything
+    # else, and this one had done it in four apps in one night.
 }
 
 # One entry per frame. capture/offset/bottom take either one value or a dict
@@ -64,8 +69,13 @@ FRAMES_ALL = [
     dict(
         capture="sheet",
         # The sheet is the product: the one thing a person can hand to someone else.
-        cap_en="Everything someone needs if you cannot tell them",
-        cap_ar="كل ما يحتاجه من يقف مكانك، في ورقة واحدة",
+        # The caption carries what the who-to-call section is for, because the
+        # frame itself may not show a phone number as text: a capture build draws
+        # "Number saved" where the digits would be. Muse's wording (musa#41,
+        # 8269892979), with the meaning of the section in it rather than a claim
+        # that a number is visible in the picture.
+        cap_en="Who to call, and their numbers, on one sheet",
+        cap_ar="من نتصل بهم وأرقامهم في ورقة واحدة",
     ),
     dict(
         capture="chapter",
@@ -93,6 +103,14 @@ FRAMES_ALL = [
     ),
     dict(
         capture="settings",
+        # Held out, not shipped. The settings screen is drawn on a darker surface
+        # than the paper every other screen uses, and the crop rule reads a row as
+        # blank only when it carries no ink: on this capture every row carries the
+        # surface, so there is no row the frame can end on. Measured, not assumed -
+        # _ink_rows finds no blank row anywhere in en_settings.png or
+        # ar_settings.png, while a colour scan sees 36-row gaps between the cards.
+        # A frame cut there would end inside a card, which the rule exists to stop,
+        # so the frame is out of the set until the screen or the capture changes.
         skip={"ipad"},
         cap_en="Arabic or English, and a backup you can restore",
         cap_ar="العربية أو الإنجليزية، ونسخة احتياطية تستعيدها",
@@ -104,10 +122,21 @@ FRAMES_ALL = [
     ),
     dict(
         capture="signature_b",
-        # The iPad pass captured this screen mid-scroll, so its first box is sliced
-        # by the top edge of the card. The frame opens on the next whole card; the
-        # top cut is measured from the capture at build time, not written here.
-        open_on_card={"ipad": True},
+        # The English phone capture was shot mid-scroll, so its first box is
+        # sliced by the top edge of the card and reads as our crop even though
+        # the app drew it. That frame opens on the next whole card; the top cut
+        # is measured from the capture at build time, not written here. The
+        # Arabic capture starts on a whole card already, so it keeps its top -
+        # re-opening it there dropped 675 rows off the card and left a squat
+        # phone in the middle of the canvas.
+        open_on_card={"apple": (True, False), "play": (True, False), "ipad": True},
+        # No written bottom: the measured cut lands above the app's floating add
+        # button in both languages, because the button sits at row 2320 en / 2330
+        # ar and the cut this canvas asks for is 2180 rows down. A written bottom
+        # of 2300 was tried first, to end the frame above the button by hand, and
+        # the renderer refused it: that crop needs 2184 px of card and this canvas
+        # has 2166 under the caption. The measured cut is the one that fits, and
+        # the button is below it either way.
         cap_en="What expires next, before it expires",
         cap_ar="تنبيه قبل انتهاء أي مستند",
     ),
@@ -188,10 +217,62 @@ _ORDER = ["sheet", "chapter", "records", "records_b", "library",
 # left from an earlier run - it shows two categories at "0 of 7" because it was
 # shot before the seed ticked them. A frame built on it would be a photograph of
 # an app state nobody can regenerate, which is the one thing a set must not carry.
-HELD = set()
+HELD = {"settings"}
 FRAMES = [f for f in sorted(FRAMES_ALL, key=lambda f: _ORDER.index(f["capture"])
                             if f["capture"] in _ORDER else len(_ORDER))
-          if f["capture"] in _ORDER]
+          if f["capture"] in _ORDER and f["capture"] not in HELD]
 # Kept in the file, not in the set: a frame comes back when the screen behind it
 # has something to fill a card with.
 HELD_FRAMES = [f for f in FRAMES_ALL if f["capture"] in HELD]
+
+
+# --- the copy behind every frame, in the shape the price gate reads ---------
+#
+# price_gate.py (RoidNet-Ai/roidnet-workflows, store-sheet/checks) refuses a set
+# whose copy claims a price, a discount, or that part of the app is free: Apple
+# rejected an app under 2.3.7 for a screenshot that said "Free", and the same
+# wording sat in a dozen other apps. It reads CONFIG out of this file, and until
+# this dict existed it could not read this repo at all - it answered
+# "UNCHECKED: 120 committed frame(s) and no readable config", which is a check
+# that reports nothing while looking green.
+#
+# CONFIG is DERIVED from the tables above, never written out by hand. A second
+# copy of the captions would drift the first time somebody rewords a frame, and
+# the gate would then be judging text no pixel carries. A frame that ships with
+# no caption in one language stops the render here rather than reaching the
+# gate as an empty string, which reads as clean.
+#
+# The copy a frame carries is its caption; the app's own screens are pictures of
+# the app and are held to a different rule (no price on a screen the set shows),
+# which is why the paywall and the unlock block are not in the set at all.
+def _copy_block(lang):
+    """One entry per shipping frame, in the order it ships, for the price gate."""
+    out = []
+    for f in FRAMES:
+        cap = f.get("cap_en") if lang == "en" else f.get("cap_ar")
+        if not cap:
+            raise SystemExit(
+                "set_config: the %s frame built from %r has no caption in %s, so "
+                "the price gate would read an empty string as clean copy"
+                % (lang, f.get("capture"), lang))
+        out.append({"capture": f["capture"], "lines": [[(cap, False)]]})
+    return out
+
+
+CONFIG = {
+    "frames": {"en": _copy_block("en"), "ar": _copy_block("ar")},
+    "brand": {"en": (APP["name_en"], "", []), "ar": (APP["name_ar"], "", [])},
+    "feature": {"en": FEATURE["promise_en"], "ar": FEATURE["promise_ar"]},
+    "search": {"en": SEARCH["claim_en"], "ar": SEARCH["claim_ar"]},
+}
+
+# The gate is only reading every frame if this list and the shipping set are the
+# same set of screens. A frame added above without its caption, or a caption left
+# behind by a frame that was dropped, fails here instead of passing quietly.
+_checked = {f["capture"] for lang in ("en", "ar") for f in CONFIG["frames"][lang]}
+_shipped = {f["capture"] for f in FRAMES}
+if _checked != _shipped:
+    raise SystemExit(
+        "set_config: the price gate's copy does not cover the shipping set: "
+        "no copy for %s, copy for nothing that ships %s"
+        % (sorted(_shipped - _checked), sorted(_checked - _shipped)))

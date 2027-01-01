@@ -1,0 +1,227 @@
+{
+  "commit": "51fe568e3e9ddef68f0d45039b8d78586be3afc4",
+  "run": "53069573851",
+  "attempt": "1",
+  "workflow": "Store capture",
+  "started_at": "2027-01-01T01:31:20+00:00",
+  "ended_at": "2027-01-01T01:32:54+00:00",
+  "files": 36,
+  "captures": [
+    {
+      "dir": "store/captures_ipad",
+      "file": "ar_chapter.png",
+      "sha256": "d2da1a0cae5e8ba5a615282905a57623c5ffe837842fb62d1ad0ca70b7ccaf90",
+      "mtime": "2027-01-01T01:32:50+00:00"
+    },
+    {
+      "dir": "store/captures_ipad",
+      "file": "ar_editor.png",
+      "sha256": "d512c688c2675b79d78b4aca87a90a6e7a31d893e3b900b91f6ecb40f4d3d9b7",
+      "mtime": "2027-01-01T01:32:53+00:00"
+    },
+    {
+      "dir": "store/captures_ipad",
+      "file": "ar_extra.png",
+      "sha256": "8faa6f8bde2ae3600e45802a04d1ca2fd23e4e7181ae0a89df0e3c5f9813ab88",
+      "mtime": "2027-01-01T01:32:49+00:00"
+    },
+    {
+      "dir": "store/captures_ipad",
+      "file": "ar_home.png",
+      "sha256": "a29500b4a8659af905f3daee407e19d951aef84c04e9dea19a2d1a717fc7ad25",
+      "mtime": "2027-01-01T01:32:45+00:00"
+    },
+    {
+      "dir": "store/captures_ipad",
+      "file": "ar_library.png",
+      "sha256": "f8953c44d3f987a2368958f9687e20ba726a4ad9159c839845f965070081de16",
+      "mtime": "2027-01-01T01:32:51+00:00"
+    },
+    {
+      "dir": "store/captures_ipad",
+      "file": "ar_profile.png",
+      "sha256": "93797a048dc9e6828fb6193863ce4fee7ba919db57dc022f1c28cea735e7a8c2",
+      "mtime": "2027-01-01T01:32:50+00:00"
+    },
+    {
+      "dir": "store/captures_ipad",
+      "file": "ar_profile_b.png",
+      "sha256": "e651af87eedf5d8dd848f8c7a56cec75f2b5303e6212eadbc9cfa25110e0b703",
+      "mtime": "2027-01-01T01:32:52+00:00"
+    },
+    {
+      "dir": "store/captures_ipad",
+      "file": "ar_question.png",
+      "sha256": "99144e93c62119fc7fa4085c73cddbd7a7317906ac3876c8569c461c93c67ed8",
+      "mtime": "2027-01-01T01:32:46+00:00"
+    },
+    {
+      "dir": "store/captures_ipad",
+      "file": "ar_question2.png",
+      "sha256": "3da7d5c4244ea1e742235f63c2d1e5a31639a871ae6447252ceb5d5f04194612",
+      "mtime": "2027-01-01T01:32:46+00:00"
+    },
+    {
+      "dir": "store/captures_ipad",
+      "file": "ar_question3.png",
+      "sha256": "62514d2474bd6d77612859a84aa726c596f223b4f2b02d337b85279c53650568",
+      "mtime": "2027-01-01T01:32:47+00:00"
+    },
+    {
+      "dir": "store/captures_ipad",
+      "file": "ar_question4.png",
+      "sha256": "a73e3350b90434d101c714eaf5efab58a37be1d70b239bbfe6abd2f55bd800f3",
+      "mtime": "2027-01-01T01:32:47+00:00"
+    },
+    {
+      "dir": "store/captures_ipad",
+      "file": "ar_question5.png",
+      "sha256": "60e55915581e6b1e5c09b542937596427fd5ffc351e6a4f73efb59581f6d0efa",
+      "mtime": "2027-01-01T01:32:48+00:00"
+    },
+    {
+      "dir": "store/captures_ipad",
+      "file": "ar_records.png",
+      "sha256": "16c58b2a06208c3ffa0adbe8ba84587441720fb6e04b9fb66ddff05965b7aeae",
+      "mtime": "2027-01-01T01:32:51+00:00"
+    },
+    {
+      "dir": "store/captures_ipad",
+      "file": "ar_records_b.png",
+      "sha256": "fbba520393bfa4699329ac8be2d862ee95d43fa0e8eed3e37453ee0bb4153cf8",
+      "mtime": "2027-01-01T01:32:52+00:00"
+    },
+    {
+      "dir": "store/captures_ipad",
+      "file": "ar_settings.png",
+      "sha256": "2352a36d6f432a7c53f6565d4e5f22077bf8dd914c6e2997fbd0a7f82f6d74e6",
+      "mtime": "2027-01-01T01:32:51+00:00"
+    },
+    {
+      "dir": "store/captures_ipad",
+      "file": "ar_sheet.png",
+      "sha256": "a3f81945ca04df1b152e3a0c02109a04a137304e193d3926d30ea586d0b0ff38",
+      "mtime": "2027-01-01T01:32:48+00:00"
+    },
+    {
+      "dir": "store/captures_ipad",
+      "file": "ar_signature.png",
+      "sha256": "b8790b8ede44c16b51d227c8d106849e3e4df363f837f2bcf79a5de9e1da56a6",
+      "mtime": "2027-01-01T01:32:49+00:00"
+    },
+    {
+      "dir": "store/captures_ipad",
+      "file": "ar_signature_b.png",
+      "sha256": "a9e17a133038f261ae796961a5716dd602895fa20fda669ab7ea1712f7b053e2",
+      "mtime": "2027-01-01T01:32:53+00:00"
+    },
+    {
+      "dir": "store/captures_ipad",
+      "file": "en_chapter.png",
+      "sha256": "4217ef71e3702e80be9495e0f1016f7fcec670c3fdcc4e4cc5d3ddf149a80ed4",
+      "mtime": "2027-01-01T01:32:41+00:00"
+    },
+    {
+      "dir": "store/captures_ipad",
+      "file": "en_editor.png",
+      "sha256": "0e3a1365792f70d92035b0cc3ee9339b8197ac8af6c7178e6815bd29b6876640",
+      "mtime": "2027-01-01T01:32:44+00:00"
+    },
+    {
+      "dir": "store/captures_ipad",
+      "file": "en_extra.png",
+      "sha256": "9baaba30ef0578aeb81023a69e7500919eee1314cf49387a4626f2b1b9219c10",
+      "mtime": "2027-01-01T01:32:40+00:00"
+    },
+    {
+      "dir": "store/captures_ipad",
+      "file": "en_home.png",
+      "sha256": "4352ec76b8c89af6be7291506eff206b161d1e4a5b185fb63abf9f9de25f050c",
+      "mtime": "2027-01-01T01:32:36+00:00"
+    },
+    {
+      "dir": "store/captures_ipad",
+      "file": "en_library.png",
+      "sha256": "604d31dfc876dbddafc1e41fd7c15483d7e83232550459ea8e2cc0e06faa7690",
+      "mtime": "2027-01-01T01:32:42+00:00"
+    },
+    {
+      "dir": "store/captures_ipad",
+      "file": "en_profile.png",
+      "sha256": "9824ae31b0847410648bb1a4560f5ed338af02f16af7d274b8a33f7be55268ff",
+      "mtime": "2027-01-01T01:32:41+00:00"
+    },
+    {
+      "dir": "store/captures_ipad",
+      "file": "en_profile_b.png",
+      "sha256": "f848d5e0208314111bd043463156bc6120bf12a4948eb242fa30b334d8205cb7",
+      "mtime": "2027-01-01T01:32:44+00:00"
+    },
+    {
+      "dir": "store/captures_ipad",
+      "file": "en_question.png",
+      "sha256": "0c4aebe7cda7918464181b8d02dd421a994f57f4f293c61661a89f283b7bd93b",
+      "mtime": "2027-01-01T01:32:37+00:00"
+    },
+    {
+      "dir": "store/captures_ipad",
+      "file": "en_question2.png",
+      "sha256": "78f404d5e6ce918c13fb146ce1ff0b6ec7c3008c8d8969d584aaad4e9c4b8b91",
+      "mtime": "2027-01-01T01:32:37+00:00"
+    },
+    {
+      "dir": "store/captures_ipad",
+      "file": "en_question3.png",
+      "sha256": "5d5b47db0d3f560c151ad8b5ba14cf6321f04a1b2573f436945dc87a163a4f2e",
+      "mtime": "2027-01-01T01:32:38+00:00"
+    },
+    {
+      "dir": "store/captures_ipad",
+      "file": "en_question4.png",
+      "sha256": "4324b3db57aedac365343d892728cde960ac3349d9137a74e373d8603724a8d8",
+      "mtime": "2027-01-01T01:32:38+00:00"
+    },
+    {
+      "dir": "store/captures_ipad",
+      "file": "en_question5.png",
+      "sha256": "a7a360f5cac42f567dbd3c846776ae571550684b658bc52d2689935d371e6f87",
+      "mtime": "2027-01-01T01:32:39+00:00"
+    },
+    {
+      "dir": "store/captures_ipad",
+      "file": "en_records.png",
+      "sha256": "545bd2141cc79b629c4f632bdfc3ef70af5d4601c291f3762fa89a267b2fe694",
+      "mtime": "2027-01-01T01:32:43+00:00"
+    },
+    {
+      "dir": "store/captures_ipad",
+      "file": "en_records_b.png",
+      "sha256": "11ba6ac3ddaa20ec82183bc48117928ad83abf663275de2a4b76a856ef534729",
+      "mtime": "2027-01-01T01:32:43+00:00"
+    },
+    {
+      "dir": "store/captures_ipad",
+      "file": "en_settings.png",
+      "sha256": "17230d2ed9f758c3794336653c79d8a2791dac68d0241f8d22c990723e71618b",
+      "mtime": "2027-01-01T01:32:42+00:00"
+    },
+    {
+      "dir": "store/captures_ipad",
+      "file": "en_sheet.png",
+      "sha256": "f7986302a2ab5f13e25d3ae192d3421428799f176824199c4e0c1c989bd191ef",
+      "mtime": "2027-01-01T01:32:39+00:00"
+    },
+    {
+      "dir": "store/captures_ipad",
+      "file": "en_signature.png",
+      "sha256": "6ee47d2f10e7220f240852fa2eb4e06300a8e21591324f03e42d4a4050fe14ff",
+      "mtime": "2027-01-01T01:32:40+00:00"
+    },
+    {
+      "dir": "store/captures_ipad",
+      "file": "en_signature_b.png",
+      "sha256": "746932d9ed7bdf9012ed8b37858f5b655231523a6e31b8f560e5f0982359a2ea",
+      "mtime": "2027-01-01T01:32:45+00:00"
+    }
+  ]
+}

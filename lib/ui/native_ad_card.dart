@@ -30,6 +30,12 @@ class _NativeAdCardState extends State<NativeAdCard> {
   @override
   void initState() {
     super.initState();
+    // A capture build draws no ad and asks for none: the store frames are
+    // pictures of this app, and an ad inside one is a picture of somebody's
+    // advertising, not of the product. The guard sits here as well as in
+    // build() because a request made in a capture build is an ad that could
+    // arrive between the shot and the frame.
+    if (AdConfig.captureActive) return;
     Billing.isPro.addListener(_onChange);
     // The palette and the strings come from an inherited widget above this
     // card, which cannot be read in initState; the first frame is the first
@@ -58,6 +64,7 @@ class _NativeAdCardState extends State<NativeAdCard> {
   }
 
   void _load() {
+    if (AdConfig.captureActive) return;
     if (_ad != null || !AdGate.enabled) return;
     final unit = AdConfig.nativeUnitId;
     if (!AdConfig.isUsable(unit)) return;
@@ -89,6 +96,9 @@ class _NativeAdCardState extends State<NativeAdCard> {
 
   @override
   Widget build(BuildContext context) {
+    // First, before the inherited widgets this card reads and before anything
+    // is painted: in a capture build this widget is not part of the screen.
+    if (AdConfig.captureActive) return const SizedBox.shrink();
     final ad = _ad;
     if (ad == null || !_loaded || Billing.isPro.value) return const SizedBox.shrink();
     final s = AppScope.of(context).strings;

@@ -11,6 +11,7 @@ import 'package:pdf/widgets.dart' as pw;
 import 'package:share_plus/share_plus.dart';
 
 import '../core/l10n.dart';
+import '../core/ads/ad_config.dart';
 import '../core/sheet.dart';
 import '../core/sheet_copy.dart';
 
@@ -347,19 +348,39 @@ class _SheetViewState extends State<SheetView> {
     return line.replaceAllMapped(digits, (m) => '\u2066${m[0]!.trimRight()}\u2069');
   }
 
+  /// A store frame may not carry a phone number as text, and a capture build is
+  /// the only build that draws the sheet for a picture instead of for a person.
+  /// The digits stay in the answer - the app still dials from it, the PDF still
+  /// prints it, the shared PNG still carries it - and only the capture shows
+  /// that a number is saved. A real user sees the number they typed.
+  String _withSavedLabel(String line) {
+    final number = RegExp(r'[0-9\u0660-\u0669][0-9\u0660-\u0669 \-\u00a0+()]{3,}');
+    if (!number.hasMatch(line)) return line;
+    final name = line
+        .replaceAll(number, ' ')
+        .replaceAll(RegExp(r'[\s,،;؛:\-–—]+$'), '')
+        .replaceAll(RegExp(r'^[\s,،;؛:\-–—]+'), '')
+        .trim();
+    final label = copy.t('numberSaved');
+    return name.isEmpty ? label : '$name · $label';
+  }
+
   List<MapEntry<String, String>> get _sections {
     final out = <MapEntry<String, String>>[];
-    void add(String titleKey, List<String> keys) {
+    void add(String titleKey, List<String> keys, {bool hideNumbers = false}) {
       final values = keys.map((k) => sheet[k]).whereType<String>().toList();
       if (values.isEmpty) return;
+      final shown = hideNumbers && AdConfig.captureActive
+          ? values.map(_withSavedLabel).toList()
+          : values;
       out.add(MapEntry(
         copy.t(titleKey),
-        _isolateNumbers(latinDigits(values.join('\n'))),
+        _isolateNumbers(latinDigits(shown.join('\n'))),
       ));
     }
 
     add('sectionWho', <String>['household']);
-    add('sectionCall', <String>['call1', 'call2']);
+    add('sectionCall', <String>['call1', 'call2'], hideNumbers: true);
     add('sectionMeds', <String>['meds']);
     add('sectionPapers', <String>['papers']);
     add('sectionCopy', <String>['copy']);
@@ -474,6 +495,32 @@ class _SheetViewState extends State<SheetView> {
                         Text(section.value, style: theme.textTheme.bodyLarge),
                         const SizedBox(height: 14),
                       ],
+                      // What the page shows under the answers: how much of the
+                      // sheet is answered, and one control to go and finish it.
+                      // Both read the app's own data - the questions it asks and
+                      // the answers it holds - so nothing here is invented, and
+                      // the page has something to say on the day it is thin.
+                      const SizedBox(height: 6),
+                      Text(
+                        copy.tf('sheetFilled', <String, String>{
+                          'n': '$_answered',
+                          'total': '${Sheet.questions.length}',
+                        }),
+                        style: theme.textTheme.labelLarge,
+                      ),
+                      Align(
+                        alignment: AlignmentDirectional.centerStart,
+                        child: TextButton(
+                          onPressed: widget.onEdit,
+                          style: TextButton.styleFrom(
+                            padding: const EdgeInsets.symmetric(vertical: 6),
+                            minimumSize: const Size(0, 36),
+                            tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                          ),
+                          child: Text(copy.t('reviewMissing')),
+                        ),
+                      ),
+                      const SizedBox(height: 6),
                       Text(copy.t('readInMinute'), style: theme.textTheme.bodySmall),
                     ],
                   ),
@@ -509,6 +556,10 @@ class _SheetViewState extends State<SheetView> {
       ),
     );
   }
+
+  /// How many of the sheet's own questions have an answer.
+  int get _answered =>
+      Sheet.questions.where((String key) => sheet[key] != null).length;
 
   String _date(DateTime? at) {
     final value = at ?? DateTime.now();

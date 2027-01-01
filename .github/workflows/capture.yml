@@ -24,6 +24,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      # The clock the freshness assertion measures against: a capture whose
+      # mtime is older than this was not written by this run, whatever the
+      # artifact around it says. Recorded before anything else runs.
+      - name: Note the run's start time
+        run: echo "RUN_STARTED_AT=$(date -u +%Y-%m-%dT%H:%M:%S+00:00)" >> "$GITHUB_ENV"
+
       - uses: subosito/flutter-action@v2
         with:
           flutter-version: '3.50.3'
@@ -46,6 +52,24 @@ jobs:
             --dart-define=SHOT_SIZE=2502x3582 \
             test/store_shots_test.dart
 
+      # The run records itself beside the captures: the commit it checked out,
+      # its run id, and the sha256 of every capture it wrote. The manifest's
+      # captures_commit is read from this, so no value is typed by hand and none
+      # goes stale on the next merge.
+      - name: Record which run wrote these captures
+        run: |
+          python3 store/screenshots/tools/capture_provenance.py --repo . --write \
+            --run "$GITHUB_RUN_ID" --attempt "$GITHUB_RUN_ATTEMPT" --started "$RUN_STARTED_AT"
+
+      # A capture the harness left alone keeps its old mtime, so a run that
+      # failed to re-shoot one screen would ship the old picture inside a fresh
+      # artifact - two delivered frames here were built that way. This fails
+      # before a frame is composed from it.
+      - name: Every capture in the artifact came from this run
+        run: |
+          python3 store/screenshots/tools/capture_provenance.py --repo . --assert-fresh \
+            --started "$RUN_STARTED_AT"
+
       - name: render frames
         run: |
           pip install --quiet pillow
@@ -59,10 +83,14 @@ jobs:
           name: emergencybinder-store-frames
           path: |
             store/captures/*.png
+            store/captures/PROVENANCE.json
             store/captures_ipad/*.png
+            store/captures_ipad/PROVENANCE.json
             store/screenshots/app-store
             store/screenshots/google-play
             store/screenshots/ipad
             store/screenshots/graphics
+            store/screenshots/header
+            store/screenshots/search-ads
             store/screenshots/manifest.json
           if-no-files-found: error

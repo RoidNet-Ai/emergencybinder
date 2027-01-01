@@ -43,3 +43,55 @@ concurrency:
 jobs:
   check:
     uses: RoidNet-Ai/roidnet-workflows/.github/workflows/flutter-check.yml@main
+
+  # The harness that writes the frames, run on every push and every pull request.
+  #
+  # The suite above cannot cover it: store_shots_test.dart is a capture pass, not
+  # a regression test, so it reports as skipped in `flutter test` - and a run that
+  # reports the capture tests as skipped has not shown that the harness still
+  # writes a frame. That is how a set gets built from captures nobody re-shot.
+  # This job runs the pass for real, then holds the artifact to the run's own
+  # clock: a capture with an mtime before this run started was left alone by the
+  # harness and is the stale file a frame must never be built from.
+  #
+  # English only, at phone size: the point is that the harness runs and writes,
+  # not that a full tablet pass is spent on every push. The capture workflow
+  # still shoots both languages and both sizes for a delivery.
+  captures:
+    name: The capture harness still writes frames
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Note the run's start time
+        run: echo "RUN_STARTED_AT=$(date -u +%Y-%m-%dT%H:%M:%S+00:00)" >> "$GITHUB_ENV"
+
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.50.3'
+          channel: stable
+          cache: true
+
+      - run: flutter pub get
+
+      - name: The capture pass runs rather than reporting itself skipped
+        run: |
+          flutter test --dart-define=CAPTURE_MODE=true test/store_shots_test.dart \
+            --plain-name "capture en"
+
+      # The run records itself first, then holds the tree to that record: without
+      # this the check compares the captures it just shot against the provenance
+      # file the last capture run committed, and reports its own fresh work as
+      # "changed since the run".
+      - name: Record which run wrote these captures
+        run: |
+          python3 store/screenshots/tools/capture_provenance.py --repo . --write \
+            --run "$GITHUB_RUN_ID" --attempt "$GITHUB_RUN_ATTEMPT" --started "$RUN_STARTED_AT" \
+            --dirs store/captures
+
+      - name: Every capture it wrote came from this run
+        run: |
+          python3 store/screenshots/tools/capture_provenance.py --repo . \
+            --assert-fresh --started "$RUN_STARTED_AT" \
+            --dirs store/captures --prefix en_

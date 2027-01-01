@@ -51,6 +51,12 @@ def shot(html, path, size):
         last = subprocess.run([CHROME, "--headless=new", "--disable-gpu", "--no-sandbox",
                         "--hide-scrollbars", "--force-device-scale-factor=1",
                         "--window-size=%d,%d" % size, "--allow-file-access-from-files",
+                        # Virtual time expiring is not the compositor finishing:
+                        # a render taken before the last paint landed came back
+                        # with a corner of unpainted canvas, and the same race
+                        # can drop a line of text, which reads as a legitimate
+                        # crop and survives every band check.
+                        "--run-all-compositor-stages-before-draw",
                         "--virtual-time-budget=1500", "--screenshot=" + path,
                         "file://" + hp], capture_output=True, text=True, timeout=180)
         if os.path.exists(path):
@@ -152,6 +158,10 @@ AUTO_CROP = {"apple": 2180, "play": 2050, "ipad": 2500}
 MIN_GAP = 60
 # Rows of the app's own paper kept under the last thing on an iPad screen.
 IPAD_PAD = 24
+# The gap between the bottom of an iPad card and the canvas edge, and the least
+# space between the caption's last line and the top of the card.
+IPAD_BOTTOM = 50
+IPAD_GAP = 40
 # How far above the page's last ink an iPad cut has to sit to be the space
 # between two cards rather than the gap under a heading.
 IPAD_CARD_GAP = 150
@@ -161,6 +171,7 @@ def frame(shot_cfg, lang, out, profile="apple"):
     capture = pick(shot_cfg["capture"], profile, lang)
     offset = pick(shot_cfg.get("offset"), profile, lang)
     bottom = pick(shot_cfg.get("bottom"), profile, lang)
+    opened_on_card = False
     src = capture_path(capture, lang, profile)
     if not os.path.exists(src):
         raise SystemExit("missing capture: " + src)
@@ -189,6 +200,7 @@ def frame(shot_cfg, lang, out, profile="apple"):
         # someone cut off; its last row puts the next card's rounded top flush
         # against the edge. Halfway up leaves paper above a whole card.
         offset = max(0, off - max(2, run // 2))
+        opened_on_card = True
     if profile == "ipad":
         # The iPad card holds the whole screen, cut where the app's own page ends
         # rather than at a row picked to make the canvas fit. A card cropped to
@@ -247,9 +259,19 @@ def frame(shot_cfg, lang, out, profile="apple"):
         # the band puts that clipped row right on the card's edge, which reads
         # as our slice even though it is the app's. The far side leaves paper
         # under the panel, so the same row reads as the end of a scroll.
+        # A frame that opens on the next whole card searches for its bottom cut
+        # in the window it actually shows: [offset] rows down from the one this
+        # canvas wants. Searching the unshifted window and then adding the offset
+        # moved the cut off the gap it was measured in - the Arabic signature
+        # frame ended with the bottom half of a row of text on the card's edge.
+        _shift = (offset or 0) if opened_on_card else 0
+        # _ink has one entry per row, so the last row is height - 1: a capture
+        # whose window runs to its bottom edge indexed one past the end.
+        _hi = min(_im.height - 1, _target + _shift)
+        _lo = _floor + _shift
         run = 0
         bands = []
-        for b in range(min(_im.height, _target), _floor, -1):
+        for b in range(_hi, _lo, -1):
             if _ink[b - 1] == 0 and _ink[b] == 0:
                 run += 1
             else:
@@ -257,7 +279,7 @@ def frame(shot_cfg, lang, out, profile="apple"):
                     bands.append((b + 1, run))     # (near side, depth)
                 run = 0
         if run >= MIN_GAP:
-            bands.append((_floor + 1, run))
+            bands.append((_lo + 1, run))
         # The cut is the lowest blank row of the band, but never past the crop
         # this canvas wants: a band that runs off the bottom of the capture (the
         # paper under the last panel) would otherwise make a card taller than the
@@ -270,16 +292,24 @@ def frame(shot_cfg, lang, out, profile="apple"):
         # A band that starts below the target cannot reach it: aiming there would
         # cut through whatever card sits above the band. Only bands that begin at
         # or above the target are candidates.
-        cuts = [min(min(_im.height, _target), near + depth - 2)
-                for near, depth in bands if near <= _target]
-        cuts = [c for c in cuts if c >= _floor]
+        cuts = [min(_hi, near + depth - 2)
+                for near, depth in bands if near <= _hi]
+        cuts = [c for c in cuts if c >= _lo]
         if cuts:
             bottom = max(cuts)
         if bottom is None:
             raise SystemExit(
                 "no blank row between %d and %d in %s: the capture has no gap to "
-                "end this frame on" % (_floor, _target, src))
-        offset = 0
+                "end this frame on" % (_lo, _hi, src))
+        # The measured cut belongs to a crop that starts at the capture's top
+        # row. A frame that opens on the next whole card has already moved its
+        # top down by `offset` rows, so the same card height ends that many rows
+        # further down the capture. Setting the offset to 0 here threw that away:
+        # open_on_card was set for the signature frame and the frame still opened
+        # on the bottom half of a line in both phone passes, which is the defect
+        # the flag exists to stop.
+        if not opened_on_card:
+            offset = 0
     # offset is a row in the capture itself, cropped with PIL before the card is
     # built. Cropping in css px with a negative margin put the cut at a position
     # that depended on the card's scale, so the same number landed inside the
@@ -306,16 +336,31 @@ def frame(shot_cfg, lang, out, profile="apple"):
     card_w = None
     phone_top = "auto"
     if profile == "ipad":
-        # Even margins, the way the iPad frames that passed are composed: the
-        # larger of the two margins this composition would leave goes on both
-        # sides, the card is centred, and it keeps the screen's own shape. A card
-        # that starts 560 down and stops 574 up reads as having slid up the page.
-        natural_h = pr["phone_w"] * _h / float(_w)
-        margin = max(pr["cap_lo"], int(round((pr["H"] - natural_h) / 2.0)))
-        card_h = pr["H"] - 2 * margin
-        card_w = int(round(card_h * _w / float(_h)))
+        # Compose from the bottom, the way the iPad frames that pass are built:
+        # the card's width comes from the profile, its height from the shape of
+        # the screen it holds, and it ends a fixed margin above the canvas edge.
+        # Centring it by margins instead made the card as tall as the canvas and
+        # then as narrow as that height implied - 1140 px on a 2064 canvas - a
+        # phone-shaped sliver in the middle of a tablet page. card_fill could not
+        # find the 1620 px card edge and failed 18 of the 20 iPad frames here.
+        card_w = pr["phone_w"]
+        card_h = int(round(card_w * _h / float(_w)))
+        top = pr["H"] - IPAD_BOTTOM - card_h
+        # The card may not cover the caption. The space above it is what the
+        # caption's own wrapped line count leaves, measured from the same sizes
+        # canvas_html draws with. If the full width does not fit under that, the
+        # card narrows until it does: a card 100 px narrower is a smaller
+        # composition error than a card across the headline.
+        floor = canvas2.caption_bottom(
+            shot_cfg["cap_en"] if lang == "en" else shot_cfg["cap_ar"],
+            "ipad", lang) + IPAD_GAP
+        if top < floor:
+            room = pr["H"] - IPAD_BOTTOM - floor
+            card_w = int(room * _w / float(_h))
+            card_h = int(round(card_w * _h / float(_w)))
+            top = pr["H"] - IPAD_BOTTOM - card_h
         width = card_w
-        phone_top = margin
+        phone_top = top
     else:
         _scale = pr["phone_scale"]
         card_h = int(round(_h * 396.0 / _w * _scale))
@@ -435,7 +480,12 @@ h1{position:absolute;inset-inline-start:220px;top:%dpx;width:%dpx;
             int((H - phone_h) / 2) if kind == "header" else 900, phone_w, phone_h,
             p.paper, phone_w,
             icon(MOTIFS.get(cfg.APP["motif"], "list"), 52, "#fff"), name, headline, src)
-        out = os.path.join(out_dir, "graphics", lang, kind + ".png")
+        # Each graphic goes where the store looks for it: the feature graphic in
+        # graphics/, the header in header/ and the search creative in search-ads/.
+        # All three used to land in graphics/, and the frame check refuses a
+        # 3840-wide graphic sitting in a folder that only takes a 1024x500.
+        where = {"header": "header", "search": "search-ads", "feature": "graphics"}
+        out = os.path.join(out_dir, where[kind], lang, kind + ".png")
         shot(html, out, (W, H))
         made += 1
     return made
@@ -500,11 +550,16 @@ def main():
     root = repo_root(args.repo)
     ROOT = root
     import manifest
+    import capture_provenance as provenance
     # A frame carries the head it was shot from: stop before the first frame
-    # when the captures cannot be shown to come from this head.
+    # when the captures cannot be shown to come from this head. That head is
+    # derived - the capture run's own record, or the commit that last wrote the
+    # captures tree - and never a value typed into set_config.
+    commit, line = provenance.summary(root)
+    print(line)
     if args.captures_verified:
-        print("captures verified by CI run %s at head %s; the local harness re-run is skipped"
-              % (args.captures_verified, cfg.APP.get("captures_commit")))
+        print("captures verified by CI run %s; the local harness re-run is skipped"
+              % args.captures_verified)
     else:
         manifest.check(root)
     fonts = os.path.join(root, "assets", "fonts", "almarai")
@@ -569,7 +624,8 @@ def main():
         print("  %-30s %5.1f" % (rel, pct))
 
     mpath = manifest.write(args.out, root)
-    print("built %d files into %s (captures from %s)" % (made, args.out, cfg.APP["captures_commit"]))
+    print("built %d files into %s (captures from %s)"
+          % (made, args.out, provenance.summary(root)[0] or "an undated tree"))
     print("manifest: " + mpath)
 
 

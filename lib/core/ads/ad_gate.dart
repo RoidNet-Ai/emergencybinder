@@ -26,7 +26,7 @@ class AdGate {
   static bool _appOpenShown = false;
 
   static bool get enabled =>
-      AdsInit.adsReady.value && !Billing.isPro.value && !AdConfig.captureMode;
+      AdsInit.adsReady.value && !Billing.isPro.value && !AdConfig.captureActive;
 
   /// A full-screen ad at a break, on every third save, when one loads.
   static Future<void> onRecordSaved() async {

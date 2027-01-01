@@ -28,6 +28,7 @@ import 'package:emergencybinder/data/store.dart';
 import 'package:emergencybinder/ui/library_page.dart';
 import 'package:emergencybinder/ui/records_page.dart';
 import 'package:emergencybinder/ui/profile_page.dart';
+import 'package:emergencybinder/ui/settings_page.dart';
 import 'package:emergencybinder/ui/record_editor.dart';
 import 'package:emergencybinder/ui/signature_page.dart';
 
@@ -225,10 +226,15 @@ Future<void> _loadFonts() async {
   }
 }
 
+// The who-to-call answers carry a number, the way a real sheet does. A capture
+// build draws "Number saved" where the digits would be (sheet_page._sections),
+// so no store frame shows a phone number as text, and the number is never
+// invented for a picture: it is the answer a user would have typed. The two
+// numbers below are placeholders in a real format, never a person's.
 const _sheetEn = <String, String>{
   'household': 'Me, my wife, two children (9 and 6).',
-  'call1': 'Wife',
-  'call2': 'My brother',
+  'call1': 'Wife, 0500 000 00 00',
+  'call2': 'My brother, 0500 000 00 01',
   'meds': 'Blood pressure, one tablet in the morning. Allergy to penicillin.',
   'papers': 'Blue folder in the study, second shelf.',
   'copy': 'My brother has a copy of the keys and the papers.',
@@ -236,8 +242,8 @@ const _sheetEn = <String, String>{
 
 const _sheetAr = <String, String>{
   'household': 'أنا وزوجتي وولدان، 9 و6 سنوات.',
-  'call1': 'زوجتي',
-  'call2': 'أخي',
+  'call1': 'زوجتي، 0500 000 00 00',
+  'call2': 'أخي، 0500 000 00 01',
   'meds': 'ضغط، حبة صباحًا. حساسية من البنسلين.',
   'papers': 'ملف أزرق في المكتب، الدور الثاني.',
   'copy': 'أخي عنده نسخة من المفاتيح والأوراق.',
@@ -488,6 +494,21 @@ void main() {
       // the screen. A frame of either needs a window that ends under a card, so
       // the page is scrolled and the whole page is kept: the card's closing
       // border and the paper below it are what the crop lands on.
+      // The three screens the set builds frames from that the nav no longer
+      // reaches: the shell's own bar has two tabs, so library, records and
+      // settings stopped being shot when it changed, and the six captures in the
+      // tree were left from the run before that. A frame built from a capture
+      // the harness cannot write is the defect the freshness check exists for,
+      // so each page is pumped and shot here, top first.
+      await pumpPage(const LibraryPage());
+      await shot('library');
+
+      await pumpPage(const SettingsPage());
+      await shot('settings');
+
+      await pumpPage(const RecordsPage());
+      await shot('records');
+
       await pumpPage(const RecordsPage());
       await tester.drag(find.byType(ListView).first, const Offset(0, -800));
       await tester.pump(const Duration(milliseconds: 500));

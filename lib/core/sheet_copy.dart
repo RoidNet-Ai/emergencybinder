@@ -15,4 +15,8 @@ class SheetCopy {
   bool get arabic => _l.isArabic;
 
   String t(String key) => _l.t(key);
+
+  /// A line with numbers in it, built through the one string table so both
+  /// languages are checked by the same test as every other line.
+  String tf(String key, Map<String, String> args) => _l.t(key, args);
 }

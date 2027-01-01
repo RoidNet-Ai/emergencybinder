@@ -33,6 +33,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 
 import set_config as cfg
+import capture_provenance as provenance
 
 
 def sha256(path):
@@ -142,9 +143,10 @@ def check(root):
         print("warning: %s is not a git checkout, captures cannot be dated" % root,
               file=sys.stderr)
         return None
-    stamped = cfg.APP.get("captures_commit")
+    stamped = provenance.summary(root)[0]
     if not stamped:
-        print("warning: set_config names no captures_commit; the manifest records "
+        print("warning: no commit can be derived for the captures; the manifest "
+              "records "
               "the head %s but cannot prove the captures match it" % head[:7],
               file=sys.stderr)
         return head
@@ -320,7 +322,8 @@ def write(out, root, run=None, artifact_id=None, artifact_dir=None):
         "built_at": datetime.datetime.now().astimezone().isoformat(timespec="seconds"),
         "head": head,
         "head_short": head[:7],
-        "captures_commit": cfg.APP.get("captures_commit"),
+        "captures_commit": provenance.summary(root)[0],
+        "captures_run": (provenance.read(root) or {}).get("run"),
         "captures_dir": cfg.APP.get("captures_dir"),
         "frame_count": len(entries),
         "frames": entries,
