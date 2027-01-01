@@ -58,7 +58,7 @@ class _NativeAdCardState extends State<NativeAdCard> {
   }
 
   void _load() {
-    if (_ad != null || !AdGate.enabled) return;
+    if (_ad != null || AdConfig.captureMode || !AdGate.enabled) return;
     final unit = AdConfig.nativeUnitId;
     if (!AdConfig.isUsable(unit)) return;
     final ad = NativeAd(
@@ -90,7 +90,9 @@ class _NativeAdCardState extends State<NativeAdCard> {
   @override
   Widget build(BuildContext context) {
     final ad = _ad;
-    if (ad == null || !_loaded || Billing.isPro.value) return const SizedBox.shrink();
+    if (ad == null || !_loaded || AdConfig.captureMode || Billing.isPro.value) {
+      return const SizedBox.shrink();
+    }
     final s = AppScope.of(context).strings;
     final theme = Theme.of(context);
     final p = Palette.of(AppScope.of(context).spec, theme.brightness);
